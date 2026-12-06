@@ -6,7 +6,7 @@
 <title>AeroSec Lab</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2712%27 fill=%27%230a0e17%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2714%27 fill=%27none%27 stroke=%27%234dabf7%27 stroke-width=%274%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%274%27 fill=%27%234dabf7%27/%3E%3Cline x1=%2732%27 y1=%276%27 x2=%2732%27 y2=%2718%27 stroke=%27%234dabf7%27 stroke-width=%274%27/%3E%3C/svg%3E">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://api.anthropic.com; object-src 'none'; base-uri 'none'; frame-src 'none'">
-<!-- AeroSec Lab | build:AS-29.24 | shipped:2026-11-09T04:10:52utc | head:29 security: AI coach local-only (no API key on public site), sessionStorage, CSP -->
+<!-- AeroSec Lab | build:AS-29.25 | shipped:2026-12-06T22:34:18utc | head:29 cross-domain capstone (tabletop-009): fusion-desk correlation across ground/space/maritime/aviation; SME-verified -->
 <style>
 /* ═══════════════════════════════════════════════════════════════════════════ */
 /* AeroSec Lab — Stylesheet                                                  */
@@ -4496,6 +4496,7 @@ const CATALOG = [
   {id:'tabletop-006', track:'orientation', type:'tabletop', year:null, name:'Tabletop · Console Anomaly Triage', sub:'Operator console — spot the unauthorized command from a CMD_CNT trace', diff:3, xp:200, mins:25, engine:'native'},
   {id:'tabletop-007', track:'orientation', type:'tabletop', year:2022, name:'Tabletop · KA-SAT 2022 (Class A)', sub:'Canonical reconstruction — Viasat KA-SAT cyber attack of 24 Feb 2022', diff:4, xp:300, mins:60, engine:'native'},
   {id:'tabletop-008', track:'orientation', type:'tabletop', year:null, name:'Tabletop · Ground-to-Orbit Kill Chain', sub:'SPARTA heat-map — IT foothold across the IT/OT boundary to valid commanding', diff:3, xp:200, mins:30, engine:'native'},
+  {id:'tabletop-009', track:'orientation', type:'tabletop', year:null, name:'Tabletop · Cross-Domain Capstone', sub:'Fusion-desk correlation across ground · space · maritime · aviation — one window, four trust boundaries', diff:5, xp:300, mins:40, engine:'native'},
 ];
 
 
@@ -6054,6 +6055,27 @@ const COMPLIANCE = {};
 //     verified for this specific challenge. SHOWN TO USERS. Required for any entry
 //     that includes partial or unverified citations.
 const HANDS_ON_EXTENSION = {};
+
+HANDS_ON_EXTENSION['tabletop-009'] = {
+  online: [
+    { name: 'Zeek — network security monitor (conn.log / notice.log)', url: 'https://zeek.org/', cost: 'free', verified: '2026-12-06', notes: 'The capstone\'s traffic-analysis tool: run Zeek over a capture and correlate connection records and notices. The skill is reading one flow across segments, not attacking anything.' },
+    { name: 'GPSJAM — daily global GPS interference map', url: 'https://gpsjam.org/', cost: 'free', verified: '2026-12-06', notes: 'The operational picture behind the shared-PNT arm: see where GNSS integrity is degraded, derived from aircraft navigation-integrity reports.' },
+    { name: 'NIST IR 8323r1 — Foundational PNT Profile', url: 'https://nvlpubs.nist.gov/nistpubs/ir/2023/NIST.IR.8323r1.pdf', cost: 'free', verified: '2026-12-06', notes: 'The doctrine for the PNT boundaries: detect disruption, respond, and build resilience via independent cross-checks and holdover timing.' },
+    { name: 'pyModeS — decode ADS-B / Mode-S for position cross-checks', url: 'https://mode-s.org/', cost: 'free', verified: '2026-12-06', notes: 'Decode recorded ADS-B to compare a reported position against an independent solution — the defender\'s cross-reference, not a transmitter.' },
+  ],
+  docker: [
+    { name: 'Zeek in a container over a sample pcap', url: 'https://hub.docker.com/r/zeek/zeek', verified: '2026-12-06', build_steps: 'docker run a Zeek image; mount a pcap; read conn.log/notice.log', requires_internet: false, notes: 'Fully offline log-correlation practice on a capture you already hold.' },
+  ],
+  hardware: [
+    { device: 'u-blox GNSS receiver (USB) for integrity-flag monitoring', role: 'Read live C/N0, SV count and the receiver\'s own jamming/spoofing indicator flags — the ground-timing boundary in miniature', approx_cost_usd: '$20-$100', vendor_examples: 'u-blox NEO-M8/M9 USB dongles', notes: 'Detection/analysis only: the receiver reports its own integrity signature.' },
+  ],
+  citations: [
+    { type: 'tool', title: 'Zeek Network Security Monitor', author: 'The Zeek Project', url: 'https://zeek.org/', year: 2026, verified: '2026-12-06', relevance: 'Standard open-source NSM; conn.log/notice.log are its documented default outputs.', fact_check_status: 'verified' },
+    { type: 'standard', title: 'NIST IR 8323r1 — Foundational PNT Profile', author: 'NIST', url: 'https://nvlpubs.nist.gov/nistpubs/ir/2023/NIST.IR.8323r1.pdf', year: 2023, verified: '2026-12-06', relevance: 'Authoritative U.S. PNT resilience profile; standard established, PDF not re-fetched this turn.', fact_check_status: 'partial' },
+    { type: 'tool', title: 'pyModeS — Mode-S/ADS-B decoder', author: 'Junzi Sun', url: 'https://mode-s.org/', year: 2026, verified: '2026-12-06', relevance: 'Well-known open decoder for reading (not transmitting) ADS-B; used here for position cross-checks.', fact_check_status: 'partial' },
+  ],
+  verification_notes: 'Detection, decoding and log-correlation only — the defender\'s view across segments. No signal generation, no transmit tooling, no offensive content. All four boundaries are exercised by reading captures and receiver/integrity data.',
+};
 
 // ── Hands-On Extensions: RF Foundations (receive/analysis tooling) ───────────────
 HANDS_ON_EXTENSION['rf-001'] = {
@@ -9211,6 +9233,7 @@ COMPLIANCE['tabletop-005'] = { posture: 'response', frameworks: [{ id: 'SPARTA-R
 COMPLIANCE['tabletop-006'] = { posture: 'response', frameworks: [{ id: 'SPARTA-CM0034', name: 'SPARTA CM0034: Monitor Critical Telemetry/Audit Logs', note: 'CMD_CNT discontinuity detection.' }, { id: 'NIST-800-53-SI-4', name: 'NIST 800-53 — SI-4: System Monitoring', note: 'Unauthorized-command detection.' }], references: [{ type: 'tool', title: 'SpaceCOP — Space Cyber Orbital Protection (SPARTA IOB-based onboard monitoring, DEF CON 34)', url: 'https://aerospace.org/kickstage/sparta-40-makes-its-debut-def-con', year: 2026 }] };
 COMPLIANCE['tabletop-007'] = { posture: 'response', frameworks: [{ id: 'SPARTA-IA-0007.02', name: 'SPARTA IA-0007.02: Malicious Commanding via Valid GS', note: 'Canonical KA-SAT pattern.' }, { id: 'SPARTA-GS-TIER', name: 'SPARTA v4.0 — Ground Segment Risk-Based Tiering', note: 'The v4.0 ground-segment report applies its tiering to the Viasat KA-SAT attack as its worked example.' }, { id: 'NIST-800-53-SC-7', name: 'NIST 800-53 — SC-7: Boundary Protection', note: 'Segmentation of the management network.' }], references: [{ type: 'incident', title: 'Viasat KA-SAT Network cyber attack overview', url: 'https://www.viasat.com/perspectives/corporate/2022/ka-sat-network-cyber-attack-overview/', year: 2022 }, { type: 'standard', title: 'SPARTA — Ground System Cyber Defenses and Risk-Based Tiering (VTR-2026-00702 Rev A)', url: 'https://sparta.aerospace.org/resources/VTR-2026-00702-Rev%20A%20-%20Ground%20System%20Cyber%20Defenses%20and%20Risk-Based%20Tiering.pdf', year: 2026 }] };
 COMPLIANCE['tabletop-008'] = { posture: 'response', frameworks: [{ id: 'SPARTA-IA-0007', name: 'SPARTA IA-0007: Compromise Ground System', note: 'Foothold and IT/OT boundary crossing.' }, { id: 'SPARTA-IA-0007.02', name: 'SPARTA IA-0007.02: Malicious Commanding via Valid GS', note: 'Valid command via the operational uplink.' }, { id: 'SPARTA-GS-DID', name: 'SPARTA v4.0 — Ground Segment Defense-in-Depth (8 layers)', note: 'Boundary crossing lands in Perimeter/Network; console compromise in Endpoint/Ground Software.' }, { id: 'NIST-800-53-SC-7', name: 'NIST 800-53 — SC-7: Boundary Protection', note: 'The control that severs the chain.' }], references: [{ type: 'standard', title: 'SPARTA — Ground System Cyber Defenses and Risk-Based Tiering (VTR-2026-00702 Rev A)', url: 'https://sparta.aerospace.org/resources/VTR-2026-00702-Rev%20A%20-%20Ground%20System%20Cyber%20Defenses%20and%20Risk-Based%20Tiering.pdf', year: 2026 }, { type: 'article', title: 'CT Cubed — DEF CON 34 Nebula Showdown recap (same ground-side kill chain)', url: 'https://ctcubed.com/insights/cubernaut-local-ai-pentest', year: 2026 }] };
+COMPLIANCE['tabletop-009'] = { posture: 'response', frameworks: [{ id: 'SPARTA-IA-0007.02', name: 'SPARTA IA-0007.02: Malicious Commanding via Valid GS', note: 'The command-plane arm — valid but unauthorized command.' }, { id: 'NIST-IR-8323r1', name: 'NIST IR 8323r1 — Foundational PNT Profile', note: 'Governs the shared-GNSS arm: detect, respond to, and build resilience against PNT disruption via independent cross-checks and holdover.' }, { id: 'NIST-800-53-SC-7', name: 'NIST 800-53 Rev 5 — SC-7: Boundary Protection', note: 'Segmentation of the command plane.' }, { id: 'NIST-800-53-AU-6', name: 'NIST 800-53 Rev 5 — AU-6: Audit Record Review/Analysis', note: 'Correlated review across segments is how the one-window signature surfaces.' }], references: [{ type: 'standard', title: 'NIST IR 8323r1 — Foundational PNT Profile: Applying the Cybersecurity Framework for Responsible Use of PNT Services', url: 'https://nvlpubs.nist.gov/nistpubs/ir/2023/NIST.IR.8323r1.pdf', year: 2023 }, { type: 'standard', title: 'SPARTA — Ground System Cyber Defenses and Risk-Based Tiering (VTR-2026-00702 Rev A)', url: 'https://sparta.aerospace.org/resources/VTR-2026-00702-Rev%20A%20-%20Ground%20System%20Cyber%20Defenses%20and%20Risk-Based%20Tiering.pdf', year: 2026 }] };
 
 const SPARTA_TAGS = {};
 
@@ -14435,6 +14458,109 @@ META['tabletop-008'] = {
   aegis: 'Walk it as the slide does: OSINT → Ground IT → Mission Control → Uplink → Impact. The one question that classifies the whole incident: did any RF capability touch the spacecraft? Here the answer is no — every step happened on Earth, and the command was authentic because it came through the real command path. That is why segmentation, not TRANSEC, is the fix.',
 };
 
+TABLETOP.archetypes['cross-domain'] = {
+  name: 'Cross-Domain Capstone — One Window, Four Segments',
+  archetype: 'cross-domain',
+  domain: 'Shared PNT dependency across Ground · Space · Maritime · Aviation',
+  ttp_chain: 'One correlated window: Earth-side command-plane change ∥ shared-GNSS position/timing divergence observed across a vessel, an aircraft and a teleport',
+  build(rng, f) {
+    const ship = rng.choice(['MV CORVUS TRADER', 'MV HALCYON STAR', 'MV NORTH REACH', 'MV ARGENT DAWN']);
+    const acft = 'N' + rng.int(100, 899) + rng.choice(['CA', 'MP', 'TX', 'EV']);
+    const area = rng.choice(['the Galveston approach', 'the Savannah approach', 'the Delaware Bay approach', 'the Puget Sound approach']);
+    const beam = rng.choice(['the coastal L-band service beam', 'the regional user beam', 'the maritime/aero service beam']);
+    const change = rng.choice([
+      'a transponder channel-plan change that narrows the coastal service beam',
+      'a beam-map update that blanks the coastal service area',
+      'a user-beam switch to a lightly-used transponder',
+    ]);
+
+    // True-positive observations. Each is telemetry the fusion SOC actually sees.
+    // "why" teaches the trust boundary, not attacker mechanics.
+    const truePositives = [
+      { id: 'A1', time: f.timeUTC, src: 'Teleport Timing', text: `GNSS timing disturbance at the <strong>${f.org}</strong> teleport (${f.region}) — the ground station's satellite antenna site. Its GNSS-disciplined clock lost lock, so the holdover oscillator (a local crystal that free-runs to keep time when GNSS drops) engaged automatically. The site's NTP time-server quality dropped a notch (its "stratum," or distance-from-reference level, degraded) but service held.`, weight: 'high', why: 'Trust boundary #1 — GNSS → ground timing. The ground segment silently depends on GNSS for time. Holdover is the designed fallback; the fact that it engaged is the first thread to pull.' },
+      { id: 'A2', time: `+${rng.int(1,6)}m`, src: 'Maritime (AIS)', text: `Vessel <strong>${ship}</strong> near ${area}: its broadcast AIS position steps ~${rng.int(2,6)} NM inland of its track, while the port\'s shore radar and the vessel\'s own inertial log keep it in the channel.`, weight: 'critical', why: 'Trust boundary #2 — AIS is an <em>unauthenticated</em> position report derived from GNSS. The divergence between AIS and an independent source (radar/inertial) is the detection, not the AIS value itself.' },
+      { id: 'A3', time: `+${rng.int(1,6)}m`, src: 'Aviation (ADS-B)', text: `Aircraft <strong>${acft}</strong> on the same approach: its ADS-B position disagrees with the primary-radar and multilateration (MLAT) solution by a few miles during the same minutes.`, weight: 'critical', why: 'Trust boundary #3 — ADS-B is also an unauthenticated GNSS-derived report. The cross-check works because primary radar is a true skin-paint, GNSS-free anchor; MLAT is independent of the <em>target\'s</em> GNSS (it times the transponder replies), though its own ground-receiver clocks should also be watched during a regional GNSS timing event. Two platforms diverging the same way in the same window points to a <em>shared root</em>, not two independent receiver faults.' },
+      { id: 'A4', time: `+${rng.int(20,120)}m`, src: 'Command Audit Log', text: `A fully authenticated configuration command reaches <strong>${f.spacecraft}</strong> through the operational command path: ${change}. It matches no change ticket, and the on-shift operators did not initiate it. No RF hardware involved.`, weight: 'critical', why: 'Trust boundary #4 — GS → spacecraft. The command is <em>valid</em> (it authenticated) but not <em>authorized</em> (no ticket, no operator). Valid ≠ authorized is the whole lesson of the ground command plane.' },
+      { id: 'A5', time: `+${rng.int(5,20)}m`, src: 'Fusion Correlation', text: `The ${beam} that ${ship} and ${acft} were using for data links degrades right as the payload change takes effect — and the PNT divergence and the command both fall inside the same ~2-hour window.`, weight: 'high', why: 'The capstone insight: these are not four tickets. One window ties a shared-PNT divergence (maritime + aviation + ground timing) to an Earth-side command-plane change. Correlation across segments is what a single-domain analyst misses.' },
+    ];
+
+    const redHerrings = [
+      { id: 'R1', time: `-${rng.int(1,4)}h`, src: 'Space Weather', text: `NOAA SWPC issued a minor ionospheric-scintillation advisory for low latitudes earlier today; mild single-frequency GNSS degradation possible.`, weight: 'low', why: 'Real natural PNT noise, but it is diffuse and low-latitude — it does not explain two specific platforms stepping the same direction at one teleport\'s window.' },
+      { id: 'R2', time: `-${rng.int(1,3)}d`, src: 'Port Authority', text: `Scheduled maintenance on a shore-side AIS receiver created known coverage gaps near the terminal this week.`, weight: 'low', why: 'A coverage gap drops reports; it does not move a vessel\'s reported position inland while radar holds it in the channel.' },
+      { id: 'R3', time: `-${rng.int(2,6)}d`, src: 'Spacecraft Ops Log', text: `${f.spacecraft} auto-recovered from a single-event upset (SEU) after a solar particle event last week. Nominal since.`, weight: 'low', why: 'A radiation SEU is an onboard fault, not a commanded configuration change logged with valid authentication.' },
+      { id: 'R4', time: `+${rng.int(2,5)}h`, src: 'Email Gateway', text: `Routine phishing wave to finance@ blocked and quarantined (${rng.int(20,70)} messages, spoofed vendor domain).`, weight: 'low', why: 'Background phishing noise, unrelated to the correlated multi-segment event under analysis.' },
+      { id: 'R5', time: `-${rng.int(6,24)}h`, src: 'Flight Dynamics', text: `A routine station-keeping maneuver for ${f.spacecraft} was planned and approved via the normal change process for this week.`, weight: 'low', why: 'A legitimate scheduled maneuver with a ticket — the opposite of the no-ticket config command in A4. Do not conflate them.' },
+    ];
+
+    const classifications = [
+      { id: 'C1', text: 'One correlated window: a shared GNSS position/timing divergence across maritime, aviation and ground timing, plus an Earth-side valid-but-unauthorized command-plane change — four trust boundaries, one incident', correct: true },
+      { id: 'C2', text: 'Four independent, coincidental faults (a vessel GPS fault, an aircraft avionics fault, a teleport clock glitch, and a separate ops error)', correct: false },
+      { id: 'C3', text: 'A pure space-weather PNT outage degrading everything in the region', correct: false },
+      { id: 'C4', text: 'An onboard spacecraft malfunction (SEU / flight-software bug) that cascaded to users', correct: false },
+      { id: 'C5', text: 'A single-vessel navigation error reported to the Coast Guard', correct: false },
+      { id: 'C6', text: 'A direct RF uplink replay/spoof against the satellite command channel', correct: false },
+    ];
+
+    const triageOptions = [
+      { id: 'T1', text: `Cross-check ${ship} and ${acft} against independent, non-GNSS sources (shore radar, MLAT, inertial) and issue a navigation-safety advisory: treat GNSS position as suspect in ${area}`, good: true, why: 'Directly answers boundaries #2/#3 — the defense against an unauthenticated position report is an independent cross-reference, and user safety comes first.' },
+      { id: 'T2', text: `Place ${f.spacecraft} command plane under two-person authorization / command lockout and validate the beam-config change against change records before any further commanding`, good: true, why: 'Answers boundary #4 — stop further valid-but-unauthorized commanding and confirm the change was never authorized, without necessarily safing the spacecraft.' },
+      { id: 'T3', text: 'Open ONE correlated incident spanning all four segments; preserve ground/space/maritime/aviation logs; notify Space-ISAC and the maritime & aviation sector partners', good: true, why: 'The capstone action — treat it as one cross-domain event, not four tickets, and bring in the fused reporting path.' },
+      { id: 'T4', text: 'Keep the teleport on holdover timing and monitor GNSS integrity flags before trusting site time again', good: true, why: 'Answers boundary #1 — the designed fallback is correct; do not re-slew to a disturbed GNSS source until integrity is confirmed.' },
+      { id: 'T5', text: 'Tell the one vessel its GPS is broken and close the maritime ticket', good: false, why: 'Misses the scope entirely — the same divergence hit an aircraft and the teleport in the same window. This is not one unit\'s fault.' },
+      { id: 'T6', text: 'Attribute everything to the space-weather advisory and close', good: false, why: 'The scintillation advisory is a red herring; it cannot explain a no-ticket authenticated command in the audit log.' },
+      { id: 'T7', text: 'Rotate the RF uplink encryption keys', good: false, why: 'Reaching for key rotation as containment is an understandable instinct, but RF transmission-security keys protect the link against injection — and there is no evidence of RF or key compromise here (A4 says "no RF hardware involved" and the command authenticated correctly). The gap is command authorization / change-control, not link crypto, so rotating keys treats the wrong layer.' },
+      { id: 'T8', text: 'Reboot the teleport modem and resume normal operations', good: false, why: 'Does nothing about the command-plane change or the shared-PNT exposure; it just resets the symptom.' },
+    ];
+
+    // SPARTA CMs + one clearly-labeled resilient-PNT control (renderer prints name/why).
+    const sparta_cms = [
+      { id: 'CM0034', name: 'Monitor Critical Telemetry Points', tier: 1, segment: 'ground+space', good: true, why: 'An authenticated command outside a change window with no ticket is the detectable signature (A4). Alerting on it — and reviewing the audit record (NIST 800-53 AU-6) — is the fastest catch.' },
+      { id: 'CM0054', name: 'Two-Person Rule', tier: 1, segment: 'ground', good: true, why: 'The decisive control for boundary #4. The command authenticated correctly, so more authentication would not have stopped it — the gap is authorization. A two-person rule on commanding (SPARTA CM0054, NIST 800-53 AC-3(2) Dual Authorization) means one valid credential cannot issue an unticketed change alone.' },
+      { id: 'CM0038', name: 'Segmentation', tier: 1, segment: 'ground', good: true, why: 'Keeps the commanding path isolated so an Earth-side change cannot be reached from general IT — the structural protection for the command plane.' },
+      { id: 'PNT-XCHK', name: 'Resilient PNT — independent cross-check & holdover (NIST IR 8323r1)', tier: 1, segment: 'ground+users', good: true, why: 'The cross-domain control: every segment validates GNSS-derived position/time against an independent source (radar/MLAT/inertial/holdover) rather than trusting it blindly.' },
+      { id: 'CM0029', name: 'TRANSEC', tier: 1, segment: 'ground+space', good: false, why: 'Transmission security protects the RF link. No RF injection happened — the command was authentic over the ground path, and GNSS divergence is an input-trust problem, not a link-confidentiality one.' },
+      { id: 'CM0014', name: 'Secure Boot', tier: 1, segment: 'space', good: false, why: 'Onboard boot integrity. The command authenticated correctly and no malformed code ran — secure boot does not apply.' },
+      { id: 'CM0045', name: 'Error Detection and Correcting Memory', tier: 3, segment: 'space', good: false, why: 'ECC memory addresses radiation bit-flips — that is the SEU red herring (R3), not this correlated event.' },
+      { id: 'CM0024', name: 'Anti-Counterfeit Hardware', tier: 2, segment: 'development', good: false, why: 'Supply-chain hardware assurance; irrelevant to a shared-PNT + command-authorization incident.' },
+    ];
+    const correct_cm_ids = sparta_cms.filter(c => c.good).map(c => c.id);
+
+    return {
+      context: { ship, acft, area, beam, change },
+      alerts: [truePositives[0], ...[...truePositives.slice(1), ...redHerrings.slice().sort(() => rng.next() - 0.5).slice(0, rng.int(2,3))].sort(() => rng.next() - 0.5)],
+      signalIds: truePositives.map(a => a.id),
+      noiseIds:  redHerrings.map(a => a.id),
+      classifications: classifications.slice().sort(() => rng.next() - 0.5),
+      correctClassification: 'C1',
+      triageOptions: triageOptions.slice().sort(() => rng.next() - 0.5),
+      correctTriageIds: triageOptions.filter(t => t.good).map(t => t.id),
+      sparta_cms: sparta_cms.slice().sort(() => rng.next() - 0.5),
+      correctCmIds: correct_cm_ids,
+    };
+  },
+
+  briefHtml(s, f) {
+    return `You are the duty analyst at a regional <strong>${f.soc}</strong> fusion desk — a shared operations center that watches space, maritime and aviation telemetry side by side rather than one domain at a time.
+      Over one two-hour window you are handed telemetry from four places at once — a teleport, a vessel, an aircraft, and a satellite command log.
+      Each segment's own operators see only their slice and each wants to close a small ticket. Your shift lead (<strong>${f.shiftLead}</strong>) asks the capstone question:
+      <em>is this four coincidences, or one event crossing four trust boundaries?</em> Triage the board, classify it, and choose the response.`;
+  },
+};
+
+CHALLENGES['tabletop-009'] = TABLETOP.makeEngine('cross-domain');
+
+META['tabletop-009'] = {
+  brief: `<strong>Class B procedurally-generated capstone tabletop — not a real incident.</strong><br><br>This is the cross-domain capstone: one correlated window, four segments (ground · space · maritime · aviation). You sit at a fusion desk where each segment's operators see only their own slice. Your job is to decide whether four small tickets are really <em>one</em> event walking across four trust boundaries — a shared GNSS dependency plus an Earth-side command-plane change.<br><br><strong>Four sections:</strong><br>① Triage the board (signal vs. noise, across all four segments)<br>② Classify the event (one correlated incident vs. coincidental faults)<br>③ Authorize response actions (per trust boundary)<br>④ Pick the countermeasures that address the shared dependency and the command plane<br><br>Each launch varies the vessel, aircraft, approach area, affected beam and the specific configuration change.`,
+  debrief: `The capstone trains the one skill single-domain drills cannot: <strong>correlation across trust boundaries</strong>. Four boundaries appear in one window — (1) GNSS → ground timing, (2) AIS as an unauthenticated maritime position report, (3) ADS-B as an unauthenticated aviation position report, and (4) the ground→spacecraft command path where a command can be <em>valid</em> (authenticated) yet <em>unauthorized</em> (no ticket, no operator). The unifying thread is that GNSS is a <em>shared, untrusted input</em> many segments silently depend on, and the ground command plane is the single place where Earth-side access becomes orbital effect. A maritime analyst, an aviation analyst and a satellite operator each looking at their own slice would file three unrelated tickets; the fusion analyst sees one event.<br><br><strong>The defenses line up by boundary:</strong> independent, non-GNSS cross-checks and holdover timing for the PNT boundaries (the resilient-PNT practice of <em>NIST IR 8323r1</em>, which applies the full NIST CSF — Identify/Protect/Detect/Respond/Recover — to PNT disruption and manipulation); and, for the command plane, the <em>two-person rule</em> (SPARTA CM0054 / NIST 800-53 AC-3(2)) rather than more authentication — the command authenticated correctly, so the gap is authorization — backed by telemetry monitoring (CM0034) and segmentation (CM0038). RF-side and space-side countermeasures (TRANSEC, Secure Boot, ECC) do not help here — no RF injection occurred, the command authenticated correctly, and the SEU is a red herring. This capstone builds directly on the PNT, ADS-B, AIS and ground-segment drills elsewhere in the lab; it does not introduce new attack content, only the discipline of reading them together.`,
+  objectives: ['Correlate telemetry across four segments and decide "one event vs. four coincidences"', 'Name each of the four trust boundaries (GNSS→timing, AIS, ADS-B, GS→spacecraft command)', 'Apply "valid ≠ authorized" to a ground command-plane change', 'Match each boundary to its control: independent PNT cross-check (IR 8323r1) for the shared dependency; two-person rule / monitoring / segmentation (CM0054/CM0034/CM0038) for the command plane'],
+  pass: 'Score ≥65% combined AND classify the event as one correlated cross-domain incident.',
+  fail: 'Common errors: (a) classifying as four independent faults — missing that two platforms + the teleport diverge in the same window; (b) blaming space weather or the SEU (red herrings); (c) treating it as an RF uplink attack (no RF was used); (d) closing a single-segment ticket (telling one vessel its GPS is broken) instead of opening one correlated incident.',
+  concepts: ['Cross-domain correlation', 'Trust boundary', 'Shared GNSS dependency', 'Unauthenticated surveillance (AIS/ADS-B)', 'Valid vs. authorized commanding', 'Resilient PNT', 'Fusion SOC'],
+  tools: ['Fusion SOC console', 'Independent position sources (radar / MLAT / inertial)', 'Zeek (conn/notice correlation across captures)', 'Mission-control audit log', 'GNSS integrity monitoring'],
+  aegis: 'Resist the pull to close four small tickets. Ask one question of the whole board: do these observations share a window and a root? Two unauthenticated position reports (AIS, ADS-B) stepping the same way while a teleport loses GNSS lock is a shared-PNT signature; a no-ticket authenticated command in the same window is the command-plane boundary. The fix is split cleanly: independent cross-checks for the PNT boundaries, authorization + monitoring + segmentation for the command plane. Neither TRANSEC nor Secure Boot is the answer, because nothing here is an RF injection or a code-integrity failure.',
+};
+
+
 SPARTA_TAGS['tabletop-008'] = {
   techniques: [
     { id:'IA-0007', name:'Compromise Ground System', tactic:'Initial Access', tactic_id:'ST0003', url:'https://sparta.aerospace.org/technique/IA-0007/', status:'verified',
@@ -14449,6 +14575,24 @@ SPARTA_TAGS['tabletop-008'] = {
   ],
   note:'Phase 2 heat-mapping exercise: a full REC→IMP kill chain walking the "example SPARTA attack path." Reinforces that recent real incidents (KA-SAT/JAXA/POLSA/ESA) reached the command plane from Earth without RF.',
 };
+
+SPARTA_TAGS['tabletop-009'] = {
+  techniques: [
+    { id:'IA-0007.02', name:'Malicious Commanding via Valid GS', tactic:'Initial Access', tactic_id:'ST0003', url:'https://sparta.aerospace.org/technique/IA-0007/02/', status:'verified',
+      note:'The command-plane arm: an authenticated-but-unauthorized configuration command through the legitimate ground station — IA-0007.02.' },
+    { id:'EX-0014.04', name:'Spoofing: Position, Navigation, and Timing', tactic:'Execution', tactic_id:'ST0004', url:'https://sparta.aerospace.org/technique/EX-0014/04/', status:'partial',
+      note:'The shared-PNT arm, position side (A2/A3): the maritime and aviation reports diverge as GNSS-derived position is manipulated. Tagged partial because the drill shows the downstream, cross-segment <em>observation</em> rather than asserting an on-platform spoof.' },
+    { id:'EX-0016', name:'Jamming', tactic:'Execution', tactic_id:'ST0004', url:'https://sparta.aerospace.org/technique/EX-0016/', status:'partial',
+      note:'The shared-PNT arm, timing side (A1): loss of GNSS lock at the teleport forces holdover. Tagged partial — the drill observes the effect, not the emitter.' },
+  ],
+  countermeasures: [
+    { id:'CM0034', name:'Monitor Critical Telemetry Points', url:'https://sparta.aerospace.org/countermeasures/CM0034/', status:'partial' },
+    { id:'CM0054', name:'Two-Person Rule', url:'https://sparta.aerospace.org/countermeasures/CM0054/', status:'partial' },
+    { id:'CM0038', name:'Segmentation', url:'https://sparta.aerospace.org/countermeasures/CM0038/', status:'partial' },
+  ],
+  scope_note:'Capstone correlation exercise. SPARTA tags the command-plane arm directly (IA-0007.02, countered by the two-person rule CM0054 — the command authenticated correctly, so the gap is authorization, not authentication); the shared-PNT arm maps to EX-0014.04 (spoofing) and EX-0016 (jamming) and is governed in depth by NIST IR 8323r1 resilient-PNT practice. The learning target is cross-boundary correlation, not a single technique.',
+};
+
 
 // META entry — pre-brief screen content
 META['tabletop-005'] = {
@@ -21730,8 +21874,8 @@ META['has4-003'].hints = [
 
 
 
-const BUILD_ID = 'AS-29.24';
-const BUILD_UTC = '2026-11-09T04:10:52Z';
+const BUILD_ID = 'AS-29.25';
+const BUILD_UTC = '2026-12-06T22:34:18Z';
 // ═══════════════════════════════════════════════════════════════════════════════
 // RF FOUNDATIONS TRACK (Phase 3) — original, fully in-browser signal-reading drills
 // ═══════════════════════════════════════════════════════════════════════════════
