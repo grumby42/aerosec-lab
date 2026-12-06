@@ -6,7 +6,7 @@
 <title>AeroSec Lab</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2712%27 fill=%27%230a0e17%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2714%27 fill=%27none%27 stroke=%27%234dabf7%27 stroke-width=%274%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%274%27 fill=%27%234dabf7%27/%3E%3Cline x1=%2732%27 y1=%276%27 x2=%2732%27 y2=%2718%27 stroke=%27%234dabf7%27 stroke-width=%274%27/%3E%3C/svg%3E">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://api.anthropic.com; object-src 'none'; base-uri 'none'; frame-src 'none'">
-<!-- AeroSec Lab | build:AS-29.26 | shipped:2026-12-06T22:58:47utc | head:29 maritime bus & protocol track (mar-001..004): NMEA 0183/2000, AIS, J1939 CAN decode; SME-verified -->
+<!-- AeroSec Lab | build:AS-29.27 | shipped:2026-12-06T23:09:36utc | head:29 avionics databus extension (adsb-009..011): ARINC 429 word/BNR decode + AFDX VL/redundancy; SME-verified -->
 <style>
 /* ═══════════════════════════════════════════════════════════════════════════ */
 /* AeroSec Lab — Stylesheet                                                  */
@@ -4488,6 +4488,10 @@ const CATALOG = [
   {id:'adsb-005', track:'adsb', type:'qualifier',   year:null, name:'Airborne Velocity Decode',  sub:'Extract ground speed and heading from EW/NS velocity components',          diff:2, xp:100, mins:30, engine:'native'},
   {id:'adsb-006', track:'adsb', type:'qualifier',   year:null, name:'Spoofing Detection',        sub:'Identify a spoofed aircraft from position jump analysis in a live feed',    diff:3, xp:200, mins:40, engine:'native'},
   {id:'adsb-007', track:'adsb', type:'qualifier',   year:null, name:'Traffic Pattern Anomaly',   sub:'Detect impossible maneuvers in multi-aircraft surveillance data',          diff:3, xp:200, mins:45, engine:'native'},
+  // ── AVIONICS DATABUS EXTENSION (ARINC 429 / ARINC 664 AFDX) ──────────────────
+  {id:'adsb-009', track:'adsb', type:'qualifier', year:null, name:'ARINC 429 Word Decode',       sub:'Label (octal) / SDI / SSM / odd parity from a 32-bit word — and the label bit-order trap', diff:3, xp:150, mins:25, engine:'native'},
+  {id:'adsb-010', track:'adsb', type:'qualifier', year:null, name:'ARINC 429 BNR Data Decode',    sub:'Two\'s-complement 19-bit field × resolution → signed engineering value', diff:3, xp:150, mins:20, engine:'native'},
+  {id:'adsb-011', track:'adsb', type:'qualifier', year:null, name:'AFDX Virtual Link & Redundancy', sub:'ARINC 664 P7: VL ID in the destination MAC; dual-network dedup by sequence number', diff:4, xp:200, mins:30, engine:'native'},
   {id:'adsb-008', track:'adsb', type:'finals',      year:null, name:'ADS-B Security Assessment', sub:'Identify protocol vulnerabilities from real-world attack scenarios',        diff:2, xp:150, mins:35, engine:'native'},
   // ── MARITIME BUS & PROTOCOL SECURITY ────────────────────────────────
   {id:'mar-001', track:'maritime', type:'micro',     year:null, name:'NMEA 0183 Sentence & Checksum', sub:'XOR checksum over a bridge serial sentence — integrity vs authenticity', diff:2, xp:100, mins:20, engine:'native'},
@@ -6015,6 +6019,9 @@ const POSTURE_CATEGORIES = {
 // ── Per-Challenge Regulatory + Posture + Reference Data ──────────────────────
 // Keyed by challenge ID. Merged into META at runtime.
 const COMPLIANCE = {};
+COMPLIANCE['adsb-009'] = { posture:'defense', frameworks:[{ id:'ARINC-429', name:'ARINC 429 Part 1 — Mark 33 Digital Information Transfer System (DITS)', note:'Defines the 32-bit word: label, SDI, data, SSM, odd parity.' },{ id:'DO-326A', name:'RTCA DO-326A / EUROCAE ED-202A — Airworthiness Security Process', note:'The governing airworthiness cybersecurity process for avionics buses.' }], references:[{ type:'standard', title:'ARINC 429 Part 1 — Mark 33 Digital Information Transfer System (DITS): Functional Description, Electrical Interfaces, Label Assignments and Word Formats', url:'https://saemobilus.sae.org/standards/arinc429p1-19-429p1-19-digital-information-transfer-system-dits-part-1-functional-description-electrical-interfaces-label-assignments-word-formats', year:null },{ type:'standard', title:'RTCA DO-326A — Airworthiness Security Process Specification', url:'https://www.rtca.org/', year:2014 }] };
+COMPLIANCE['adsb-010'] = { posture:'defense', frameworks:[{ id:'ARINC-429', name:'ARINC 429 — Mark 33 DITS (BNR data encoding)', note:'BNR two\'s-complement numeric parameters scaled by a fixed LSB.' },{ id:'DO-326A', name:'RTCA DO-326A / EUROCAE ED-202A', note:'Airworthiness security process context for the data a bus carries.' }], references:[{ type:'standard', title:'ARINC 429 Part 1 — Mark 33 Digital Information Transfer System (DITS): Functional Description, Electrical Interfaces, Label Assignments and Word Formats', url:'https://saemobilus.sae.org/standards/arinc429p1-19-429p1-19-digital-information-transfer-system-dits-part-1-functional-description-electrical-interfaces-label-assignments-word-formats', year:null }] };
+COMPLIANCE['adsb-011'] = { posture:'defense', frameworks:[{ id:'ARINC-664P7', name:'ARINC 664 Part 7 — Aircraft Data Network: Avionics Full-Duplex Switched Ethernet (AFDX)', note:'Virtual links, dual redundant networks, sequence-number redundancy management. AFDX is an Airbus trademark.' },{ id:'DO-326A', name:'RTCA DO-326A / EUROCAE ED-202A — Airworthiness Security Process', note:'Governing airworthiness cybersecurity framework.' },{ id:'DO-356A', name:'RTCA DO-356A / ED-203A — Airworthiness Security Methods and Considerations', note:'Methods companion to DO-326A.' }], references:[{ type:'standard', title:'ARINC 664 Part 7 — Aircraft Data Network, Part 7, Avionics Full-Duplex Switched Ethernet Network', url:'https://saemobilus.sae.org/standards/arinc664p7-1-664p7-1-aircraft-data-network-part-7-avionics-full-duplex-switched-ethernet-network', year:null },{ type:'standard', title:'RTCA DO-326A / DO-356A — Airworthiness Security', url:'https://www.rtca.org/', year:2014 }] };
 COMPLIANCE['mar-001'] = { posture:'defense', frameworks:[{ id:'IACS-UR-E26', name:'IACS UR E26 Rev.1 — Cyber resilience of ships', note:'Bridge sensor networks are treated as untrusted; checksum integrity is not source authenticity.' },{ id:'IACS-UR-E27', name:'IACS UR E27 Rev.1 — Cyber resilience of on-board systems and equipment', note:'Applies to the equipment producing and consuming NMEA sentences.' },{ id:'GUIDELINES-v5', name:'Guidelines on Cyber Security Onboard Ships (v5)', note:'Industry guidance on handling untrusted bridge inputs.' }], references:[{ type:'standard', title:'IACS UR E26 (Rev.1) — Cyber resilience of ships', url:'https://iacs.org.uk/resolutions/unified-requirements', year:2023 },{ type:'standard', title:'The Guidelines on Cyber Security Onboard Ships (v5)', url:'https://www.bimco.org/about-us-and-our-members/publications/the-guidelines-on-cyber-security-onboard-ships', year:2024 }] };
 COMPLIANCE['mar-002'] = { posture:'defense', frameworks:[{ id:'IACS-UR-E26', name:'IACS UR E26 Rev.1 — Cyber resilience of ships', note:'Position inputs to ECDIS/autopilot require cross-checking; a valid checksum is not trust.' },{ id:'IMO-MSC.428(98)', name:'IMO Resolution MSC.428(98)', note:'Maritime cyber risk must be managed in the ship safety management system.' },{ id:'NIST-IR-8323r1', name:'NIST IR 8323r1 — Foundational PNT Profile', note:'Independent, non-GNSS cross-checks for position/timing resilience.' }], references:[{ type:'standard', title:'IMO Resolution MSC.428(98) — Maritime Cyber Risk Management in Safety Management Systems', url:'https://www.imo.org/en/OurWork/Security/Pages/Cyber-security.aspx', year:2017 },{ type:'standard', title:'NIST IR 8323r1 — Foundational PNT Profile', url:'https://nvlpubs.nist.gov/nistpubs/ir/2023/NIST.IR.8323r1.pdf', year:2023 }] };
 COMPLIANCE['mar-003'] = { posture:'defense', frameworks:[{ id:'ITU-R-M.1371', name:'ITU-R M.1371 — AIS technical characteristics', note:'Defines the AIS message/MMSI structure decoded here; no authentication is specified.' },{ id:'GUIDELINES-v5', name:'Guidelines on Cyber Security Onboard Ships (v5)', note:'AIS is an untrusted input; correlate with radar and other sensors.' }], references:[{ type:'standard', title:'ITU-R M.1371-5 — Technical characteristics for an automatic identification system using time division multiple access in the VHF maritime mobile band', url:'https://www.itu.int/rec/R-REC-M.1371-5-201402-I/en', year:2014 },{ type:'tool', title:'AIS-catcher — AIS decoder (file input)', url:'https://github.com/jvde-github/AIS-catcher', year:2026 }] };
@@ -6065,6 +6072,22 @@ COMPLIANCE['mar-004'] = { posture:'defense', frameworks:[{ id:'IACS-UR-E27', nam
 //     verified for this specific challenge. SHOWN TO USERS. Required for any entry
 //     that includes partial or unverified citations.
 const HANDS_ON_EXTENSION = {};
+
+HANDS_ON_EXTENSION['adsb-009'] = {
+  online: [
+    { name: 'Python bit-parsing (int(hex,16) and bit slicing)', url: 'https://docs.python.org/3/library/stdtypes.html#int', cost: 'free', verified: '2026-12-06', notes: 'Expand a 32-bit word and slice the label/SDI/data/SSM fields; verify odd parity with bin(word).count(\'1\').' },
+  ],
+  verification_notes: 'Decode only. No bus hardware required; words are parsed as data.'
+};
+HANDS_ON_EXTENSION['adsb-011'] = {
+  online: [
+    { name: 'Wireshark (+ third-party AFDX plugin) — passive pcap analysis', url: 'https://www.wireshark.org/', cost: 'free', verified: '2026-12-06', notes: 'Stock Wireshark shows AFDX as plain Ethernet — read the VL ID from the destination-MAC bytes by hand, or add a third-party AFDX plugin (e.g. redlab-i/wireshark-plugin-afdx) to dissect virtual links and sequence numbers. Read-only analysis of a capture either way.' },
+  ],
+  hardware: [
+    { device: 'ARINC 429 interface (optional, bench only)', role: 'Physical avionics-bus bench if desired; not required for any drill', approx_cost_usd: 'quote-based', vendor_examples: 'Astronics Ballard Technology', notes: 'All drills are pure decode; hardware is listed only for completeness per the roadmap.' },
+  ],
+  verification_notes: 'Analysis only. Linux traffic shaping can approximate AFDX for learning but is NOT timing-accurate; Wireshark reads captures read-only. AFDX is a registered trademark of Airbus.'
+};
 
 HANDS_ON_EXTENSION['mar-001'] = {
   online: [
@@ -9580,6 +9603,9 @@ SPARTA_TAGS['adsb-005'] = { scope_note:_avScope('Airborne velocity (EW/NS) decod
 SPARTA_TAGS['adsb-006'] = { scope_note:_avScope('ADS-B position-jump spoofing is the aviation analog of PNT/RF spoofing (EX-0014 in space) — a strong cross-domain bridge for the planned PNT/GNSS track.') };
 SPARTA_TAGS['adsb-007'] = { scope_note:_avScope('Impossible-maneuver detection parallels space telemetry-integrity / anomaly monitoring.') };
 SPARTA_TAGS['adsb-008'] = { scope_note:_avScope('ADS-B has no authentication or encryption — the same unauthenticated-link problem SPARTA addresses for space command/telemetry.') };
+SPARTA_TAGS['adsb-009'] = { scope_note:_avScope('ARINC 429 word structure (label/SDI/data/SSM/parity) is avionics databus decoding — the aviation analog of link/frame parsing; governed by DO-326A/ED-202A, not SPARTA.') };
+SPARTA_TAGS['adsb-010'] = { scope_note:_avScope('BNR two\'s-complement decoding turns ARINC 429 bits into engineering units; a flight-safety decode discipline in the airworthiness-security scope (DO-326A/ED-202A).') };
+SPARTA_TAGS['adsb-011'] = { scope_note:_avScope('AFDX (ARINC 664 P7) virtual links and dual-network redundancy are deterministic avionics Ethernet; the defensive point is modelling both networks. Airworthiness security is DO-326A/ED-202A.') };
 
 // ── SPARTA renderer ──────────────────────────────────────────────────────────
 function renderSpartaTag(challengeId, containerEl) {
@@ -21918,8 +21944,8 @@ META['has4-003'].hints = [
 
 
 
-const BUILD_ID = 'AS-29.26';
-const BUILD_UTC = '2026-12-06T22:58:47Z';
+const BUILD_ID = 'AS-29.27';
+const BUILD_UTC = '2026-12-06T23:09:36Z';
 // ═══════════════════════════════════════════════════════════════════════════════
 // RF FOUNDATIONS TRACK (Phase 3) — original, fully in-browser signal-reading drills
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -23532,6 +23558,122 @@ META['mar-004'] = {
   tools:['python3','can-utils (candump)','Linux vcan / SocketCAN'],
   aegis:'Fields MSB→LSB: prio(3) rsvd(1) DP(1) PF(8) PS(8) SA(8). SA = low byte. PGN = (DP<<16)|(PF<<8), plus |PS only when PF≥240. No source auth on the bus.',
   writeups:[{author:'SAE J1939 / NMEA 2000',insight:'Practice safely on a Linux vcan interface with can-utils — no adapter, no boat. The decode skill transfers straight to automotive and industrial CAN.'}]
+};
+
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// AVIONICS DATABUS EXTENSION (to the ADS-B track) — ARINC 429 & ARINC 664 P7 / AFDX
+// Roadmap §2.2. Decode/parse only, as data. AFDX is a registered trademark of Airbus.
+// ═══════════════════════════════════════════════════════════════════════════════
+CHALLENGES['adsb-009'] = {
+  name:'ARINC 429 Word Decode',
+  generate(seed){
+    const rng=mkRng(seed);
+    const label=rng.int(1,255), sdi=rng.int(0,3), data=rng.int(0,0x7FFFF), ssm=rng.int(0,3);
+    const labelBits=label.toString(2).padStart(8,'0');
+    const b31=labelBits+sdi.toString(2).padStart(2,'0')+data.toString(2).padStart(19,'0')+ssm.toString(2).padStart(2,'0');
+    const ones=b31.split('').filter(c=>c==='1').length;
+    const parity=(ones%2===0)?'1':'0';
+    const bits=b31+parity;
+    const word=parseInt(bits,2)>>>0;
+    const hex='0x'+word.toString(16).toUpperCase().padStart(8,'0');
+    const octLabel=label.toString(8).padStart(3,'0');
+    const ssmBits=ssm.toString(2).padStart(2,'0');
+    const askLabel=rng.next()<0.6;
+    const s={ hex, bits, octLabel, ssm, ssmBits, parity, askLabel, answer:askLabel?octLabel:ssmBits };
+    s.problem=this.render(s); return s;
+  },
+  render(s){ return `<span style="color:var(--cy);font-weight:bold">ARINC 429 — WORD DECODE</span>\n\nARINC 429 is a one-way, point-to-point avionics databus (one transmitter, up to 20 receivers). Each 32-bit word:\n\n<span style="color:var(--gn)">  WORD = ${s.hex}</span>\n\n<span style="color:var(--tx3)">Convention for THIS capture: bit 1 is the MOST significant bit of the hex value above, bit 32 the least.\nFields (ARINC 429 standard numbering, bit 1 transmitted first):\n  bits 1-8  = Label      bits 9-10 = SDI (source/destination identifier)\n  bits 11-29 = Data      bits 30-31 = SSM (sign/status matrix)   bit 32 = Parity\nOdd parity is the ARINC 429 convention: the whole 32-bit word carries an odd number of 1s.\nThe Label is written as 3 OCTAL digits from bits 1-8, with bit 1 as the MSB.\n(Real hardware often stores the label byte bit-reversed / in the low octet — a classic ARINC 429 trap. Here the convention is pinned above, so there is one correct reading.)</span>\n\n<strong style="color:var(--am)">${s.askLabel?'Decode the Label as 3 OCTAL digits, with leading zeros (e.g. 047).':'What is the SSM (bits 30-31) as two binary digits (e.g. 10)?'}</strong>`; },
+  verify(seed,sub){ const p=this.generate(seed); const t=String(sub).trim().toLowerCase().replace(/^0o/,''); return t===p.answer.toLowerCase(); },
+  hints:['Expand the hex to 32 bits with bit 1 as the MSB.','Label = bits 1-8 as an 8-bit value (bit 1 the MSB); convert to octal, 3 digits.','SSM is bits 30-31.'],
+  writeups:[{author:'ARINC 429 specification',insight:'The label bit-order (device may store it reversed) is the #1 ARINC 429 decoding error. Pinning the convention in-capture is exactly what a real analyst must do before trusting any label.'}]
+};
+
+CHALLENGES['adsb-010'] = {
+  name:'ARINC 429 BNR Data Decode',
+  generate(seed){
+    const rng=mkRng(seed);
+    const res=rng.choice([0.125,0.25,0.5,1,2,4]);
+    const raw=rng.int(0,0x7FFFF);
+    const signed=(raw & 0x40000)? raw-0x80000 : raw;
+    const value=parseFloat((signed*res).toFixed(5));
+    const bits=raw.toString(2).padStart(19,'0');
+    const s={ bits, raw, res, signed, value, answer:value };
+    s.problem=this.render(s); return s;
+  },
+  render(s){ return `<span style="color:var(--cy);font-weight:bold">ARINC 429 — BNR DATA DECODE</span>\n\nMost ARINC 429 numeric parameters are BNR (two's-complement binary) scaled by a fixed resolution.\n\nData field (bits 11-29, 19 bits), shown MSB-first:\n<span style="color:var(--gn)">  ${s.bits}</span>\n\n<span style="color:var(--tx3)">BNR rule for this parameter:\n  • the field is two's-complement; the field MSB (bit 29) is the SIGN bit\n  • each least-significant bit (LSB) = ${s.res} units\nDecoded value = (signed field value) x (LSB resolution).\n(Real labels define their own significant-bit count and resolution — often fewer than 19 bits — and some carry the sign in the SSM instead; this word's width and LSB are stated above so there is one answer.)</span>\n\n<strong style="color:var(--am)">What is the decoded engineering value (a number, may be negative)?</strong>`; },
+  verify(seed,sub){ const p=this.generate(seed); const v=parseFloat(String(sub).trim()); if(!isFinite(v)) return false; return Math.abs(v-p.answer)<=Math.max(1e-6,p.res*0.001); },
+  hints:['Read the 19 bits as an integer; if the leftmost bit is 1, subtract 2^19 (two\'s complement).','Multiply the signed integer by the LSB resolution.'],
+  writeups:[{author:'ARINC 429 BNR data',insight:'Getting the sign bit and resolution right is the whole game: a flipped sign or a wrong LSB turns a valid altitude or airspeed into a dangerous one. Decode discipline here is a flight-safety property.'}]
+};
+
+CHALLENGES['adsb-011'] = {
+  name:'AFDX Virtual Link & Redundancy',
+  generate(seed){
+    const rng=mkRng(seed);
+    const mode=rng.choice(['vlid','dedup']);
+    if(mode==='vlid'){
+      const vlid=rng.int(1,65535);
+      const octs=[0x03,0x00,0x00,0x00,(vlid>>8)&0xFF,vlid&0xFF];
+      const mac=octs.map(o=>o.toString(16).toUpperCase().padStart(2,'0')).join(':');
+      const s={ mode, mac, vlid, answer:String(vlid) };
+      s.problem=this.render(s); return s;
+    }
+    const n=rng.int(4,7), startSN=rng.int(1,240);
+    const events=[]; const delivered=new Set();
+    for(let k=0;k<n;k++){
+      const sn=startSN+k;
+      const aArr=rng.next()<0.85, bArr=rng.next()<0.85;
+      const aOk=aArr&&rng.next()<0.85, bOk=bArr&&rng.next()<0.85;
+      if(aArr) events.push({net:'A',sn,ok:aOk});
+      if(bArr) events.push({net:'B',sn,ok:bOk});
+      if(aOk||bOk) delivered.add(sn);
+    }
+    const shuffled=events.slice().sort(()=>rng.next()-0.5);
+    const log=shuffled.map(e=>`  NET ${e.net}  SN=${e.sn}  CRC=${e.ok?'OK':'BAD'}`).join('\n');
+    const s={ mode, log, delivered:delivered.size, answer:String(delivered.size) };
+    s.problem=this.render(s); return s;
+  },
+  render(s){ if(s.mode==='vlid'){ return `<span style="color:var(--cy);font-weight:bold">AFDX (ARINC 664 P7) — VIRTUAL LINK ID</span>\n\nAFDX is deterministic, switched avionics Ethernet with redundant networks. <span style="color:var(--tx3)">(AFDX is a registered trademark of Airbus.)</span> A Virtual Link (VL) is a one-to-many logical channel; its 16-bit VL ID is carried in the Ethernet DESTINATION MAC, in the final 16 bits (the leading bits are a constant/administered field, not a physical destination).\n\n<span style="color:var(--gn)">  Destination MAC = ${s.mac}</span>\n\n<strong style="color:var(--am)">What is the Virtual Link ID? (decimal, e.g. 32769, or hex e.g. 0x8001)</strong>`; }
+    return `<span style="color:var(--cy);font-weight:bold">AFDX (ARINC 664 P7) — REDUNDANCY MANAGEMENT</span>\n\n<span style="color:var(--tx3)">(AFDX is a registered trademark of Airbus.)</span>\nEvery frame on a Virtual Link is sent on BOTH networks (A and B) carrying a 1-byte sequence number. The receiver's redundancy/integrity check: the FIRST copy with a valid CRC is delivered to the application; any later copy with a DUPLICATE sequence number is discarded. A frame is lost only if NO valid copy arrives on either network.\n(Simplified for this drill: in-order forwarding and the integrity/skew window are not modeled — count by the first-valid / duplicate-SN rule alone.)\n\nArrival log (in arrival order):\n<span style="color:var(--gn)">${s.log}</span>\n\n<strong style="color:var(--am)">How many frames are delivered to the application? (a whole number)</strong>`; },
+  verify(seed,sub){ const p=this.generate(seed); const t=String(sub).trim().replace(/^0x/i,''); return t===p.answer || parseInt(String(sub).trim(),10)===parseInt(p.answer,10); },
+  hints:['VL ID = the final two octets of the destination MAC, read as one 16-bit number.','For dedup: count the distinct sequence numbers that have at least one CRC=OK copy; duplicate SNs and all-BAD SNs add nothing.'],
+  writeups:[{author:'ARINC 664 Part 7 (AFDX) redundancy',insight:'"First valid wins, discard duplicate SN" is why AFDX tolerates a whole network failing without the application noticing — and why a defender models BOTH networks, not one.'}]
+};
+
+// ── META ─────────────────────────────────────────────────────────────────────
+META['adsb-009'] = {
+  brief:`ARINC 429 is the classic one-way avionics databus: one transmitter, up to 20 receivers, 32-bit words. Each word is Label (bits 1-8) · SDI (9-10) · Data (11-29) · SSM (30-31) · Parity (bit 32, odd). The label is written as three octal digits.<br><br><strong>Answer format:</strong> the 3-digit octal label, or the 2-bit SSM`,
+  debrief:`Reading an ARINC 429 word is the entry skill for avionics-bus analysis. The trap this drill pins down is the <em>label bit order</em>: the label occupies bits 1-8 with bit 1 as the MSB in standard numbering, but many transceivers and capture tools store the label byte bit-reversed or in the low octet, so the same wire word yields a different "label" depending on the tool's convention. A real analyst fixes the convention before trusting any decode — exactly what the prompt does here. Odd parity on bit 32 is the word's only integrity check; like NMEA and AIS, ARINC 429 has no authentication, which is why DO-326A/ED-202A treat bus inputs within the airworthiness security process rather than trusting the protocol.`,
+  objectives:['Expand a 32-bit ARINC 429 word into its five fields','Decode the octal label under a pinned bit convention','Read the SSM and understand odd parity as the only integrity check','Explain why label bit-order ambiguity causes real decode errors'],
+  pass:'Correct octal label (or SSM) under the stated bit convention.', fail:'Reading the label bits in the reversed order, or miscounting field boundaries.',
+  hints:['Hex → 32 bits, bit 1 = MSB.','Label = bits 1-8 as an octal number; SSM = bits 30-31.'],
+  concepts:['ARINC 429','label','SDI','SSM','odd parity','label bit-order','avionics databus'],
+  tools:['python3'],
+  aegis:'Expand the hex (bit 1 = MSB). Label = bits 1-8 → octal(3). SSM = bits 30-31. Parity (bit 32) makes the 32-bit word odd. Beware tools that reverse the label byte.',
+  writeups:[{author:'ARINC 429',insight:'DO-326A/ED-202A (airworthiness security) are the governing frameworks; ARINC 429 itself offers only a parity bit.'}]
+};
+META['adsb-010'] = {
+  brief:`ARINC 429 numeric parameters are usually BNR — two's-complement binary scaled by a fixed resolution, with the data-field MSB as the sign. Given the 19-bit data field and an LSB resolution, recover the engineering value.<br><br><strong>Answer format:</strong> the decoded value (a number, may be negative)`,
+  debrief:`BNR decoding is where a bus analyst turns bits into an altitude, airspeed or heading. Two things decide correctness: the sign bit (the field MSB, two's-complement) and the LSB resolution. Flip the sign or use the wrong resolution and a valid parameter becomes a dangerous one — which is why this is a flight-safety discipline, not just arithmetic. Real labels define their own significant-bit count and resolution; this drill states them explicitly so the mechanism is unambiguous.`,
+  objectives:['Interpret a 19-bit field as two\'s-complement (sign = field MSB)','Apply the LSB resolution to get engineering units','Produce a correctly-signed decoded value'],
+  pass:'Decoded value within one LSB of correct.', fail:'Ignoring the sign bit, or multiplying by the wrong resolution.',
+  hints:['If the leftmost of the 19 bits is 1, the value is negative: subtract 2^19.','value = signed_integer × LSB.'],
+  concepts:['ARINC 429','BNR','two\'s complement','resolution/LSB','engineering units'],
+  tools:['python3'],
+  aegis:'Read 19 bits; MSB set → subtract 2^19 (two\'s complement). Multiply by the LSB resolution. Sign + resolution are the two ways to get it dangerously wrong.',
+  writeups:[{author:'ARINC 429 BNR',insight:'BCD is the other common encoding; BNR is the two\'s-complement one practiced here.'}]
+};
+META['adsb-011'] = {
+  brief:`AFDX (ARINC 664 Part 7) is deterministic, switched avionics Ethernet with dual redundant networks. Traffic flows on Virtual Links (VLs); the 16-bit VL ID lives in the destination MAC, and redundancy management dedups the two networks by a 1-byte sequence number. (AFDX is a registered trademark of Airbus.)<br><br><strong>Answer format:</strong> the VL ID (decimal), or the count of delivered frames`,
+  debrief:`AFDX replaces a tangle of ARINC 429 wires with a deterministic switched network. Two ideas matter for a defender. First, addressing is logical: the "destination MAC" carries a Virtual Link ID (its final 16 bits), identifying data, not a box — so reading a VL ID is how you map who-talks-to-whom. Second, integrity rides on redundancy: every frame goes out both networks with a sequence number, the first valid-CRC copy wins, and duplicate sequence numbers are discarded, so a whole network can fail silently. Modelling BOTH networks (not one) is the defensive consequence. Linux traffic shaping can only approximate AFDX for learning — it is not timing-accurate — and DO-326A/ED-202A remain the governing airworthiness-security frameworks.`,
+  objectives:['Extract a 16-bit VL ID from an AFDX destination MAC','Apply AFDX redundancy: first valid CRC wins, duplicate sequence numbers discarded','Explain why a defender must model both redundant networks'],
+  pass:'Correct VL ID, or correct delivered-frame count.', fail:'Reading the wrong MAC octets for the VL ID, or counting duplicate/all-BAD sequence numbers as delivered.',
+  hints:['VL ID = final two octets of the destination MAC as one 16-bit number.','Delivered = distinct sequence numbers with at least one CRC=OK copy.'],
+  concepts:['AFDX','ARINC 664 Part 7','Virtual Link','VL ID','redundancy management','sequence number','deterministic Ethernet'],
+  tools:['python3','Wireshark + a third-party AFDX plugin (stock Wireshark shows AFDX as plain Ethernet)'],
+  aegis:'VL ID = low 16 bits of the dest MAC. Redundancy: first valid-CRC copy delivered, duplicate SN discarded; frame lost only if no valid copy on A or B. Model both networks.',
+  writeups:[{author:'ARINC 664 Part 7 (AFDX)',insight:'Wireshark dissects AFDX from a pcap — read-only analysis; Linux tc can shape an approximation but not a timing-accurate emulation.'}]
 };
 
 const App = {
