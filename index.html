@@ -6,7 +6,7 @@
 <title>AeroSec Lab</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2712%27 fill=%27%230a0e17%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2714%27 fill=%27none%27 stroke=%27%234dabf7%27 stroke-width=%274%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%274%27 fill=%27%234dabf7%27/%3E%3Cline x1=%2732%27 y1=%276%27 x2=%2732%27 y2=%2718%27 stroke=%27%234dabf7%27 stroke-width=%274%27/%3E%3C/svg%3E">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://api.anthropic.com; object-src 'none'; base-uri 'none'; frame-src 'none'">
-<!-- AeroSec Lab | build:AS-29.25 | shipped:2026-12-06T22:34:18utc | head:29 cross-domain capstone (tabletop-009): fusion-desk correlation across ground/space/maritime/aviation; SME-verified -->
+<!-- AeroSec Lab | build:AS-29.26 | shipped:2026-12-06T22:58:47utc | head:29 maritime bus & protocol track (mar-001..004): NMEA 0183/2000, AIS, J1939 CAN decode; SME-verified -->
 <style>
 /* ═══════════════════════════════════════════════════════════════════════════ */
 /* AeroSec Lab — Stylesheet                                                  */
@@ -4393,6 +4393,7 @@ const TRACKS = [
   {id:'ot',          name:'Ground Station OT/ICS',       icon:'🏭', color:'#fb7185', desc:'The ground station is operational technology: PLCs drive antenna positioners, power and timing. Defend the Modbus control network with IEC 62443 zones, function-code policy and interlocks.', unlock:'launchpad'},
   {id:'crypto',      name:'Applied Crypto & Keys',       icon:'🔑', color:'#c084fc', desc:'Keys get extracted from captured hardware — that is a given. The design question is blast radius: per-device derivation and hardware roots of trust so one compromise is not a fleet-wide event.', unlock:'launchpad'},
   {id:'adsb',        name:'ADS-B Aviation Security',    icon:'✈️', color:'#38bdf8', desc:'Anomalous ADS-B transmissions detected over the North Atlantic. Analyze the protocol, decode messages, and determine if these signals are legitimate or spoofed.', unlock:'launchpad'},
+  {id:'maritime',    name:'Maritime Bus & Protocol Security', icon:'⚓', color:'#2dd4bf', desc:'The bridge is a bus: NMEA 0183 over serial, NMEA 2000 over CAN, AIS broadcast, and IEC 61162-450 over Ethernet multicast — all unauthenticated. Decode each one, then see why ship safety leans on cross-checks and segmentation (IACS UR E26/E27, the Guidelines on Cyber Security Onboard Ships).', unlock:'launchpad'},
   {id:'aaaa',        name:'Astrodynamics & Orbital Mechanics', icon:'🌍', color:'#60a5fa', desc:'You have been assigned to the Orbital Mechanics desk. Every challenge is a calculation real operators perform daily. Get these wrong and you lose contact with a $200M asset.', unlock:'launchpad'},
   {id:'adcs',        name:'ADCS — Attitude & Control',  icon:'🧭', color:'#a78bfa', desc:'Attitude determination and control: the satellite knows where it is and which way it points. A compromised ADCS means a satellite that cannot aim its antenna, camera, or solar panels.', unlock:'aaaa'},
   {id:'comms',       name:'Communications & RF',         icon:'📡', color:'#f59e0b', desc:'The communications subsystem is the satellite lifeline. Every command goes up, every telemetry byte comes down. Understanding these protocols means understanding the attack surface.', unlock:'adcs'},
@@ -4488,6 +4489,11 @@ const CATALOG = [
   {id:'adsb-006', track:'adsb', type:'qualifier',   year:null, name:'Spoofing Detection',        sub:'Identify a spoofed aircraft from position jump analysis in a live feed',    diff:3, xp:200, mins:40, engine:'native'},
   {id:'adsb-007', track:'adsb', type:'qualifier',   year:null, name:'Traffic Pattern Anomaly',   sub:'Detect impossible maneuvers in multi-aircraft surveillance data',          diff:3, xp:200, mins:45, engine:'native'},
   {id:'adsb-008', track:'adsb', type:'finals',      year:null, name:'ADS-B Security Assessment', sub:'Identify protocol vulnerabilities from real-world attack scenarios',        diff:2, xp:150, mins:35, engine:'native'},
+  // ── MARITIME BUS & PROTOCOL SECURITY ────────────────────────────────
+  {id:'mar-001', track:'maritime', type:'micro',     year:null, name:'NMEA 0183 Sentence & Checksum', sub:'XOR checksum over a bridge serial sentence — integrity vs authenticity', diff:2, xp:100, mins:20, engine:'native'},
+  {id:'mar-002', track:'maritime', type:'qualifier', year:null, name:'NMEA 0183 Position Decode',      sub:'ddmm.mmmm → decimal degrees from a GGA fix (the field ECDIS trusts)',   diff:2, xp:100, mins:20, engine:'native'},
+  {id:'mar-003', track:'maritime', type:'qualifier', year:null, name:'AIS AIVDM Payload Decode',       sub:'6-bit ASCII armor → message type and MMSI; why AIS identity is forgeable', diff:3, xp:150, mins:25, engine:'native'},
+  {id:'mar-004', track:'maritime', type:'qualifier', year:null, name:'NMEA 2000 PGN Decode',           sub:'29-bit J1939 CAN identifier → PGN and source address (PDU1/PDU2)',     diff:3, xp:150, mins:25, engine:'native'},
   {id:'tabletop-001', track:'orientation', type:'tabletop', year:null, name:'Tabletop · Ground Segment Triage', sub:'Procedurally generated SOC scenario — VPN pivot to wiper distribution', diff:2, xp:150, mins:25, engine:'native'},
   {id:'tabletop-002', track:'orientation', type:'tabletop', year:null, name:'Tabletop · Spacecraft Command Injection', sub:'Mid-pass RF intrusion — replay/inject command packets, HMAC failures', diff:3, xp:200, mins:25, engine:'native'},
   {id:'tabletop-003', track:'orientation', type:'tabletop', year:null, name:'Tabletop · AIS Ghost Vessel', sub:'Maritime — phantom ship via AIS+GPS spoofing in port approach', diff:2, xp:150, mins:20, engine:'native'},
@@ -6009,6 +6015,10 @@ const POSTURE_CATEGORIES = {
 // ── Per-Challenge Regulatory + Posture + Reference Data ──────────────────────
 // Keyed by challenge ID. Merged into META at runtime.
 const COMPLIANCE = {};
+COMPLIANCE['mar-001'] = { posture:'defense', frameworks:[{ id:'IACS-UR-E26', name:'IACS UR E26 Rev.1 — Cyber resilience of ships', note:'Bridge sensor networks are treated as untrusted; checksum integrity is not source authenticity.' },{ id:'IACS-UR-E27', name:'IACS UR E27 Rev.1 — Cyber resilience of on-board systems and equipment', note:'Applies to the equipment producing and consuming NMEA sentences.' },{ id:'GUIDELINES-v5', name:'Guidelines on Cyber Security Onboard Ships (v5)', note:'Industry guidance on handling untrusted bridge inputs.' }], references:[{ type:'standard', title:'IACS UR E26 (Rev.1) — Cyber resilience of ships', url:'https://iacs.org.uk/resolutions/unified-requirements', year:2023 },{ type:'standard', title:'The Guidelines on Cyber Security Onboard Ships (v5)', url:'https://www.bimco.org/about-us-and-our-members/publications/the-guidelines-on-cyber-security-onboard-ships', year:2024 }] };
+COMPLIANCE['mar-002'] = { posture:'defense', frameworks:[{ id:'IACS-UR-E26', name:'IACS UR E26 Rev.1 — Cyber resilience of ships', note:'Position inputs to ECDIS/autopilot require cross-checking; a valid checksum is not trust.' },{ id:'IMO-MSC.428(98)', name:'IMO Resolution MSC.428(98)', note:'Maritime cyber risk must be managed in the ship safety management system.' },{ id:'NIST-IR-8323r1', name:'NIST IR 8323r1 — Foundational PNT Profile', note:'Independent, non-GNSS cross-checks for position/timing resilience.' }], references:[{ type:'standard', title:'IMO Resolution MSC.428(98) — Maritime Cyber Risk Management in Safety Management Systems', url:'https://www.imo.org/en/OurWork/Security/Pages/Cyber-security.aspx', year:2017 },{ type:'standard', title:'NIST IR 8323r1 — Foundational PNT Profile', url:'https://nvlpubs.nist.gov/nistpubs/ir/2023/NIST.IR.8323r1.pdf', year:2023 }] };
+COMPLIANCE['mar-003'] = { posture:'defense', frameworks:[{ id:'ITU-R-M.1371', name:'ITU-R M.1371 — AIS technical characteristics', note:'Defines the AIS message/MMSI structure decoded here; no authentication is specified.' },{ id:'GUIDELINES-v5', name:'Guidelines on Cyber Security Onboard Ships (v5)', note:'AIS is an untrusted input; correlate with radar and other sensors.' }], references:[{ type:'standard', title:'ITU-R M.1371-5 — Technical characteristics for an automatic identification system using time division multiple access in the VHF maritime mobile band', url:'https://www.itu.int/rec/R-REC-M.1371-5-201402-I/en', year:2014 },{ type:'tool', title:'AIS-catcher — AIS decoder (file input)', url:'https://github.com/jvde-github/AIS-catcher', year:2026 }] };
+COMPLIANCE['mar-004'] = { posture:'defense', frameworks:[{ id:'IACS-UR-E27', name:'IACS UR E27 Rev.1 — Cyber resilience of on-board systems and equipment', note:'Covers the NMEA 2000 backbone and attached equipment.' },{ id:'IEC-62443-3-3', name:'IEC 62443-3-3 — System security requirements', note:'Zone/conduit segmentation for the shipboard OT bus; no source auth on CAN.' },{ id:'SAE-J1939', name:'SAE J1939 — CAN identifier structure', note:'The open addressing structure underlying the proprietary N2K PGNs.' }], references:[{ type:'standard', title:'IEC 62443-3-3 — System security requirements and security levels', url:'https://webstore.iec.ch/publication/7033', year:2013 },{ type:'tool', title:'can-utils — Linux SocketCAN utilities (candump, cansend)', url:'https://github.com/linux-can/can-utils', year:2026 }] };
 
 // ── Per-Challenge Hands-On Extension Data ────────────────────────────────────
 // Keyed by challenge ID. Provides citation-backed paths for students to
@@ -6055,6 +6065,34 @@ const COMPLIANCE = {};
 //     verified for this specific challenge. SHOWN TO USERS. Required for any entry
 //     that includes partial or unverified citations.
 const HANDS_ON_EXTENSION = {};
+
+HANDS_ON_EXTENSION['mar-001'] = {
+  online: [
+    { name: 'socat — virtual serial pair for NMEA practice', url: 'https://linux.die.net/man/1/socat', cost: 'free', verified: '2026-12-06', notes: 'socat -d -d pty,raw,echo=0 pty,raw,echo=0 makes two linked serial devices — feed NMEA sentences in one end and read them out the other, no hardware.' },
+    { name: 'pynmea2 — NMEA 0183 parser (Python)', url: 'https://github.com/Knio/pynmea2', cost: 'free', verified: '2026-12-06', notes: 'Parse and build sentences; checksum handling is built in so you can confirm your hand calculation.' },
+  ],
+  verification_notes: 'Used here read-only against a local virtual serial pair (pty). socat and pynmea2 can also relay/construct sentences; this drill does not emit any.'
+};
+HANDS_ON_EXTENSION['mar-003'] = {
+  online: [
+    { name: 'AIS-catcher — AIS decoder (accepts recorded file input)', url: 'https://github.com/jvde-github/AIS-catcher', cost: 'free', verified: '2026-12-06', notes: 'Decode AIS from a recorded capture file — receive/decode only. Builds on the lab\'s AIS Ghost Vessel tabletop.' },
+    { name: 'pyais — Python AIS decoder', url: 'https://github.com/M0r13n/pyais', cost: 'free', verified: '2026-12-06', notes: 'Decode !AIVDM sentences in a few lines; compare its output to your by-hand de-armoring.' },
+  ],
+  verification_notes: 'Used here decode-only on recorded/hand-fed data (AIS-catcher receives/decodes; pyais can also encode, which this drill does not). Decoded-data aggregators do not publish raw RF.'
+};
+HANDS_ON_EXTENSION['mar-004'] = {
+  online: [
+    { name: 'can-utils — SocketCAN tools (candump, cansend)', url: 'https://github.com/linux-can/can-utils', cost: 'free', verified: '2026-12-06', notes: 'candump on a virtual CAN interface shows 29-bit identifiers live; decode them with the PDU1/PDU2 rule from this drill.' },
+    { name: 'Linux virtual CAN (vcan) setup', url: 'https://www.kernel.org/doc/html/latest/networking/can.html', cost: 'free', verified: '2026-12-06', notes: 'modprobe vcan; ip link add dev vcan0 type vcan; ip link set up vcan0 — a full CAN bus with no adapter.' },
+  ],
+  docker: [
+    { name: 'can-utils in a container over vcan', url: 'https://github.com/linux-can/can-utils', verified: '2026-12-06', build_steps: 'Load the vcan module on the host; run can-utils in a container sharing the host network namespace', requires_internet: false, notes: 'Entirely offline bus practice.' },
+  ],
+  hardware: [
+    { device: 'PEAK PCAN-USB (optional, bench only)', role: 'Physical CAN / NMEA 2000 bench if you want real hardware; not required', approx_cost_usd: '$256-$314', vendor_examples: 'PEAK-System PCAN-USB', notes: 'vcan covers the entire drill with no hardware; listed only for completeness per the roadmap.' },
+  ],
+  verification_notes: 'Used here read-only against a virtual CAN interface (vcan). can-utils ships cansend/cangen (transmit) too, which this drill does not use. The proprietary N2K message database is not reproduced; only the open J1939 identifier structure is decoded.'
+};
 
 HANDS_ON_EXTENSION['tabletop-009'] = {
   online: [
@@ -9236,6 +9274,12 @@ COMPLIANCE['tabletop-008'] = { posture: 'response', frameworks: [{ id: 'SPARTA-I
 COMPLIANCE['tabletop-009'] = { posture: 'response', frameworks: [{ id: 'SPARTA-IA-0007.02', name: 'SPARTA IA-0007.02: Malicious Commanding via Valid GS', note: 'The command-plane arm — valid but unauthorized command.' }, { id: 'NIST-IR-8323r1', name: 'NIST IR 8323r1 — Foundational PNT Profile', note: 'Governs the shared-GNSS arm: detect, respond to, and build resilience against PNT disruption via independent cross-checks and holdover.' }, { id: 'NIST-800-53-SC-7', name: 'NIST 800-53 Rev 5 — SC-7: Boundary Protection', note: 'Segmentation of the command plane.' }, { id: 'NIST-800-53-AU-6', name: 'NIST 800-53 Rev 5 — AU-6: Audit Record Review/Analysis', note: 'Correlated review across segments is how the one-window signature surfaces.' }], references: [{ type: 'standard', title: 'NIST IR 8323r1 — Foundational PNT Profile: Applying the Cybersecurity Framework for Responsible Use of PNT Services', url: 'https://nvlpubs.nist.gov/nistpubs/ir/2023/NIST.IR.8323r1.pdf', year: 2023 }, { type: 'standard', title: 'SPARTA — Ground System Cyber Defenses and Risk-Based Tiering (VTR-2026-00702 Rev A)', url: 'https://sparta.aerospace.org/resources/VTR-2026-00702-Rev%20A%20-%20Ground%20System%20Cyber%20Defenses%20and%20Risk-Based%20Tiering.pdf', year: 2026 }] };
 
 const SPARTA_TAGS = {};
+
+const _marScope = (extra) => 'SPARTA is scoped to space systems (space/link/ground/user segments) and does not cover maritime bridge buses (NMEA 0183/2000, AIS, IEC 61162-450). The governing frameworks are maritime-sector: IACS UR E26 (ship) and E27 (systems & equipment) Rev.1, the Guidelines on Cyber Security Onboard Ships (v5), IMO Resolution MSC.428(98) / MSC-FAL.1-Circ.3 (cyber risk in the safety management system), and IEC 62443 for shipboard OT. ' + extra + ' Cross-domain: the unauthenticated-link problem SPARTA addresses for space command/telemetry.';
+SPARTA_TAGS['mar-001'] = { scope_note:_marScope('An NMEA 0183 checksum proves integrity against line noise, never source authenticity — the maritime analog of an unauthenticated link.') };
+SPARTA_TAGS['mar-002'] = { scope_note:_marScope('NMEA position decode is maritime surveillance/navigation data processing; a spoofed-but-valid GGA is the maritime cousin of PNT/ADS-B position spoofing.') };
+SPARTA_TAGS['mar-003'] = { scope_note:_marScope('AIS identity (MMSI) is self-asserted in the payload with no authentication — directly parallel to the ghost-vessel and unauthenticated-broadcast problems.') };
+SPARTA_TAGS['mar-004'] = { scope_note:_marScope('NMEA 2000 / J1939 has no source authentication on the CAN backbone; address-claim and PGN injection parallel the OT-bus trust problem (Modbus) in the Ground Station OT/ICS track.') };
 
 SPARTA_TAGS['aaaa-001'] = {
   techniques: [
@@ -21874,8 +21918,8 @@ META['has4-003'].hints = [
 
 
 
-const BUILD_ID = 'AS-29.25';
-const BUILD_UTC = '2026-12-06T22:34:18Z';
+const BUILD_ID = 'AS-29.26';
+const BUILD_UTC = '2026-12-06T22:58:47Z';
 // ═══════════════════════════════════════════════════════════════════════════════
 // RF FOUNDATIONS TRACK (Phase 3) — original, fully in-browser signal-reading drills
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -23348,6 +23392,147 @@ COMPLIANCE['pnt-006'] = { posture: 'engineering', frameworks: [
 ], references: [
   { type: 'standard', title: 'NIST IR 8323r1 — Foundational PNT Profile', url: 'https://nvlpubs.nist.gov/nistpubs/ir/2023/NIST.IR.8323r1.pdf', year: 2023 },
 ] };
+
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// MARITIME BUS & PROTOCOL SECURITY — decode engines (mar-001..004)
+// Roadmap §2.1. All parsing/decoding only; no transmission. N2K structure is
+// described (J1939-style), not reproduced from the proprietary standard.
+// ═══════════════════════════════════════════════════════════════════════════════
+function _nmeaCksum(body){ let c=0; for(let i=0;i<body.length;i++) c^=body.charCodeAt(i); return c.toString(16).toUpperCase().padStart(2,'0'); }
+function _aisArmor(bits){ let out=''; for(let i=0;i<bits.length;i+=6){ let chunk=bits.substr(i,6).padEnd(6,'0'); let v=parseInt(chunk,2); let c=v+48; if(c>87) c+=8; out+=String.fromCharCode(c); } return out; }
+
+CHALLENGES['mar-001'] = {
+  name:'NMEA 0183 Sentence & Checksum',
+  generate(seed){
+    const rng=mkRng(seed);
+    const t=rng.choice(['GP','GN','GL','GA']);
+    const latdeg=rng.int(0,89), latmin=rng.range(0,60), londeg=rng.int(0,179), lonmin=rng.range(0,60);
+    const ns=rng.choice(['N','S']), ew=rng.choice(['E','W']);
+    const hh=String(rng.int(0,23)).padStart(2,'0'), mm=String(rng.int(0,59)).padStart(2,'0'), ss=String(rng.int(0,59)).padStart(2,'0');
+    const latStr=String(latdeg).padStart(2,'0')+latmin.toFixed(4).padStart(7,'0');
+    const lonStr=String(londeg).padStart(3,'0')+lonmin.toFixed(4).padStart(7,'0');
+    const body=`${t}GLL,${latStr},${ns},${lonStr},${ew},${hh}${mm}${ss}.00,A`;
+    const correct=_nmeaCksum(body);
+    const showWrong=rng.next()<0.5; let shown=correct;
+    if(showWrong){ let w=correct; while(w===correct){ w=rng.int(0,255).toString(16).toUpperCase().padStart(2,'0'); } shown=w; }
+    const sentence=`$${body}*${shown}`;
+    const s={ body, sentence, correct, shown, showWrong, answer:correct };
+    s.problem=this.render(s); return s;
+  },
+  render(s){ return `<span style="color:var(--cy);font-weight:bold">NMEA 0183 — SENTENCE INTEGRITY</span>\n\nA GLL sentence arrived on the bridge serial bus (EIA-422, 4800 baud):\n\n<span style="color:var(--gn);word-break:break-all">${s.sentence}</span>\n\n<span style="color:var(--tx3)">The NMEA 0183 checksum is the XOR of every character BETWEEN '$' and '*'\n(the talker+formatter and all comma-separated fields), written as two hex digits.\nNMEA 0183 has no authentication — a correct checksum proves integrity only against\naccidental corruption, never against a spoofed sentence.</span>\n\n<strong style="color:var(--am)">What is the CORRECT two-digit hex checksum for this sentence?</strong>`; },
+  verify(seed,sub){ const p=this.generate(seed); return String(sub).trim().toUpperCase().replace(/^0X/,'')===p.answer; },
+  hints:['XOR the ASCII codes of each character after $ up to (not including) *.','In Python: functools.reduce(operator.xor, map(ord, body)).','Answer is two uppercase hex digits, e.g. 4F.'],
+  writeups:[{author:'gpsd / NMEA 0183 reference',insight:'The checksum catches line noise, not forgery. On a shared NMEA bus any device can assert any sentence; integrity of the source is a separate, missing property — the root of most bridge-sensor spoofing.'}]
+};
+
+CHALLENGES['mar-002'] = {
+  name:'NMEA 0183 Position Decode',
+  generate(seed){
+    const rng=mkRng(seed);
+    const askLat=rng.next()<0.5;
+    const latdeg=rng.int(0,89), latmin=rng.range(0,60), londeg=rng.int(0,179), lonmin=rng.range(0,60);
+    const ns=rng.choice(['N','S']), ew=rng.choice(['E','W']);
+    const latStr=String(latdeg).padStart(2,'0')+latmin.toFixed(4).padStart(7,'0');
+    const lonStr=String(londeg).padStart(3,'0')+lonmin.toFixed(4).padStart(7,'0');
+    const latDec=(latdeg+latmin/60)*(ns==='S'?-1:1);
+    const lonDec=(londeg+lonmin/60)*(ew==='W'?-1:1);
+    const body=`GPGGA,123519.00,${latStr},${ns},${lonStr},${ew},1,08,0.9,545.4,M,46.9,M,,`;
+    const sentence=`$${body}*${_nmeaCksum(body)}`;
+    const ans=askLat?latDec:lonDec;
+    const s={ sentence, askLat, latStr, lonStr, ns, ew, latDec, lonDec, answer:parseFloat(ans.toFixed(5)) };
+    s.problem=this.render(s); return s;
+  },
+  render(s){ return `<span style="color:var(--cy);font-weight:bold">NMEA 0183 — POSITION DECODE (GGA)</span>\n\n<span style="color:var(--gn);word-break:break-all">${s.sentence}</span>\n\n<span style="color:var(--tx3)">NMEA packs position as ddmm.mmmm (latitude) and dddmm.mmmm (longitude):\n  • the leading 2 digits (lat) or 3 digits (lon) are whole DEGREES\n  • everything after is decimal MINUTES\n  • hemisphere: S latitude and W longitude are NEGATIVE\nGGA fields here: lat=${s.latStr} ${s.ns}, lon=${s.lonStr} ${s.ew}</span>\n\n<strong style="color:var(--am)">Decode the ${s.askLat?'LATITUDE':'LONGITUDE'} only, as SIGNED decimal degrees (S/W negative), to at least 4 decimal places (e.g. -37.86215).</strong>`; },
+  verify(seed,sub){ const p=this.generate(seed); const v=parseFloat(String(sub).trim()); if(!isFinite(v)) return false; return Math.abs(v-p.answer)<=0.0002; },
+  hints:['decimal degrees = whole_degrees + decimal_minutes / 60.','Split the field: degrees are the digits left of the ddmm boundary, minutes are the rest.','Apply the sign last: S and W are negative.'],
+  writeups:[{author:'IEC 61162-1 / NMEA 0183',insight:'ECDIS and autopilot consume exactly this field. A spoofed GGA that keeps a valid checksum but shifts the minutes is how a bridge display can be walked off-track while every integrity light stays green.'}]
+};
+
+CHALLENGES['mar-003'] = {
+  name:'AIS AIVDM Payload Decode',
+  generate(seed){
+    const rng=mkRng(seed);
+    const msgType=rng.choice([1,3,18]); const repeat=0;
+    const mmsi=rng.int(200000000,799999999);
+    const bits=msgType.toString(2).padStart(6,'0')+repeat.toString(2).padStart(2,'0')+mmsi.toString(2).padStart(30,'0');
+    const payload=_aisArmor(bits.padEnd(48,'0'));
+    const askMMSI=rng.next()<0.6;
+    const sentence=`!AIVDM,1,1,,A,${payload}...,0*`;
+    const ans=askMMSI?String(mmsi):String(msgType);
+    const s={ sentence, payload, mmsi, msgType, askMMSI, answer:ans };
+    s.problem=this.render(s); return s;
+  },
+  render(s){ return `<span style="color:var(--cy);font-weight:bold">AIS — AIVDM PAYLOAD DECODE</span>\n\nAn AIS position report was received (payload shown is the leading bits; the rest\nof the report and the sentence checksum are omitted to keep the focus on decoding):\n\n<span style="color:var(--gn);word-break:break-all">${s.sentence}</span>\n\n<span style="color:var(--tx3)">AIS 6-bit ASCII \"armor\": for each payload character,\n  1. take its ASCII code and subtract 48\n  2. if the result is > 40, subtract a further 8\n  → that yields a 6-bit value (write it MSB-first)\nConcatenate all 6-bit groups into one bitstream. Header fields:\n  bits 0-5  = message type   bits 6-7 = repeat indicator   bits 8-37 = MMSI (30 bits — the vessel's self-declared 9-digit identity)</span>\n\n<strong style="color:var(--am)">Decode the ${s.askMMSI?'MMSI (9 digits)':'message type (number)'}.</strong>`; },
+  verify(seed,sub){ const p=this.generate(seed); return String(sub).trim().replace(/\s+/g,'')===p.answer; },
+  hints:['De-armor each char: v = ord(c) − 48; if v > 40 then v −= 8; emit 6 bits MSB-first.','Message type is the first 6 bits; MMSI is the 30 bits starting at bit 8.','Python: pyais or libais decode this directly — but do it by hand once to see why AIS is trivially forgeable.'],
+  writeups:[{author:'gpsd AIVDM/AIVDO decoding reference',insight:'AIS carries no authentication: the MMSI is self-asserted in the payload. Decoding it by hand makes concrete why a "ghost vessel" is just a few correctly-armored bits — and why cross-checking against radar is the only real defense.'}]
+};
+
+CHALLENGES['mar-004'] = {
+  name:'NMEA 2000 PGN Decode',
+  generate(seed){
+    const rng=mkRng(seed);
+    const prio=rng.int(0,7), dp=rng.int(0,1), pf=rng.int(0,255), ps=rng.int(0,255), sa=rng.int(0,251);
+    const id=((prio<<26)|(0<<25)|(dp<<24)|(pf<<16)|(ps<<8)|sa)>>>0;
+    const idHex='0x'+id.toString(16).toUpperCase().padStart(8,'0');
+    const pgn = pf<240 ? ((dp<<16)|(pf<<8)) : ((dp<<16)|(pf<<8)|ps);
+    const askPGN=rng.next()<0.6;
+    const ans=askPGN?String(pgn):String(sa);
+    const s={ idHex, prio, dp, pf, ps, sa, pgn, askPGN, answer:ans };
+    s.problem=this.render(s); return s;
+  },
+  render(s){ return `<span style="color:var(--cy);font-weight:bold">NMEA 2000 — PGN / CAN IDENTIFIER DECODE</span>\n\nNMEA 2000 runs on CAN at 250 kbit/s; each message rides in a 29-bit extended CAN\nidentifier whose structure follows SAE J1939:\n\n<span style="color:var(--gn)">  CAN ID = ${s.idHex}</span>\n\n<span style="color:var(--tx3)">Layout, MSB → LSB:\n  Priority (3) · reserved/EDP (1) · Data Page DP (1) · PDU-Format PF (8) · PDU-Specific PS (8) · Source Address (8)\n  (bit 25 is reserved/EDP and = 0 for all standard J1939/NMEA 2000 PGNs, so it drops out of the PGN value.)\n\nPGN rule (the part worth learning):\n  • if PF <  240  → PDU1 (destination-specific): PGN = (DP<<16) | (PF<<8)   [PS is the DESTINATION address, NOT part of the PGN]\n  • if PF >= 240  → PDU2 (broadcast):           PGN = (DP<<16) | (PF<<8) | PS\n\n(The N2K standard itself is proprietary; only the open J1939 identifier structure is shown here.)</span>\n\n<strong style="color:var(--am)">Report the ${s.askPGN?'PGN as a decimal integer (for PDU1 frames, exclude PS)':'Source Address as a decimal integer (the low 8 bits)'}.</strong>`; },
+  verify(seed,sub){ const p=this.generate(seed); const t=String(sub).trim().replace(/^0x/i,''); return t===p.answer || parseInt(String(sub).trim(),10)===parseInt(p.answer,10); },
+  hints:['Source Address is simply the low 8 bits of the identifier.','For the PGN, first extract PF (bits 16-23) and compare it to 240 to choose the rule.','can-utils (candump on a vcan interface) shows these identifiers live; the decode is the same.'],
+  writeups:[{author:'SAE J1939 / NMEA 2000 addressing',insight:'Address-claim and PGN structure are how one device impersonates another on the backbone. A node that claims a lower source address can win arbitration and inject PGNs other instruments trust — the maritime analog of an OT bus with no source authentication.'}]
+};
+
+// ── META ─────────────────────────────────────────────────────────────────────
+META['mar-001'] = {
+  brief:`NMEA 0183 is the ASCII sentence protocol on a ship's serial sensor bus (EIA-422, typically 4800 baud; 38,400 for AIS). Every sentence is <code>$</code>, a talker+formatter, comma-separated fields, then <code>*</code> and a two-hex-digit checksum.<br><br>The checksum is the XOR of all characters between <code>$</code> and <code>*</code>.<br><br><strong>Answer format:</strong> two uppercase hex digits, e.g. <code>4F</code>`,
+  debrief:`Computing the checksum by hand fixes the key security point in memory: NMEA 0183's checksum is an <em>integrity</em> check against line noise, not an <em>authenticity</em> check against forgery. On a shared bus, any attached device — or anything that can reach the serial/Ethernet transport — can emit a perfectly-checksummed sentence. That is why bridge-equipment guidance (IACS UR E26/E27, the Guidelines on Cyber Security Onboard Ships) treats sensor inputs as untrusted and leans on cross-checks and segmentation rather than the protocol's own "integrity."`,
+  objectives:['Parse an NMEA 0183 sentence into talker, formatter and fields','Compute the XOR checksum over the correct character range','Explain why a valid checksum does not establish source authenticity'],
+  pass:'Correct two-hex-digit checksum.', fail:'Including $ or * in the XOR, or XOR-ing the wrong character range.',
+  hints:['XOR ASCII codes of every char after $ up to (not including) *.','Two uppercase hex digits.'],
+  concepts:['NMEA 0183','checksum','EIA-422','integrity vs authenticity','bridge sensor bus'],
+  tools:['python3','socat (virtual serial pair, no adapter)'],
+  aegis:'XOR every byte strictly between $ and *. A matching checksum means "not corrupted in transit", never "from who it claims" — NMEA 0183 has no authentication at all.',
+  writeups:[{author:'NMEA 0183 / IEC 61162-1',insight:'The same sentence format rides IEC 61162-450 over shipboard Ethernet (UDP multicast) — same lack of authentication, larger blast radius.'}]
+};
+META['mar-002'] = {
+  brief:`A GGA (or RMC) sentence carries the ship's fix. Position is encoded as <code>ddmm.mmmm</code> for latitude and <code>dddmm.mmmm</code> for longitude: the leading 2 or 3 digits are whole degrees, the remainder is decimal minutes, and S/W are negative.<br><br><strong>Answer format:</strong> decimal degrees, 5 dp, e.g. <code>-37.86215</code>`,
+  debrief:`This is the exact field ECDIS, the autopilot and the AIS transponder consume. Decoding it by hand shows how little stands between a sensor string and the display: a spoofed GGA that keeps a valid checksum but nudges the minutes walks the own-ship marker without tripping any integrity indicator. The defensive answer is independent cross-reference (radar, visual, a second GNSS, dead-reckoning) — the same resilient-PNT practice (NIST IR 8323r1) the lab teaches in the PNT and cross-domain tracks.`,
+  objectives:['Separate degrees from decimal minutes in an NMEA position field','Convert ddmm.mmmm to decimal degrees','Apply hemisphere sign correctly'],
+  pass:'Decoded value within 0.0002° of correct.', fail:'Treating the whole field as degrees, or dropping the S/W sign.',
+  hints:['decimal = degrees + minutes/60.','Degrees = the 2 (lat) or 3 (lon) digits left of the ddmm boundary.','S and W are negative.'],
+  concepts:['NMEA position','ddmm.mmmm','decimal degrees','ECDIS','GGA/RMC'],
+  tools:['python3','pynmea2'],
+  aegis:'Split ddmm.mmmm: degrees are the leading 2/3 digits, the rest is minutes; decimal = deg + min/60; negate for S/W. ECDIS trusts this field blindly — cross-check it.',
+  writeups:[{author:'pynmea2 / IEC 61162-1',insight:'A clean checksum plus a shifted minutes field is the quiet form of bridge spoofing: nothing alarms, the chart just lies.'}]
+};
+META['mar-003'] = {
+  brief:`AIS messages are broadcast as <code>!AIVDM</code> sentences whose payload is 6-bit ASCII "armor". De-armoring each character (subtract 48; if &gt;40 subtract a further 8) yields a bitstream whose header is: message type (6 bits), repeat (2 bits), MMSI (30 bits).<br><br><strong>Answer format:</strong> the MMSI (9 digits) or the message type (number)`,
+  debrief:`AIS has no authentication and no encryption — the MMSI identifying the vessel is simply asserted in the payload. Decoding it by hand makes the "ghost vessel" tangible: a fabricated contact is just a few correctly-armored bits, and a hijacked identity is one changed MMSI. This builds directly on the lab's AIS Ghost Vessel tabletop; the only durable defense is correlation against an independent sensor (radar, inertial), exactly as the cross-domain capstone drills. Decode files offline with AIS-catcher.`,
+  objectives:['De-armor AIS 6-bit ASCII into a bitstream','Extract the message type and MMSI header fields','Explain why AIS identity is self-asserted and forgeable'],
+  pass:'Correct MMSI or message type.', fail:'Forgetting the ">40 → subtract 8" step, or starting the MMSI at the wrong bit offset.',
+  hints:['v = ord(c) − 48; if v > 40 then v −= 8; emit 6 bits MSB-first.','MMSI is the 30 bits starting at bit 8 (after type+repeat).'],
+  concepts:['AIS','AIVDM','6-bit armor','MMSI','unauthenticated broadcast'],
+  tools:['python3','pyais','AIS-catcher (file input)'],
+  aegis:'De-armor (−48, and −8 more if >40) to bits; type = bits 0-5, MMSI = bits 8-37. The MMSI is self-declared — AIS proves nothing about who sent it.',
+  writeups:[{author:'gpsd AIVDM/AIVDO reference · AIS-catcher',insight:'Every field a "ghost vessel" needs is in these first bits. Hand-decoding once is the fastest way to internalize why maritime domain awareness cannot rest on AIS alone.'}]
+};
+META['mar-004'] = {
+  brief:`NMEA 2000 is CAN at 250 kbit/s. Each message's 29-bit extended CAN identifier follows SAE J1939: Priority (3), reserved (1), Data Page (1), PDU-Format PF (8), PDU-Specific PS (8), Source Address (8). The Parameter Group Number (PGN) is derived from DP, PF and (for PF≥240) PS.<br><br><strong>Answer format:</strong> the PGN (decimal) or the Source Address (decimal)`,
+  debrief:`The PDU1/PDU2 rule is the crux: for PF&lt;240 the PS byte is a <em>destination address</em> (not part of the PGN); for PF≥240 it is part of a broadcast PGN. Reading the identifier is the first move in any N2K investigation — and it exposes the trust model: CAN has no source authentication, so address-claim and PGN injection let one node impersonate another on the backbone. That is the maritime instance of the OT-bus problem the lab's Ground Station OT/ICS track addresses for Modbus. (The N2K message database is proprietary; only the open J1939 identifier structure is used here.)`,
+  objectives:['Decompose a 29-bit J1939/N2K identifier into its fields','Apply the PDU1 vs PDU2 rule to derive the PGN','Extract the source address and explain the lack of source authentication'],
+  pass:'Correct PGN (via the right PDU rule) or correct source address.', fail:'Including PS in the PGN when PF<240, or reading the wrong byte for the source address.',
+  hints:['Source Address = low 8 bits.','PF = bits 16-23; compare to 240 to choose the PGN rule.'],
+  concepts:['NMEA 2000','CAN','J1939','PGN','PDU1/PDU2','source address','OT bus trust'],
+  tools:['python3','can-utils (candump)','Linux vcan / SocketCAN'],
+  aegis:'Fields MSB→LSB: prio(3) rsvd(1) DP(1) PF(8) PS(8) SA(8). SA = low byte. PGN = (DP<<16)|(PF<<8), plus |PS only when PF≥240. No source auth on the bus.',
+  writeups:[{author:'SAE J1939 / NMEA 2000',insight:'Practice safely on a Linux vcan interface with can-utils — no adapter, no boat. The decode skill transfers straight to automotive and industrial CAN.'}]
+};
 
 const App = {
   curTrack: 'orientation',
