@@ -10,7 +10,7 @@ Open `aerosec-lab.html` in any modern browser — no server, no dependencies, wo
 
 **Safety:** receive-and-decode only — no over-the-air transmission. See [docs/SAFETY-AND-COMPLIANCE.md](docs/SAFETY-AND-COMPLIANCE.md). Planned gap work: [docs/ROADMAP.md](docs/ROADMAP.md). Working this repo from more than one session: [docs/PARALLEL-SESSIONS.md](docs/PARALLEL-SESSIONS.md).
 
-Author: Ted Gransbury · [grumbylearns.io](https://grumbylearns.io)
+Author: Ted Gransbury
 
 ## Live demo (GitHub Pages)
 
