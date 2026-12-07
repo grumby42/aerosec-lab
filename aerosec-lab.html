@@ -6,7 +6,7 @@
 <title>AeroSec Lab</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2712%27 fill=%27%230a0e17%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2714%27 fill=%27none%27 stroke=%27%234dabf7%27 stroke-width=%274%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%274%27 fill=%27%234dabf7%27/%3E%3Cline x1=%2732%27 y1=%276%27 x2=%2732%27 y2=%2718%27 stroke=%27%234dabf7%27 stroke-width=%274%27/%3E%3C/svg%3E">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://api.anthropic.com; object-src 'none'; base-uri 'none'; frame-src 'none'">
-<!-- AeroSec Lab | build:AS-29.31 | shipped:2026-12-07T00:23:31utc | head:29 controls depth: controls-003 risk-based control tiering (FIPS 199/200 -> SPARTA Baseline/Enhanced); SME-verified -->
+<!-- AeroSec Lab | build:AS-29.32 | shipped:2026-12-07T00:23:31utc | head:29 controls depth: controls-003 risk-based control tiering (FIPS 199/200 -> SPARTA Baseline/Enhanced); SME-verified -->
 <style>
 /* ═══════════════════════════════════════════════════════════════════════════ */
 /* AeroSec Lab — Stylesheet                                                  */
@@ -4431,6 +4431,7 @@ const CATALOG = [
   {id:'controls-003', track:'controls', type:'qualifier', year:null, name:'Risk-Based Control Tiering', sub:'FIPS 199 high-water mark → SPARTA Baseline/Enhanced ground tier (VTR-2026-00702)', diff:3, xp:150, mins:25, engine:'native'},
   // ── DETECTION ENGINEERING ────────────────────────────────────────────────────
   {id:'det-001', track:'detection', type:'micro', year:2026, name:'Onboard IOB Detection',  sub:'SpaceCOP-style: which IOB rule fires on an onboard command log', diff:2, xp:125, mins:20, engine:'native'},
+  {id:'det-002', track:'detection', type:'qualifier', year:null, name:'Telemetry Anomaly Detection', sub:'z-score / 3-sigma limits on spacecraft telemetry — detect the Impact effect', diff:3, xp:150, mins:25, engine:'native'},
   // ── GROUND STATION OT/ICS ────────────────────────────────────────────────────
   {id:'ot-001', track:'ot', type:'qualifier', year:null, name:'Antenna Positioner PLC', sub:'Find the Modbus write that breaks envelope / 62443 zone / FC policy / interlock', diff:3, xp:175, mins:30, engine:'native'},
   // ── APPLIED CRYPTO & KEYS ─────────────────────────────────────────────────────
@@ -4509,6 +4510,7 @@ const CATALOG = [
   {id:'tabletop-007', track:'orientation', type:'tabletop', year:2022, name:'Tabletop · KA-SAT 2022 (Class A)', sub:'Canonical reconstruction — Viasat KA-SAT cyber attack of 24 Feb 2022', diff:4, xp:300, mins:60, engine:'native'},
   {id:'tabletop-008', track:'orientation', type:'tabletop', year:null, name:'Tabletop · Ground-to-Orbit Kill Chain', sub:'SPARTA heat-map — IT foothold across the IT/OT boundary to valid commanding', diff:3, xp:200, mins:30, engine:'native'},
   {id:'tabletop-009', track:'orientation', type:'tabletop', year:null, name:'Tabletop · Cross-Domain Capstone', sub:'Fusion-desk correlation across ground · space · maritime · aviation — one window, four trust boundaries', diff:5, xp:300, mins:40, engine:'native'},
+  {id:'tabletop-010', track:'orientation', type:'tabletop', year:null, name:'Tabletop · Impact & Recovery', sub:'Spacecraft under an adversary Impact effect — triage, classify, safe & recover (SPARTA ST0009; CSF Respond/Recover)', diff:5, xp:300, mins:40, engine:'native'},
 ];
 
 
@@ -6021,6 +6023,8 @@ const POSTURE_CATEGORIES = {
 // ── Per-Challenge Regulatory + Posture + Reference Data ──────────────────────
 // Keyed by challenge ID. Merged into META at runtime.
 const COMPLIANCE = {};
+COMPLIANCE['det-002'] = { posture: 'detection', frameworks: [{ id:'CSF-DETECT', name:'NIST CSF 2.0 — Detect (DE.AE Adverse Event Analysis, DE.CM Continuous Monitoring)', note:'Statistical telemetry limits are the Detect function in practice.' },{ id:'NIST-800-53-SI-4', name:'NIST 800-53 Rev 5 — SI-4 System Monitoring', note:'Automated monitoring/alerting on critical indicators.' },{ id:'SPARTA-CM0034', name:'SPARTA CM0034 — Monitor Critical Telemetry Points', note:'The space-specific detection countermeasure.' }], references: [{ type:'standard', title:'NIST CSF 2.0', url:'https://www.nist.gov/cyberframework', year:2024 },{ type:'tool', title:'OpenC3 COSMOS — telemetry limits & screens', url:'https://openc3.com/', year:2026 }] };
+COMPLIANCE['tabletop-010'] = { posture: 'response', frameworks: [{ id:'CSF-RESPOND', name:'NIST CSF 2.0 — Respond (RS.AN, RS.MI)', note:'Analysis and mitigation of the Impact action.' },{ id:'CSF-RECOVER', name:'NIST CSF 2.0 — Recover (RC.RP Recovery Plan Execution)', note:'Safe mode and known-good reconstitution.' },{ id:'NIST-800-53-IR-4', name:'NIST 800-53 Rev 5 — IR-4 Incident Handling', note:'Declare and handle the Impact event as an incident.' },{ id:'NIST-800-53-CP-10', name:'NIST 800-53 Rev 5 — CP-10 System Recovery & Reconstitution', note:'Restore to a known-good state, verified independently.' },{ id:'SPARTA-ST0009', name:'SPARTA Impact (ST0009)', note:'The adversary tactic being responded to.' }], references: [{ type:'standard', title:'NIST CSF 2.0', url:'https://www.nist.gov/cyberframework', year:2024 },{ type:'standard', title:'NIST SP 800-53 Rev 5 (IR-4, CP-10)', url:'https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf', year:2020 }] };
 COMPLIANCE['controls-003'] = { posture: 'engineering', frameworks: [{ id: 'FIPS-199', name: 'FIPS 199 — Standards for Security Categorization', note: 'Rates Confidentiality, Integrity and Availability impact (L/M/H).' }, { id: 'FIPS-200', name: 'FIPS 200 — Minimum Security Requirements', note: 'Applies the high-water mark across C/I/A to set the system impact level for baseline selection.' }, { id: 'NIST-800-53B', name: 'NIST SP 800-53B — Control Baselines', note: 'Low / Moderate / High control baselines selected from the categorization.' }, { id: 'SPARTA-GS-TIERING', name: 'SPARTA v4.0 / VTR-2026-00702 — Ground System Risk-Based Tiering', note: 'Baseline (moderate) vs Enhanced (high) control tiers across 8 ground defence-in-depth layers.' }, { id: 'NIST-IR-8401', name: 'NIST IR 8401 — Satellite Ground Segment', note: 'Ground-segment control context the tiering applies to.' }], references: [{ type: 'standard', title: 'FIPS 199 — Standards for Security Categorization of Federal Information and Information Systems', url: 'https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.199.pdf', year: 2004 }, { type: 'standard', title: 'FIPS 200 — Minimum Security Requirements for Federal Information and Information Systems', url: 'https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.200.pdf', year: 2006 }, { type: 'standard', title: 'SPARTA — Ground System Cyber Defenses and Risk-Based Tiering (VTR-2026-00702 Rev A)', url: 'https://sparta.aerospace.org/resources/VTR-2026-00702-Rev%20A%20-%20Ground%20System%20Cyber%20Defenses%20and%20Risk-Based%20Tiering.pdf', year: 2026 }] };
 COMPLIANCE['pnt-007'] = { posture: 'engineering', frameworks: [{ id: 'NIST-IR-8323r1', name: 'NIST IR 8323r1 — Foundational PNT Profile', note: 'Resilient-PNT practice: detect/respond and independent cross-checks when integrity is unavailable. (Rev 1 is the published baseline; Rev 2 is in initial public draft as of 2026.)' }, { id: 'RTCA-DO-208-316', name: 'RTCA DO-208 / TSO-C129 / DO-316 — GPS ABAS (RAIM) MOPS', note: 'Define GPS RAIM/FDE behaviour and the horizontal alert limits by flight phase. (RTCA DO-229 is the separate SBAS/WAAS MOPS — protection levels for augmented LNAV/VNAV/LPV, not pure-GPS RAIM.)' }, { id: 'ICAO-Annex-10', name: 'ICAO Annex 10 — Aeronautical Telecommunications (GNSS SARPs)', note: 'Integrity, alert limits and time-to-alert for GNSS-based navigation.' }, { id: 'EASA-GNSS-2026', name: 'EASA GNSS jamming/spoofing guidance (2026 update)', note: 'Operational guidance issued amid the 2026 interference surge.' }], references: [{ type: 'standard', title: 'NIST IR 8323r1 — Foundational PNT Profile', url: 'https://nvlpubs.nist.gov/nistpubs/ir/2023/NIST.IR.8323r1.pdf', year: 2023 }, { type: 'guidance', title: 'EASA updates aircraft GNSS jamming and spoofing guidance (2026)', url: 'https://www.easa.europa.eu/en/domains/air-operations/gnss-outage-and-alterations', year: 2026 }] };
 COMPLIANCE['adsb-009'] = { posture:'defense', frameworks:[{ id:'ARINC-429', name:'ARINC 429 Part 1 — Mark 33 Digital Information Transfer System (DITS)', note:'Defines the 32-bit word: label, SDI, data, SSM, odd parity.' },{ id:'DO-326A', name:'RTCA DO-326A / EUROCAE ED-202A — Airworthiness Security Process', note:'The governing airworthiness cybersecurity process for avionics buses.' }], references:[{ type:'standard', title:'ARINC 429 Part 1 — Mark 33 Digital Information Transfer System (DITS): Functional Description, Electrical Interfaces, Label Assignments and Word Formats', url:'https://saemobilus.sae.org/standards/arinc429p1-19-429p1-19-digital-information-transfer-system-dits-part-1-functional-description-electrical-interfaces-label-assignments-word-formats', year:null },{ type:'standard', title:'RTCA DO-326A — Airworthiness Security Process Specification', url:'https://www.rtca.org/', year:2014 }] };
@@ -6076,6 +6080,17 @@ COMPLIANCE['mar-004'] = { posture:'defense', frameworks:[{ id:'IACS-UR-E27', nam
 //     verified for this specific challenge. SHOWN TO USERS. Required for any entry
 //     that includes partial or unverified citations.
 const HANDS_ON_EXTENSION = {};
+
+HANDS_ON_EXTENSION['det-002'] = {
+  online: [
+    { name:'OpenC3 COSMOS — telemetry limits & anomaly screens', url:'https://openc3.com/', cost:'free', verified:'2026-12-07', notes:'Define red/yellow and statistical limits on telemetry points and watch a fault injection trip them — the z-score rule on real telemetry.' },
+    { name:'NASA cFS — Limit Checker (LC) app', url:'https://github.com/nasa/LC', cost:'free', verified:'2026-12-07', notes:'The flight-software side: cFS Limit Checker monitors telemetry points against limits and triggers responses onboard.' },
+  ],
+  hardware: [
+    { device:'FlatSat / PwnSat bench (yours)', role:'Run a FlatSat with COSMOS telemetry and inject a fault to trip the limits — the detection drill on hardware you own', approx_cost_usd:'owned', vendor_examples:'PwnSat FlatSat', notes:'Pairs the z-score rule with live telemetry from your own bench.' },
+  ],
+  verification_notes:'Detection/analysis only — monitoring telemetry against limits. No offensive content.'
+};
 
 HANDS_ON_EXTENSION['pnt-007'] = {
   online: [
@@ -14675,6 +14690,30 @@ SPARTA_TAGS['tabletop-009'] = {
   ],
   scope_note:'Capstone correlation exercise. SPARTA tags the command-plane arm directly (IA-0007.02, countered by the two-person rule CM0054 — the command authenticated correctly, so the gap is authorization, not authentication); the shared-PNT arm maps to EX-0014.04 (spoofing) and EX-0016 (jamming) and is governed in depth by NIST IR 8323r1 resilient-PNT practice. The learning target is cross-boundary correlation, not a single technique.',
 };
+SPARTA_TAGS['det-002'] = {
+  techniques:[
+    { id:'IMP-0003', name:'Denial', tactic:'Impact', tactic_id:'ST0009', url:'https://sparta.aerospace.org/technique/IMP-0003/', status:'partial', note:'The anomaly being detected is the telemetry signature of an Impact DENIAL effect (payload/power loss); tagged partial — the drill detects the effect, it does not assert the on-platform technique.' },
+    { id:'IMP-0004', name:'Degradation', tactic:'Impact', tactic_id:'ST0009', url:'https://sparta.aerospace.org/technique/IMP-0004/', status:'partial', note:'ADCS/power degradation shows as a climbing or sagging channel; z-score limits catch it early.' },
+  ],
+  countermeasures:[
+    { id:'CM0034', name:'Monitor Critical Telemetry Points', url:'https://sparta.aerospace.org/countermeasures/CM0034/', status:'verified' },
+  ],
+  note:'Detection of Impact effects (SPARTA ST0009) via statistical telemetry limits — the CSF Detect layer that pairs with the Impact & Recovery tabletop (tabletop-010).',
+};
+SPARTA_TAGS['tabletop-010'] = {
+  techniques:[
+    { id:'IMP-0003', name:'Denial', tactic:'Impact', tactic_id:'ST0009', url:'https://sparta.aerospace.org/technique/IMP-0003/', status:'partial', note:'Payload/power denial is the lead effect; tagged partial — the tabletop exercises response/recovery to the effect.' },
+    { id:'IMP-0004', name:'Degradation', tactic:'Impact', tactic_id:'ST0009', url:'https://sparta.aerospace.org/technique/IMP-0004/', status:'partial', note:'ADCS degradation (wheel saturation) drives the safing priority.' },
+    { id:'IMP-0005', name:'Destruction', tactic:'Impact', tactic_id:'ST0009', url:'https://sparta.aerospace.org/technique/IMP-0005/', status:'partial', note:'Rising thermal trend = destruction risk; sets the recovery clock.' },
+    { id:'IA-0007.02', name:'Malicious Commanding via Valid GS', tactic:'Initial Access', tactic_id:'ST0003', url:'https://sparta.aerospace.org/technique/IA-0007/02/', status:'verified', note:'The Impact was triggered by a valid-but-unauthorized command (IA-0007.02) — which is why containment is the two-person rule, not RF.' },
+  ],
+  countermeasures:[
+    { id:'CM0034', name:'Monitor Critical Telemetry Points', url:'https://sparta.aerospace.org/countermeasures/CM0034/', status:'verified' },
+    { id:'CM0054', name:'Two-Person Rule', url:'https://sparta.aerospace.org/countermeasures/CM0054/', status:'verified' },
+  ],
+  note:'SPARTA Impact (ST0009) response & recovery — closes the CSF Respond/Recover gap identified in the coverage map.',
+};
+
 
 
 // META entry — pre-brief screen content
@@ -21957,8 +21996,8 @@ META['has4-003'].hints = [
 
 
 
-const BUILD_ID = 'AS-29.31';
-const BUILD_UTC = '2026-12-07T02:08:27Z';
+const BUILD_ID = 'AS-29.32';
+const BUILD_UTC = '2026-12-07T19:04:42Z';
 // ═══════════════════════════════════════════════════════════════════════════════
 // RF FOUNDATIONS TRACK (Phase 3) — original, fully in-browser signal-reading drills
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -23793,6 +23832,191 @@ META['controls-003']={
   tools:['NIST FIPS 199','NIST SP 800-53B baselines','SPARTA VTR-2026-00702'],
   aegis:'Categorize C/I/A (FIPS 199); take the high-water mark (max) per FIPS 200. Then tier: MODERATE→BASELINE, HIGH→ENHANCED. Rigor follows criticality; do not apply every control at full strength everywhere.',
   writeups:[{author:'SPARTA v4.0 — Ground Segment Defense-in-Depth',insight:'The 8-layer / 6-mission-area decomposition is what makes "Enhanced" concrete: each layer has a stronger implementation for high-impact missions.'}]
+};
+
+
+// ── DETECTION + IMPACT DEPTH: telemetry anomaly detection (det-002) ───────────
+// Closes CSF Detect + surfaces SPARTA Impact effects (ST0009) in the telemetry.
+// The anomaly the learner detects IS an Impact effect. Detection math only.
+const _DET_CHANS=[
+ {code:'BV', name:'Bus Voltage', unit:'V', mu:28.0, sd:0.4, dp:2, impact:'power DENIAL (bus brownout)'},
+ {code:'SOC',name:'Battery State-of-Charge', unit:'%', mu:82, sd:3, dp:1, impact:'power DENIAL (abnormal battery drain)'},
+ {code:'RWS',name:'Reaction Wheel Speed', unit:'RPM', mu:3200, sd:120, dp:0, impact:'ADCS DEGRADATION (wheel saturation / control attack)'},
+ {code:'PLC',name:'Payload Current', unit:'A', mu:4.5, sd:0.3, dp:2, impact:'payload DENIAL (commanded off) or DEGRADATION'},
+ {code:'TXT',name:'Transponder Temperature', unit:'C', mu:34, sd:2.5, dp:1, impact:'thermal stress → DEGRADATION now, DESTRUCTION risk if unarrested'},
+ {code:'CMD',name:'Command Receipt Rate', unit:'cmds/min', mu:2, sd:1, dp:1, impact:'unauthorized commanding (MANIPULATION)'},
+];
+CHALLENGES['det-002']={
+  name:'Telemetry Anomaly Detection',
+  generate(seed){
+    const rng=mkRng(seed);
+    const anomIdx=rng.int(0,_DET_CHANS.length-1);
+    const rows=_DET_CHANS.map((c,i)=>{
+      let z=(i===anomIdx)?(rng.next()<0.5?-1:1)*rng.range(4.0,6.0):rng.range(-2.2,2.2);
+      let val=+(c.mu+z*c.sd).toFixed(c.dp);
+      if(c.code==='SOC') val=Math.min(100,Math.max(0,val));
+      if(c.code==='CMD'||c.code==='PLC'||c.code==='RWS') val=Math.max(0,val);
+      const zc=+((val-c.mu)/c.sd).toFixed(2);
+      return {...c,val,z:zc};
+    });
+    const mode=rng.choice(['spot','spot','zscore']);
+    if(mode==='spot'){
+      let best=rows[0]; rows.forEach(r=>{if(Math.abs(r.z)>Math.abs(best.z))best=r;});
+      const s={mode,rows,answer:best.code,anomImpact:best.impact}; s.problem=this.render(s); return s;
+    }
+    const q=rng.choice(rows);
+    const s={mode,rows,qcode:q.code,answer:q.z}; s.problem=this.render(s); return s;
+  },
+  render(s){
+    const tbl=s.rows.map(r=>`  <span style="color:var(--gn)">${r.code.padEnd(4)}</span> ${r.name.padEnd(26)} μ=${r.mu} σ=${r.sd} ${r.unit.padEnd(9)} <span style="color:var(--am)">reading=${r.val} ${r.unit}</span>`).join('\n');
+    const head=`<span style="color:var(--cy);font-weight:bold">SPACECRAFT TELEMETRY — ANOMALY DETECTION</span>\n\nA channel is anomalous when its reading departs far from its baseline. The detection statistic is the <strong>z-score</strong>: z = (reading − μ) / σ. A common onboard limit flags <strong>|z| ≥ 3</strong> (a "3-sigma" rule). <span style="color:var(--tx3)">Each channel maps to a mission effect — a breach is often the first sign of an adversary Impact action (denial, degradation, destruction).</span>\n\n${tbl}\n`;
+    if(s.mode==='spot') return head+`\n<strong style="color:var(--am)">Which channel is the anomaly (the one breaching the 3σ limit)? Give its CODE, e.g. BV.</strong>`;
+    const r=s.rows.find(x=>x.code===s.qcode);
+    return head+`\n<strong style="color:var(--am)">Compute the z-score for channel ${s.qcode} (${r.name}), to 2 decimal places (signed).</strong>`;
+  },
+  verify(seed,sub){ const p=this.generate(seed);
+    if(p.mode==='spot') return String(sub).trim().toUpperCase().replace(/[^A-Z]/g,'')===p.answer;
+    const v=parseFloat(String(sub).trim()); if(!isFinite(v)) return false; return Math.abs(v-p.answer)<=0.1; },
+  hints:['z = (reading − μ) / σ. The anomaly is the channel with the largest |z|.','A 3-sigma rule flags |z| ≥ 3; normal channels sit within about ±2.','Keep the sign — a reading below baseline gives a negative z.'],
+  writeups:[{author:'Telemetry monitoring / SPARTA CM0034',insight:'Statistical limits on critical telemetry are the cheapest Impact tripwire: a reaction wheel climbing toward saturation or a bus voltage sagging shows up in the z-score before the effect becomes irreversible. This is CM0034 (Monitor Critical Telemetry Points) made concrete.'}]
+};
+
+META['det-002']={
+  brief:`Detection is the thinnest capability in most space-ground operations, and the first place an adversary <em>Impact</em> action shows up is the telemetry. This drill is the core detection statistic: the <strong>z-score</strong> z = (reading − μ)/σ against a per-channel baseline, with a 3-sigma limit as the flag.<br><br><strong>Answer format:</strong> a channel code (e.g. BV), or a signed z-score to 2 dp.`,
+  debrief:`A loss, denial, degradation or destruction effect on a spacecraft rarely announces itself — it appears as a channel drifting off baseline. The z-score turns "that looks off" into a rule you can automate: flag |z| ≥ 3, triage the channel, and map it to the mission effect (bus voltage sag → power denial; reaction-wheel speed climbing → ADCS degradation; transponder temperature rising → thermal degradation now, destruction risk if unarrested; payload current dropping with no ticket → payload denial; command-rate spike → unauthorized commanding). This is SPARTA <strong>CM0034 (Monitor Critical Telemetry Points)</strong> and the NIST CSF <strong>Detect</strong> function (DE.AE Adverse Event Analysis, DE.CM Continuous Monitoring) made concrete — and it is the detection half of the lab's Impact coverage, paired with the Impact & Recovery tabletop. Thresholds have a cost: too tight and you drown in false positives, too loose and you miss the slow drift, which is why real limits combine static red/yellow limits with statistical and rate-of-change checks, use <em>per-mode</em> baselines (the 3-sigma rule assumes a stationary Gaussian channel, but telemetry shifts between sun and eclipse and between modes), and correlate across channels — a real Impact shows a linked multi-channel signature (wheel saturation → pointing error → array off-point → bus sag), not one isolated outlier. OpenC3 COSMOS limit sets and the cFS Limit Checker do exactly this per-mode configuration.`,
+  objectives:['Compute a z-score against a telemetry baseline','Apply a 3-sigma limit to separate anomaly from normal variation','Map an anomalous channel to the mission Impact effect it signals','Explain the false-positive / missed-detection trade-off in limit setting'],
+  pass:'Correct anomalous channel, or z-score within 0.1.', fail:'Dropping the sign, dividing by the wrong σ, or picking a channel inside ±2σ.',
+  hints:['z = (reading − μ)/σ; anomaly = largest |z|.','3-sigma rule: flag |z| ≥ 3.'],
+  concepts:['telemetry monitoring','z-score','3-sigma limit','anomaly detection','SPARTA Impact (ST0009)','CSF Detect','CM0034'],
+  tools:['python3','OpenC3 COSMOS (telemetry limits & screens)','your FlatSat / PwnSat bench for live telemetry'],
+  aegis:'z = (reading − μ)/σ. Flag |z| ≥ 3; the anomaly is the max |z|. Then name the Impact effect the channel implies. Keep the sign.',
+  writeups:[{author:'OpenC3 COSMOS / NASA cFS fault management',insight:'On a FlatSat you can set these exact limits in COSMOS and watch a fault injection trip them — the same z-score rule, on real telemetry.'}]
+};
+
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// ARCHETYPE: IMPACT & RECOVERY (tabletop-010) — SPARTA Impact (ST0009) + CSF Respond/Recover
+// A spacecraft shows Impact effects (denial/degradation/destruction). The analyst triages the
+// telemetry, classifies the Impact, and chooses response + recovery. Defensive framing only.
+// ═══════════════════════════════════════════════════════════════════════════════
+TABLETOP.archetypes['impact-response'] = {
+  name: 'Impact & Recovery — Spacecraft Under Effect',
+  archetype: 'impact-response',
+  domain: 'Mission Operations Center — detect, respond to and recover from an adversary Impact action',
+  ttp_chain: 'Observed Impact effects (payload/power denial, ADCS degradation, thermal/destruction risk) following a valid-but-unauthorized command — triage, classify, safe, recover',
+  build(rng, f) {
+    const effect = rng.choice([
+      'payload current fell to zero with no scheduled payload-off',
+      'the bus is browning out faster than the eclipse power budget predicts',
+      'reaction-wheel speeds are climbing toward saturation with growing attitude error',
+    ]);
+    const truePositives = [
+      { id:'A1', time:f.timeUTC, src:'Payload TLM', weight:'critical',
+        text:`Payload current on <strong>${f.spacecraft}</strong> dropped to ~0 A outside any scheduled payload-off, and stayed there.`,
+        why:'Payload DENIAL (SPARTA Impact / IMP-0003). An unscheduled loss of the mission function is the headline effect to detect and arrest.' },
+      { id:'A2', time:`+${rng.int(1,5)}m`, src:'EPS TLM', weight:'critical',
+        text:`Bus voltage is sagging and battery state-of-charge is falling faster than the eclipse model predicts (${effect}).`,
+        why:'Power DENIAL / DEGRADATION (IMP-0003/0004). Separating this from a natural eclipse draw is the core triage judgement.' },
+      { id:'A3', time:`+${rng.int(2,8)}m`, src:'ADCS TLM', weight:'high',
+        text:`Reaction-wheel speeds are climbing toward saturation; pointing error is growing.`,
+        why:'ADCS DEGRADATION (IMP-0004). If it saturates, the vehicle can lose attitude control — this drives the safing priority.' },
+      { id:'A4', time:`-${rng.int(5,20)}m`, src:'Command Audit Log', weight:'critical',
+        text:`A fully authenticated configuration command reached <strong>${f.spacecraft}</strong> just before the effects began — it matches no change ticket and no on-shift operator initiated it.`,
+        why:'The Impact was commanded, not a fault: a valid-but-unauthorized command (ties to the GS→spacecraft trust boundary). Re-sending it would re-trigger the effect.' },
+      { id:'A5', time:`+${rng.int(6,15)}m`, src:'Thermal TLM', weight:'high',
+        text:`Transponder temperature is rising past its yellow limit toward the red limit.`,
+        why:'Thermal stress → DEGRADATION now (IMP-0004), DESTRUCTION risk (IMP-0005) if not arrested. The rising trend sets the recovery clock.' },
+    ];
+    const redHerrings = [
+      { id:'R1', time:`-${rng.int(1,3)}m`, src:'Flight Dynamics', weight:'low',
+        text:`${f.spacecraft} entered eclipse on schedule this pass.`,
+        why:'Explains SOME power draw, but not payload-off, wheel saturation, or the no-ticket command. A classic "it is just the eclipse" trap.' },
+      { id:'R2', time:`-${rng.int(1,6)}d`, src:'Ops Log', weight:'low',
+        text:`The transponder temperature sensor was flagged as intermittently noisy last week.`,
+        why:'Tempting, but the temperature trend is monotonic and correlates with the other effects — not sensor noise.' },
+      { id:'R3', time:`-${rng.int(10,40)}m`, src:'Ground Network', weight:'low',
+        text:`A routine ground-station handover left a short telemetry gap earlier in the pass.`,
+        why:'A coverage gap drops data; it does not drain the payload or saturate the wheels.' },
+      { id:'R4', time:`-${rng.int(2,8)}h`, src:'Space Weather', weight:'low',
+        text:`NOAA SWPC posted a minor geomagnetic-storm advisory.`,
+        why:'Background environmental noise; it does not produce a no-ticket authenticated command in the audit log.' },
+    ];
+    const classifications = [
+      { id:'C1', text:'An adversary Impact action in progress — payload/power DENIAL with ADCS DEGRADATION and rising DESTRUCTION risk, triggered by a valid-but-unauthorized command (not a natural fault)', correct:true },
+      { id:'C2', text:'A natural eclipse / power-budget event the spacecraft will ride through', correct:false },
+      { id:'C3', text:'Independent sensor faults (payload meter + temp sensor) coinciding', correct:false },
+      { id:'C4', text:'An onboard single-event upset / flight-software bug', correct:false },
+      { id:'C5', text:'A ground-station comms outage; telemetry is just stale', correct:false },
+    ];
+    const triageOptions = [
+      { id:'T1', text:`Command ${f.spacecraft} to a known-good SAFE MODE to arrest the ADCS and thermal trends and stop the payload/power drain`, good:true,
+        why:'RECOVER — stabilize first. Safe mode halts the cascade (saturation, thermal runaway) while you investigate, without re-issuing the suspect command.' },
+      { id:'T2', text:'Place the command plane under two-person authorization / lockout and stop all further commanding until the unauthorized command is understood', good:true,
+        why:'RESPOND — contain. A valid-but-unauthorized command got through; stop the vector before it is used again.' },
+      { id:'T3', text:'Preserve all telemetry and command-audit logs, declare an incident, and notify Space-ISAC and the mission director', good:true,
+        why:'RESPOND — the fused reporting path and forensic preservation; an Impact event is an incident, not just an anomaly.' },
+      { id:'T4', text:'Once safe, recover from the last known-good configuration and verify against an independent telemetry source before restoring the payload', good:true,
+        why:'RECOVER — restore from known-good (NIST CP-10), and verify independently so you do not restore the attacker\'s state.' },
+      { id:'T5', text:`Re-send the configuration command to "reset" the payload back on`, good:false,
+        why:'This re-triggers the Impact — the command is exactly what caused the effect. Never replay the suspect command as a fix.' },
+      { id:'T6', text:'Attribute it to the eclipse / space weather and wait for the next pass', good:false,
+        why:'Misdiagnosis — the thermal and ADCS trends will cascade to irreversible loss while you wait. The no-ticket command rules out a natural cause.' },
+      { id:'T7', text:'Immediately power-cycle the whole bus without safing ADCS first', good:false,
+        why:'Risks losing attitude control and tumbling; recovery sequencing matters — safe the vehicle before drastic power actions.' },
+      { id:'T8', text:'Rotate the RF uplink encryption keys', good:false,
+        why:'Wrong layer — the command authenticated correctly. Even if the ground system itself were compromised, rotating link keys would not stop a legitimately-keyed station from commanding; the fix is command authorization (two-person rule), not RF crypto.' },
+    ];
+    const sparta_cms = [
+      { id:'CM0034', name:'Monitor Critical Telemetry Points', tier:1, segment:'space+ground', good:true,
+        why:'The telemetry limits that detected the Impact in the first place (paired with det-002) — keep them central to catch the next one earlier.' },
+      { id:'CM0054', name:'Two-Person Rule', tier:1, segment:'ground', good:true,
+        why:'Stops further valid-but-unauthorized commanding — the containment control for the vector that caused the effect.' },
+      { id:'FM-SAFE', name:'Onboard Fault Management / Safe-Mode Autonomy', tier:1, segment:'space', good:true,
+        why:'Autonomous safing arrests ADCS/thermal cascades faster than a ground round-trip — the onboard RECOVER control for Impact effects.' },
+      { id:'CP-10', name:'System Recovery & Reconstitution (NIST 800-53 CP-10)', tier:1, segment:'ground+space', good:true,
+        why:'Restore to a known-good configuration, verified independently — the CSF RECOVER anchor so you do not reconstitute the attacker\'s state.' },
+      { id:'CM0029', name:'TRANSEC', tier:1, segment:'space+ground', good:false,
+        why:'Transmission security protects the RF link; the command authenticated correctly and no RF injection occurred.' },
+      { id:'CM0014', name:'Secure Boot', tier:1, segment:'space', good:false,
+        why:'Boot-integrity; nothing here indicates malicious code at boot — the effect came from a valid command.' },
+      { id:'CM0045', name:'Error Detection and Correcting Memory', tier:3, segment:'space', good:false,
+        why:'ECC addresses radiation bit-flips — that is the SEU red herring (C4), not a commanded Impact.' },
+      { id:'CM0024', name:'Anti-Counterfeit Hardware', tier:2, segment:'development', good:false,
+        why:'Supply-chain hardware assurance; irrelevant to an in-flight Impact-and-recovery event.' },
+    ];
+    const correct_cm_ids = sparta_cms.filter(c=>c.good).map(c=>c.id);
+    return {
+      context: { spacecraft:f.spacecraft, effect },
+      alerts: [truePositives[0], ...[...truePositives.slice(1), ...redHerrings.slice().sort(()=>rng.next()-0.5).slice(0,rng.int(2,3))].sort(()=>rng.next()-0.5)],
+      signalIds: truePositives.map(a=>a.id),
+      noiseIds: redHerrings.map(a=>a.id),
+      classifications: classifications.slice().sort(()=>rng.next()-0.5),
+      correctClassification: 'C1',
+      triageOptions: triageOptions.slice().sort(()=>rng.next()-0.5),
+      correctTriageIds: triageOptions.filter(t=>t.good).map(t=>t.id),
+      sparta_cms: sparta_cms.slice().sort(()=>rng.next()-0.5),
+      correctCmIds: correct_cm_ids,
+    };
+  },
+  briefHtml(s, f) {
+    return `You are the duty analyst at the <strong>${f.soc}</strong> mission operations center. In the last few minutes <strong>${f.spacecraft}</strong>
+      has started behaving badly — ${s.context.effect}, and more. Each subsystem team sees only its own telemetry and wants to open its own anomaly ticket.
+      Your shift lead (<strong>${f.shiftLead}</strong>) needs one call: is this a natural fault the vehicle will ride through, or an adversary <em>Impact</em>
+      action you must safe and recover from? Triage the board, classify the Impact, and choose the response and recovery actions — in the right order.`;
+  },
+};
+
+CHALLENGES['tabletop-010'] = TABLETOP.makeEngine('impact-response');
+
+META['tabletop-010'] = {
+  brief: `<strong>Class B procedurally-generated capstone tabletop — not a real incident.</strong><br><br>This is the Impact & Recovery tabletop: a spacecraft shows adversary <em>Impact</em> effects (SPARTA tactic ST0009 — denial, degradation, destruction) and you run the <em>Respond</em> and <em>Recover</em> playbook. It is the response half of the lab's Impact coverage, paired with the det-002 telemetry-detection drill.<br><br><strong>Four sections:</strong><br>① Triage the board (real Impact effects vs. natural-fault red herrings)<br>② Classify the situation (adversary Impact vs. eclipse / sensor fault / SEU)<br>③ Authorize response & recovery (safe first, contain the vector, preserve logs, restore known-good)<br>④ Pick the countermeasures that detect, contain and recover<br><br>Each launch varies the spacecraft, the lead effect and the mix of alerts.`,
+  debrief: `This closes the lab's biggest framework gap: SPARTA <strong>Impact (ST0009)</strong> and the NIST CSF <strong>Respond</strong> and <strong>Recover</strong> functions, which the coverage map showed were thin or absent. The teaching is sequencing: when a vehicle is under an Impact effect you <em>stabilize before you investigate</em> — command a known-good safe mode to arrest the ADCS and thermal cascades, <em>then</em> contain the vector (two-person lockout, because the trigger was a valid-but-unauthorized command), preserve logs and declare the incident, and only then recover from a known-good configuration verified against an independent source. These orderings are teaching heuristics — the real sequence follows the specific vehicle's FDIR and flight rules, and a manual bus power-cycle is itself a rare, drastic step. The no-ticket authenticated command (alert A4) is the discriminator that separates an adversary Impact from a natural fault, eclipse or SEU. The sharpest trap is the eclipse / space-weather framing (C2): a natural power draw is real, but it cannot explain a payload commanded off, wheels saturating, or a no-ticket authenticated command — and treating it as natural lets an irreversible thermal/ADCS trend run. The other trap is re-sending the suspect command to "reset" (T5), which simply re-applies the Impact. RF and boot countermeasures do not help here — the command was valid and authenticated; this is authorization, detection and recovery, not link or boot integrity. It builds on det-002 (the telemetry limits that detect the effect) and the command-plane lessons from the ground and cross-domain tabletops.`,
+  objectives: ['Distinguish an adversary Impact action from a natural fault / eclipse / SEU','Classify Impact effects (denial, degradation, destruction) from telemetry','Sequence response correctly: safe → contain → preserve → recover','Map the event to Respond/Recover controls (CM0034, CM0054, onboard fault management, NIST CP-10)'],
+  pass: 'Score ≥65% combined AND classify it as an adversary Impact action.',
+  fail: 'Common errors: (a) classifying as a natural eclipse / sensor fault / SEU; (b) re-sending the suspect command to reset; (c) power-cycling before safing ADCS; (d) treating it as an RF-key problem.',
+  concepts: ['SPARTA Impact (ST0009)','denial / degradation / destruction','safe mode','fault management','CSF Respond & Recover','system reconstitution','valid vs authorized commanding'],
+  tools: ['MOC telemetry & command console','OpenC3 COSMOS limits & recovery scripts','onboard fault-management / safe-mode tables','your FlatSat / PwnSat bench for fault-injection practice'],
+  aegis: 'Stabilize before you investigate: safe mode first to arrest the ADCS/thermal cascade, then contain the command vector (two-person lockout — the trigger was valid but unauthorized), preserve logs and declare the incident, then recover from a known-good config verified independently. The eclipse is a trap; never replay the suspect command.',
 };
 
 const App = {
