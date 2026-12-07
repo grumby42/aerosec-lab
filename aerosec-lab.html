@@ -6,7 +6,7 @@
 <title>AeroSec Lab</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2712%27 fill=%27%230a0e17%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2714%27 fill=%27none%27 stroke=%27%234dabf7%27 stroke-width=%274%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%274%27 fill=%27%234dabf7%27/%3E%3Cline x1=%2732%27 y1=%276%27 x2=%2732%27 y2=%2718%27 stroke=%27%234dabf7%27 stroke-width=%274%27/%3E%3C/svg%3E">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://api.anthropic.com; object-src 'none'; base-uri 'none'; frame-src 'none'">
-<!-- AeroSec Lab | build:AS-29.29 | shipped:2026-12-07T00:23:31utc | head:29 controls depth: controls-003 risk-based control tiering (FIPS 199/200 -> SPARTA Baseline/Enhanced); SME-verified -->
+<!-- AeroSec Lab | build:AS-29.30 | shipped:2026-12-07T00:23:31utc | head:29 controls depth: controls-003 risk-based control tiering (FIPS 199/200 -> SPARTA Baseline/Enhanced); SME-verified -->
 <style>
 /* ═══════════════════════════════════════════════════════════════════════════ */
 /* AeroSec Lab — Stylesheet                                                  */
@@ -5176,7 +5176,7 @@ META['adsb-005'] = {
 
 META['adsb-006'] = {
   brief:`You are an ATC surveillance analyst monitoring a sector. Five aircraft are transmitting ADS-B. Two position reports have been received 10 seconds apart for each aircraft. One aircraft's position reports show an impossible jump — it moved 50+ nautical miles in 10 seconds, which would require Mach 18+.<br><br>At realistic speeds (150-500 knots), an aircraft moves 0.4-1.4 nautical miles in 10 seconds. Any position jump significantly larger than this is physically impossible and indicates a spoofed signal.<br><br><strong>Answer format:</strong> The 6-character hex ICAO address of the spoofed aircraft`,
-  debrief:`Position jump analysis is the simplest and most reliable ADS-B spoofing detection technique. Real-world implementations (OpenSky Network, EUROCONTROL MUAC) use exactly this method as the first filter. More sophisticated detection adds Kalman filtering, multi-sensor fusion, and RF fingerprinting — but the position jump check catches most amateur spoofing attempts immediately.`,
+  debrief:`Position jump analysis is the simplest and most reliable ADS-B spoofing detection technique. Real-world implementations (OpenSky Network, EUROCONTROL MUAC) use exactly this method as the first filter. More sophisticated detection adds Kalman filtering, multi-sensor fusion, and RF fingerprinting — but the position jump check catches most amateur spoofing attempts immediately. By 2026 the problem is no longer just amateurs: ADS-B position is GNSS-derived, and the surge in GNSS jamming and spoofing over conflict regions (which prompted EASA to revise its guidance, SIB 2022-02 Rev 4, July 2026) means whole swaths of airspace can show inconsistent or implausible ADS-B at once — making exactly this consistency-and-cross-check discipline an operational daily reality, not a lab exercise.`,
   objectives:['Calculate position change between consecutive reports for each aircraft','Identify the aircraft with a physically impossible position jump','Distinguish between spoofed signals and normal flight dynamics'],
   pass:'Submit the correct ICAO address of the spoofed aircraft.', fail:'Calculating distance wrong. Use: Δ ≈ √((Δlat×60)² + (Δlon×60×cos(lat))²) nautical miles.',
   hints:['Compare lat/lon between T+0s and T+10s for each aircraft. The spoofed one jumps dramatically.','Normal movement: at 500 kt, aircraft moves ~1.4 nm in 10s. That is ~0.023° of latitude.','The spoofed aircraft jumps 2-4° of latitude in 10 seconds — immediately obvious by inspection.'],
@@ -21957,8 +21957,8 @@ META['has4-003'].hints = [
 
 
 
-const BUILD_ID = 'AS-29.29';
-const BUILD_UTC = '2026-12-07T00:23:31Z';
+const BUILD_ID = 'AS-29.30';
+const BUILD_UTC = '2026-12-07T00:25:11Z';
 // ═══════════════════════════════════════════════════════════════════════════════
 // RF FOUNDATIONS TRACK (Phase 3) — original, fully in-browser signal-reading drills
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -23561,7 +23561,7 @@ META['mar-002'] = {
 };
 META['mar-003'] = {
   brief:`AIS messages are broadcast as <code>!AIVDM</code> sentences whose payload is 6-bit ASCII "armor". De-armoring each character (subtract 48; if &gt;40 subtract a further 8) yields a bitstream whose header is: message type (6 bits), repeat (2 bits), MMSI (30 bits).<br><br><strong>Answer format:</strong> the MMSI (9 digits) or the message type (number)`,
-  debrief:`AIS has no authentication and no encryption — the MMSI identifying the vessel is simply asserted in the payload. Decoding it by hand makes the "ghost vessel" tangible: a fabricated contact is just a few correctly-armored bits, and a hijacked identity is one changed MMSI. This builds directly on the lab's AIS Ghost Vessel tabletop; the only durable defense is correlation against an independent sensor (radar, inertial), exactly as the cross-domain capstone drills. Decode files offline with AIS-catcher.`,
+  debrief:`AIS has no authentication and no encryption — the MMSI identifying the vessel is simply asserted in the payload. Decoding it by hand makes the "ghost vessel" tangible: a fabricated contact is just a few correctly-armored bits, and a hijacked identity is one changed MMSI. This builds directly on the lab's AIS Ghost Vessel tabletop; the only durable defense is correlation against an independent sensor (radar, inertial), exactly as the cross-domain capstone drills. Decode files offline with AIS-catcher. That correlation idea is now a research front in its own right: 2026 work uses multi-vessel AIS coherence to detect GNSS radio-frequency interference at sea — the same unauthenticated AIS stream, read defensively, becomes a distributed interference sensor. With vessel cyber threats reported roughly doubling year over year and IACS UR E26/E27 now in force for newbuild contracts, decoding and cross-checking AIS by hand is a live operational skill.`,
   objectives:['De-armor AIS 6-bit ASCII into a bitstream','Extract the message type and MMSI header fields','Explain why AIS identity is self-asserted and forgeable'],
   pass:'Correct MMSI or message type.', fail:'Forgetting the ">40 → subtract 8" step, or starting the MMSI at the wrong bit offset.',
   hints:['v = ord(c) − 48; if v > 40 then v −= 8; emit 6 bits MSB-first.','MMSI is the 30 bits starting at bit 8 (after type+repeat).'],
