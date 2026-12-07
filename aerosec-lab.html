@@ -6,7 +6,7 @@
 <title>AeroSec Lab</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2712%27 fill=%27%230a0e17%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2714%27 fill=%27none%27 stroke=%27%234dabf7%27 stroke-width=%274%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%274%27 fill=%27%234dabf7%27/%3E%3Cline x1=%2732%27 y1=%276%27 x2=%2732%27 y2=%2718%27 stroke=%27%234dabf7%27 stroke-width=%274%27/%3E%3C/svg%3E">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://api.anthropic.com; object-src 'none'; base-uri 'none'; frame-src 'none'">
-<!-- AeroSec Lab | build:AS-29.28 | shipped:2026-12-07T00:17:06utc | head:29 PNT depth: pnt-007 RAIM integrity/protection-level + 2026 GNSS currency (EASA SIB); SME-verified -->
+<!-- AeroSec Lab | build:AS-29.29 | shipped:2026-12-07T00:23:31utc | head:29 controls depth: controls-003 risk-based control tiering (FIPS 199/200 -> SPARTA Baseline/Enhanced); SME-verified -->
 <style>
 /* ═══════════════════════════════════════════════════════════════════════════ */
 /* AeroSec Lab — Stylesheet                                                  */
@@ -4428,6 +4428,7 @@ const CATALOG = [
   // ── SECURITY CONTROLS (NIST 800-53) ──────────────────────────────────────────
   {id:'controls-001', track:'controls', type:'micro', year:null, name:'Map the Control',        sub:'Match a SPARTA attack to its mitigating NIST 800-53 control', diff:2, xp:100, mins:20, engine:'native'},
   {id:'controls-002', track:'controls', type:'micro', year:null, name:'Tailor for Space',       sub:'Apply / tailor / not-applicable — 800-53 for on-orbit assets', diff:3, xp:150, mins:25, engine:'native'},
+  {id:'controls-003', track:'controls', type:'qualifier', year:null, name:'Risk-Based Control Tiering', sub:'FIPS 199 high-water mark → SPARTA Baseline/Enhanced ground tier (VTR-2026-00702)', diff:3, xp:150, mins:25, engine:'native'},
   // ── DETECTION ENGINEERING ────────────────────────────────────────────────────
   {id:'det-001', track:'detection', type:'micro', year:2026, name:'Onboard IOB Detection',  sub:'SpaceCOP-style: which IOB rule fires on an onboard command log', diff:2, xp:125, mins:20, engine:'native'},
   // ── GROUND STATION OT/ICS ────────────────────────────────────────────────────
@@ -6020,6 +6021,7 @@ const POSTURE_CATEGORIES = {
 // ── Per-Challenge Regulatory + Posture + Reference Data ──────────────────────
 // Keyed by challenge ID. Merged into META at runtime.
 const COMPLIANCE = {};
+COMPLIANCE['controls-003'] = { posture: 'engineering', frameworks: [{ id: 'FIPS-199', name: 'FIPS 199 — Standards for Security Categorization', note: 'Rates Confidentiality, Integrity and Availability impact (L/M/H).' }, { id: 'FIPS-200', name: 'FIPS 200 — Minimum Security Requirements', note: 'Applies the high-water mark across C/I/A to set the system impact level for baseline selection.' }, { id: 'NIST-800-53B', name: 'NIST SP 800-53B — Control Baselines', note: 'Low / Moderate / High control baselines selected from the categorization.' }, { id: 'SPARTA-GS-TIERING', name: 'SPARTA v4.0 / VTR-2026-00702 — Ground System Risk-Based Tiering', note: 'Baseline (moderate) vs Enhanced (high) control tiers across 8 ground defence-in-depth layers.' }, { id: 'NIST-IR-8401', name: 'NIST IR 8401 — Satellite Ground Segment', note: 'Ground-segment control context the tiering applies to.' }], references: [{ type: 'standard', title: 'FIPS 199 — Standards for Security Categorization of Federal Information and Information Systems', url: 'https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.199.pdf', year: 2004 }, { type: 'standard', title: 'FIPS 200 — Minimum Security Requirements for Federal Information and Information Systems', url: 'https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.200.pdf', year: 2006 }, { type: 'standard', title: 'SPARTA — Ground System Cyber Defenses and Risk-Based Tiering (VTR-2026-00702 Rev A)', url: 'https://sparta.aerospace.org/resources/VTR-2026-00702-Rev%20A%20-%20Ground%20System%20Cyber%20Defenses%20and%20Risk-Based%20Tiering.pdf', year: 2026 }] };
 COMPLIANCE['pnt-007'] = { posture: 'engineering', frameworks: [{ id: 'NIST-IR-8323r1', name: 'NIST IR 8323r1 — Foundational PNT Profile', note: 'Resilient-PNT practice: detect/respond and independent cross-checks when integrity is unavailable. (Rev 1 is the published baseline; Rev 2 is in initial public draft as of 2026.)' }, { id: 'RTCA-DO-208-316', name: 'RTCA DO-208 / TSO-C129 / DO-316 — GPS ABAS (RAIM) MOPS', note: 'Define GPS RAIM/FDE behaviour and the horizontal alert limits by flight phase. (RTCA DO-229 is the separate SBAS/WAAS MOPS — protection levels for augmented LNAV/VNAV/LPV, not pure-GPS RAIM.)' }, { id: 'ICAO-Annex-10', name: 'ICAO Annex 10 — Aeronautical Telecommunications (GNSS SARPs)', note: 'Integrity, alert limits and time-to-alert for GNSS-based navigation.' }, { id: 'EASA-GNSS-2026', name: 'EASA GNSS jamming/spoofing guidance (2026 update)', note: 'Operational guidance issued amid the 2026 interference surge.' }], references: [{ type: 'standard', title: 'NIST IR 8323r1 — Foundational PNT Profile', url: 'https://nvlpubs.nist.gov/nistpubs/ir/2023/NIST.IR.8323r1.pdf', year: 2023 }, { type: 'guidance', title: 'EASA updates aircraft GNSS jamming and spoofing guidance (2026)', url: 'https://www.easa.europa.eu/en/domains/air-operations/gnss-outage-and-alterations', year: 2026 }] };
 COMPLIANCE['adsb-009'] = { posture:'defense', frameworks:[{ id:'ARINC-429', name:'ARINC 429 Part 1 — Mark 33 Digital Information Transfer System (DITS)', note:'Defines the 32-bit word: label, SDI, data, SSM, odd parity.' },{ id:'DO-326A', name:'RTCA DO-326A / EUROCAE ED-202A — Airworthiness Security Process', note:'The governing airworthiness cybersecurity process for avionics buses.' }], references:[{ type:'standard', title:'ARINC 429 Part 1 — Mark 33 Digital Information Transfer System (DITS): Functional Description, Electrical Interfaces, Label Assignments and Word Formats', url:'https://saemobilus.sae.org/standards/arinc429p1-19-429p1-19-digital-information-transfer-system-dits-part-1-functional-description-electrical-interfaces-label-assignments-word-formats', year:null },{ type:'standard', title:'RTCA DO-326A — Airworthiness Security Process Specification', url:'https://www.rtca.org/', year:2014 }] };
 COMPLIANCE['adsb-010'] = { posture:'defense', frameworks:[{ id:'ARINC-429', name:'ARINC 429 — Mark 33 DITS (BNR data encoding)', note:'BNR two\'s-complement numeric parameters scaled by a fixed LSB.' },{ id:'DO-326A', name:'RTCA DO-326A / EUROCAE ED-202A', note:'Airworthiness security process context for the data a bus carries.' }], references:[{ type:'standard', title:'ARINC 429 Part 1 — Mark 33 Digital Information Transfer System (DITS): Functional Description, Electrical Interfaces, Label Assignments and Word Formats', url:'https://saemobilus.sae.org/standards/arinc429p1-19-429p1-19-digital-information-transfer-system-dits-part-1-functional-description-electrical-interfaces-label-assignments-word-formats', year:null }] };
@@ -21955,8 +21957,8 @@ META['has4-003'].hints = [
 
 
 
-const BUILD_ID = 'AS-29.28';
-const BUILD_UTC = '2026-12-07T00:17:06Z';
+const BUILD_ID = 'AS-29.29';
+const BUILD_UTC = '2026-12-07T00:23:31Z';
 // ═══════════════════════════════════════════════════════════════════════════════
 // RF FOUNDATIONS TRACK (Phase 3) — original, fully in-browser signal-reading drills
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -22868,6 +22870,7 @@ META['controls-002'] = {
 // ── Security Controls: SPARTA tags (defensive control-selection, foundational) ───
 SPARTA_TAGS['controls-001'] = { foundational_note:'Maps SPARTA techniques to their mitigating NIST SP 800-53 controls — the countermeasure-selection skill (the SPARTA countermeasures ↔ 800-53 crosswalk). A defensive/engineering skill, not a single attack technique.' };
 SPARTA_TAGS['controls-002'] = { foundational_note:'NIST SP 800-53 control tailoring for space (apply / modify / not-applicable), informed by 800-53 tailoring guidance and space ground-segment guidance (NIST IR 8401). A compliance/engineering skill, not an attack technique.' };
+SPARTA_TAGS['controls-003'] = { foundational_note:'Risk-based tiering (FIPS 199 categorization → SPARTA v4.0 Baseline/Enhanced ground tier, VTR-2026-00702) is the control-selection primitive beneath the whole SPARTA countermeasure catalogue — it decides how much rigor a mission warrants, rather than being a technique itself.' };
 
 // ── visible build badge — surfaces BUILD_ID / BUILD_UTC in-app (layout-safe) ─────
 // ── AEGIS AI coach gate (AS-29.24) ──────────────────────────────────────────────
@@ -23743,6 +23746,53 @@ META['pnt-007'] = {
   tools:['python3','RTKLIB (RAIM/FDE)','gnsstk'],
   aegis:'Redundancy: 4 fix, 5 detect, 6+ exclude. Availability: HPL ≤ HAL (en route 3704 m / terminal 1852 m / LNAV 556 m). Under interference, PL inflates and the tightest phase drops first.',
   writeups:[{author:'EASA GNSS guidance (2026 update) · RTCA DO-229',insight:'The operational effect of the 2026 jamming/spoofing surge is availability loss by phase, not just a single bad fix — which is why integrity monitoring, not just spoof detection, is the live skill.'}]
+};
+
+
+// ── CONTROLS DEPTH: risk-based control tiering (controls-003) ─────────────────
+// FIPS 199 high-water-mark categorization -> SPARTA v4.0 Baseline/Enhanced ground
+// tier (VTR-2026-00702). Distinct from controls-001 (map) and controls-002 (tailor).
+const _CT_RANK={LOW:0,MODERATE:1,HIGH:2}; const _CT_LVL=['LOW','MODERATE','HIGH'];
+CHALLENGES['controls-003']={
+  name:'Risk-Based Control Tiering',
+  generate(seed){
+    const rng=mkRng(seed);
+    const mode=rng.choice(['highwater','highwater','tier']);
+    if(mode==='highwater'){
+      const c=rng.choice(_CT_LVL),i=rng.choice(_CT_LVL),a=rng.choice(_CT_LVL);
+      const hw=_CT_LVL[Math.max(_CT_RANK[c],_CT_RANK[i],_CT_RANK[a])];
+      const s={mode,c,i,a,answer:hw}; s.problem=this.render(s); return s;
+    }
+    const scen=rng.choice([
+      {impact:'HIGH', text:'a national-security payload whose loss or manipulation would cause severe mission and safety impact'},
+      {impact:'HIGH', text:'a crewed-operations support link where a false command could endanger life'},
+      {impact:'MODERATE', text:'an operational commercial imaging satellite with serious but recoverable business impact if disrupted'},
+      {impact:'MODERATE', text:'a weather-data downlink whose compromise causes limited, recoverable operational impact'},
+    ]);
+    const tier = scen.impact==='HIGH' ? 'ENHANCED' : 'BASELINE';
+    const s={mode,impact:scen.impact,scenText:scen.text,tier,answer:tier}; s.problem=this.render(s); return s;
+  },
+  render(s){
+    if(s.mode==='highwater'){
+      return `<span style="color:var(--cy);font-weight:bold">RISK-BASED CONTROL TIERING — SYSTEM CATEGORIZATION</span>\n\nBefore you pick controls, you categorize the system. <strong>FIPS 199</strong> rates the potential impact of a loss of <strong>Confidentiality</strong>, <strong>Integrity</strong> and <strong>Availability</strong> (each LOW / MODERATE / HIGH). <strong>FIPS 200</strong> then takes the <strong>high-water mark</strong> — the single highest of the three — as the overall impact level that drives control selection.\n\n<span style="color:var(--gn)">  Confidentiality impact : ${s.c}\n  Integrity impact       : ${s.i}\n  Availability impact    : ${s.a}</span>\n\n<strong style="color:var(--am)">What is the overall system categorization (the high-water mark)? Answer with one word: LOW / MODERATE / HIGH.</strong>`;
+    }
+    return `<span style="color:var(--cy);font-weight:bold">RISK-BASED CONTROL TIERING — SPARTA GROUND TIER</span>\n\nSPARTA v4.0 and the VTR-2026-00702 ground-tiering guidance do not apply every control equally. Control rigor follows mission criticality:\n<span style="color:var(--tx3)">  • MODERATE-impact mission → BASELINE tier\n  • HIGH-impact mission     → ENHANCED tier\n(Enhanced is not a wholesale swap: per the VTR it is the Baseline PLUS countermeasures selectively added through criticality analysis — the tier names the mission-impact floor, not a full checklist. Note: this SPARTA "Baseline" tier is a different taxonomy from the NIST 800-53B Low/Moderate/High "baselines".)</span>\n\n<span style="color:var(--gn)">  Mission: ${s.scenText}\n  (Impact level: ${s.impact})</span>\n\n<strong style="color:var(--am)">Which SPARTA ground control tier applies? Answer with one word: BASELINE / ENHANCED.</strong>`;
+  },
+  verify(seed,sub){ const p=this.generate(seed); return String(sub).trim().toUpperCase().replace(/[^A-Z]/g,'')===p.answer; },
+  hints:['FIPS 199 categorization is the high-water mark: the overall level is the MAX of the C, I and A impact ratings.','SPARTA ground tier: MODERATE impact → BASELINE; HIGH impact → ENHANCED.','Categorize first, then select the tier — rigor follows criticality, you do not apply every control at full strength everywhere.'],
+  writeups:[{author:'FIPS 199 · SPARTA VTR-2026-00702',insight:'Risk-based tiering is why a cubesat and a crewed-ops ground segment are not secured identically. Categorize by the worst-case CIA impact, then let the tier set control rigor — the alternative (every control at max, everywhere) is unaffordable and still misallocates effort.'}]
+};
+
+META['controls-003']={
+  brief:`You do not secure every space system the same way. Risk-based tiering is two steps: (1) categorize the system by the <strong>high-water mark</strong> of its Confidentiality/Integrity/Availability impact (FIPS 199), then (2) select the control tier — SPARTA v4.0 / VTR-2026-00702 give a MODERATE-impact mission the BASELINE tier and a HIGH-impact mission the ENHANCED tier.<br><br><strong>Answer format:</strong> a categorization (LOW/MODERATE/HIGH) or a tier (BASELINE/ENHANCED).`,
+  debrief:`This is the step before "map the control" (controls-001) and "tailor the control" (controls-002): deciding how much rigor the system even warrants. FIPS 199 rates the worst-case impact across C, I and A; FIPS 200 then applies the <em>high-water mark</em> (the single highest of the three) to set the overall level that drives control-baseline selection — because one catastrophic dimension drives the whole system's protection needs. (Ground segments are, per the VTR, unlikely to be LOW impact.) SPARTA v4.0's ground-segment model and the VTR-2026-00702 risk-based tiering then split controls into BASELINE (moderate-impact missions) and ENHANCED (high-impact missions) tiers across the eight ground defence-in-depth layers — where Enhanced is the Baseline <em>plus</em> countermeasures selectively added through criticality analysis, not a blanket replacement (and this SPARTA "Baseline" tier is a different taxonomy from the NIST 800-53B Low/Moderate/High baselines) (Prevention, Physical, Perimeter, CND/IR, Network, Endpoint, Ground Software, Data) and six mission areas. The point is allocation: a research cubesat and a crewed-operations ground segment should not — and economically cannot — carry identical controls. Categorize by worst-case impact, then let the tier set rigor.`,
+  objectives:['Apply the FIPS 199 high-water-mark rule across C/I/A to categorize a system','Select the SPARTA ground control tier (Baseline vs Enhanced) from mission impact','Explain why rigor should follow criticality rather than apply uniformly'],
+  pass:'Correct high-water categorization, or correct tier for the stated impact.', fail:'Averaging the three impact ratings instead of taking the maximum, or mapping HIGH impact to BASELINE.',
+  hints:['Categorization = MAX of the three impact ratings (not the average).','MODERATE → BASELINE, HIGH → ENHANCED.'],
+  concepts:['FIPS 199','high-water mark','risk-based tiering','Baseline vs Enhanced','SPARTA v4.0 ground segment','defence-in-depth layers'],
+  tools:['NIST FIPS 199','NIST SP 800-53B baselines','SPARTA VTR-2026-00702'],
+  aegis:'Categorize C/I/A (FIPS 199); take the high-water mark (max) per FIPS 200. Then tier: MODERATE→BASELINE, HIGH→ENHANCED. Rigor follows criticality; do not apply every control at full strength everywhere.',
+  writeups:[{author:'SPARTA v4.0 — Ground Segment Defense-in-Depth',insight:'The 8-layer / 6-mission-area decomposition is what makes "Enhanced" concrete: each layer has a stronger implementation for high-impact missions.'}]
 };
 
 const App = {
