@@ -1,0 +1,608 @@
+{
+"build": "AS-29.31",
+"generated": "2026-12-07T05:18:26.928651Z",
+"frameworks": [
+{
+"key": "sparta",
+"label": "SPARTA (space adversary TTPs)",
+"denom": "9 tactics",
+"pct": 50,
+"score": {
+"covered": 4,
+"partial": 1,
+"gap": 4
+},
+"rows": [
+{
+"dim": "ST0001 Reconnaissance",
+"status": "covered",
+"note": "10 techniques: REC-0001, REC-0001.02, REC-0001.03, REC-0001.06, REC-0002, REC-0002.02, REC-0003, REC-0003.02, REC-0003.04, REC-0008.03"
+},
+{
+"dim": "ST0002 Resource Development",
+"status": "gap",
+"note": "low value for a defensive lab (adversary infrastructure)"
+},
+{
+"dim": "ST0003 Initial Access",
+"status": "covered",
+"note": "3 techniques: IA-0007, IA-0007.02, IA-0008.01"
+},
+{
+"dim": "ST0004 Execution",
+"status": "covered",
+"note": "9 techniques: EX-0001.01, EX-0003, EX-0009.01, EX-0009.02, EX-0011, EX-0012.09, EX-0014.04, EX-0015, EX-0016"
+},
+{
+"dim": "ST0005 Persistence",
+"status": "gap",
+"note": ""
+},
+{
+"dim": "ST0006 Defense Evasion",
+"status": "gap",
+"note": ""
+},
+{
+"dim": "ST0007 Lateral Movement",
+"status": "partial",
+"note": "present narratively in the cross-domain capstone & OT track (IT\u2192OT\u2192ground\u2192space pivot) but not tagged/taught as its own exercise"
+},
+{
+"dim": "ST0008 Exfiltration",
+"status": "covered",
+"note": "1 techniques: EXF-0010"
+},
+{
+"dim": "ST0009 Impact",
+"status": "gap",
+"note": ""
+}
+],
+"cite": "https://sparta.aerospace.org/"
+},
+{
+"key": "attack_ent",
+"label": "MITRE ATT&CK Enterprise",
+"denom": "14 tactics",
+"pct": 7,
+"score": {
+"covered": 1,
+"partial": 0,
+"gap": 13
+},
+"rows": [
+{
+"dim": "Reconnaissance",
+"status": "gap",
+"note": "ground-segment IT side largely untagged to ATT&CK"
+},
+{
+"dim": "Resource Development",
+"status": "gap",
+"note": "ground-segment IT side largely untagged to ATT&CK"
+},
+{
+"dim": "Initial Access",
+"status": "gap",
+"note": "ground-segment IT side largely untagged to ATT&CK"
+},
+{
+"dim": "Execution",
+"status": "gap",
+"note": "ground-segment IT side largely untagged to ATT&CK"
+},
+{
+"dim": "Persistence",
+"status": "gap",
+"note": "ground-segment IT side largely untagged to ATT&CK"
+},
+{
+"dim": "Privilege Escalation",
+"status": "gap",
+"note": "ground-segment IT side largely untagged to ATT&CK"
+},
+{
+"dim": "Defense Evasion",
+"status": "gap",
+"note": "ground-segment IT side largely untagged to ATT&CK"
+},
+{
+"dim": "Credential Access",
+"status": "covered",
+"note": "T1552.001 (Unsecured Credentials in Files)"
+},
+{
+"dim": "Discovery",
+"status": "gap",
+"note": "ground-segment IT side largely untagged to ATT&CK"
+},
+{
+"dim": "Lateral Movement",
+"status": "gap",
+"note": "ground-segment IT side largely untagged to ATT&CK"
+},
+{
+"dim": "Collection",
+"status": "gap",
+"note": "ground-segment IT side largely untagged to ATT&CK"
+},
+{
+"dim": "Command and Control",
+"status": "gap",
+"note": "ground-segment IT side largely untagged to ATT&CK"
+},
+{
+"dim": "Exfiltration",
+"status": "gap",
+"note": "ground-segment IT side largely untagged to ATT&CK"
+},
+{
+"dim": "Impact",
+"status": "gap",
+"note": "ground-segment IT side largely untagged to ATT&CK"
+}
+],
+"cite": "https://attack.mitre.org/"
+},
+{
+"key": "attack_ics",
+"label": "MITRE ATT&CK for ICS",
+"denom": "12 tactics",
+"pct": 0,
+"score": {
+"covered": 0,
+"partial": 0,
+"gap": 12
+},
+"rows": [
+{
+"dim": "Initial Access",
+"status": "gap",
+"note": "OT track touches this implicitly but is not ATT&CK-for-ICS tagged"
+},
+{
+"dim": "Execution",
+"status": "gap",
+"note": "OT track touches this implicitly but is not ATT&CK-for-ICS tagged"
+},
+{
+"dim": "Persistence",
+"status": "gap",
+"note": "OT track touches this implicitly but is not ATT&CK-for-ICS tagged"
+},
+{
+"dim": "Privilege Escalation",
+"status": "gap",
+"note": "OT track touches this implicitly but is not ATT&CK-for-ICS tagged"
+},
+{
+"dim": "Evasion",
+"status": "gap",
+"note": "OT track touches this implicitly but is not ATT&CK-for-ICS tagged"
+},
+{
+"dim": "Discovery",
+"status": "gap",
+"note": "OT track touches this implicitly but is not ATT&CK-for-ICS tagged"
+},
+{
+"dim": "Lateral Movement",
+"status": "gap",
+"note": "OT track touches this implicitly but is not ATT&CK-for-ICS tagged"
+},
+{
+"dim": "Collection",
+"status": "gap",
+"note": "OT track touches this implicitly but is not ATT&CK-for-ICS tagged"
+},
+{
+"dim": "Command and Control",
+"status": "gap",
+"note": "OT track touches this implicitly but is not ATT&CK-for-ICS tagged"
+},
+{
+"dim": "Inhibit Response Function",
+"status": "gap",
+"note": "OT track touches this implicitly but is not ATT&CK-for-ICS tagged"
+},
+{
+"dim": "Impair Process Control",
+"status": "gap",
+"note": "OT track touches this implicitly but is not ATT&CK-for-ICS tagged"
+},
+{
+"dim": "Impact",
+"status": "gap",
+"note": "OT track touches this implicitly but is not ATT&CK-for-ICS tagged"
+}
+],
+"cite": "https://attack.mitre.org/matrices/ics/"
+},
+{
+"key": "csf",
+"label": "NIST CSF 2.0 (heuristic via posture)",
+"denom": "6 functions",
+"pct": 67,
+"score": {
+"covered": 3,
+"partial": 2,
+"gap": 1
+},
+"rows": [
+{
+"dim": "Govern",
+"status": "partial",
+"note": "risk-based tiering / control selection (controls-003) \u2014 best anchored to CSF GV.RM (Risk Management Strategy); limited"
+},
+{
+"dim": "Identify",
+"status": "covered",
+"note": "assessment/analysis postures (33 challenges)"
+},
+{
+"dim": "Protect",
+"status": "covered",
+"note": "engineering/defense postures (31 challenges)"
+},
+{
+"dim": "Detect",
+"status": "partial",
+"note": "detection posture is the thinnest (4 challenges)"
+},
+{
+"dim": "Respond",
+"status": "covered",
+"note": "response/forensics postures (18 challenges)"
+},
+{
+"dim": "Recover",
+"status": "gap",
+"note": "contingency controls (CP-2/9/10) are cited but no recover-focused exercise"
+}
+],
+"cite": "https://www.nist.gov/cyberframework"
+},
+{
+"key": "nist80053",
+"label": "NIST SP 800-53 Rev 5",
+"denom": "20 control families",
+"pct": 68,
+"score": {
+"covered": 13,
+"partial": 1,
+"gap": 6
+},
+"rows": [
+{
+"dim": "AC Access Control",
+"status": "covered",
+"note": ""
+},
+{
+"dim": "AT Awareness & Training",
+"status": "gap",
+"note": "organizational/programmatic family \u2014 typically out of scope for a technical lab"
+},
+{
+"dim": "AU Audit & Accountability",
+"status": "covered",
+"note": ""
+},
+{
+"dim": "CA Assessment, Authorization & Monitoring",
+"status": "partial",
+"note": "mixed: CA-2/5/6 are programmatic, but CA-7 Continuous Monitoring and CA-8 Penetration Testing are technical and overlap the detection posture - a genuine technical gap, not out of scope"
+},
+{
+"dim": "CM Configuration Management",
+"status": "covered",
+"note": ""
+},
+{
+"dim": "CP Contingency Planning",
+"status": "covered",
+"note": ""
+},
+{
+"dim": "IA Identification & Authentication",
+"status": "covered",
+"note": ""
+},
+{
+"dim": "IR Incident Response",
+"status": "covered",
+"note": ""
+},
+{
+"dim": "MA Maintenance",
+"status": "covered",
+"note": ""
+},
+{
+"dim": "MP Media Protection",
+"status": "gap",
+"note": "predominantly physical/handling (MP-2/3/4/7); only MP-6 sanitization has a technical edge - reasonably out of scope for a browser lab"
+},
+{
+"dim": "PE Physical & Environmental",
+"status": "covered",
+"note": ""
+},
+{
+"dim": "PL Planning",
+"status": "gap",
+"note": "organizational/programmatic family \u2014 typically out of scope for a technical lab"
+},
+{
+"dim": "PM Program Management",
+"status": "gap",
+"note": "organizational/programmatic family \u2014 typically out of scope for a technical lab"
+},
+{
+"dim": "PS Personnel Security",
+"status": "gap",
+"note": "organizational/programmatic family \u2014 typically out of scope for a technical lab"
+},
+{
+"dim": "PT PII Processing & Transparency",
+"status": "gap",
+"note": "organizational/programmatic family \u2014 typically out of scope for a technical lab"
+},
+{
+"dim": "RA Risk Assessment",
+"status": "covered",
+"note": ""
+},
+{
+"dim": "SA System & Services Acquisition",
+"status": "covered",
+"note": ""
+},
+{
+"dim": "SC System & Communications Protection",
+"status": "covered",
+"note": ""
+},
+{
+"dim": "SI System & Information Integrity",
+"status": "covered",
+"note": ""
+},
+{
+"dim": "SR Supply Chain Risk Mgmt",
+"status": "covered",
+"note": ""
+}
+],
+"cite": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf"
+},
+{
+"key": "iec62443",
+"label": "IEC 62443-3-3",
+"denom": "7 foundational requirements",
+"pct": 29,
+"score": {
+"covered": 2,
+"partial": 0,
+"gap": 5
+},
+"rows": [
+{
+"dim": "FR1 Identification & Authentication Control",
+"status": "gap",
+"note": ""
+},
+{
+"dim": "FR2 Use Control",
+"status": "covered",
+"note": "via SR 2.1"
+},
+{
+"dim": "FR3 System Integrity",
+"status": "gap",
+"note": ""
+},
+{
+"dim": "FR4 Data Confidentiality",
+"status": "gap",
+"note": ""
+},
+{
+"dim": "FR5 Restricted Data Flow",
+"status": "covered",
+"note": "via SR 5.1"
+},
+{
+"dim": "FR6 Timely Response to Events",
+"status": "gap",
+"note": ""
+},
+{
+"dim": "FR7 Resource Availability",
+"status": "gap",
+"note": ""
+}
+],
+"cite": "https://webstore.iec.ch/publication/7033"
+}
+],
+"reference": {
+"CCSDS (space comms/security stack)": [
+"CCSDS 130.0-G-4",
+"CCSDS 131.0-B",
+"CCSDS 131.0-B-3",
+"CCSDS 131.0-B-3.",
+"CCSDS 131.0-B-5",
+"CCSDS 131.0-B-5.",
+"CCSDS 132.0-B",
+"CCSDS 132.0-B-3",
+"CCSDS 132.0-B-3.",
+"CCSDS 133.0-B",
+"CCSDS 133.0-B-2",
+"CCSDS 232.0-B",
+"CCSDS 232.0-B-4",
+"CCSDS 232.1-B",
+"CCSDS 350.0-G",
+"CCSDS 355.0-B",
+"CCSDS 401.0-B",
+"CCSDS 508.0-B-1"
+],
+"Aviation DO/ED suite": [
+"DO-208",
+"DO-229",
+"DO-260B",
+"DO-316",
+"DO-326A",
+"DO-355",
+"DO-356A",
+"ED-129",
+"ED-202A",
+"ED-203A"
+],
+"FIPS / crypto": [
+"FIPS 112",
+"FIPS 140-3",
+"FIPS 180-4",
+"FIPS 198-1",
+"FIPS 199",
+"FIPS 200",
+"FIPS-112",
+"FIPS-140-3",
+"FIPS-198-1",
+"FIPS-199",
+"FIPS-200"
+],
+"NIST 800-53 controls cited": [
+"AC-2",
+"AC-3",
+"AC-4",
+"AU-6",
+"AU-8",
+"AU-9",
+"CM-3",
+"CP-10",
+"CP-2",
+"CP-9",
+"IA-2",
+"IA-3",
+"IA-5",
+"IR-4",
+"IR-5",
+"MA-2",
+"PE-20",
+"PE-3",
+"RA-5",
+"SA-11",
+"SA-15",
+"SC-12",
+"SC-13",
+"SC-28",
+"SC-40",
+"SC-7",
+"SC-8",
+"SI-2",
+"SI-3",
+"SI-4",
+"SI-7",
+"SR-2"
+],
+"CWE (exploitation challenges)": [
+"CWE-121",
+"CWE-190",
+"CWE-208",
+"CWE-22",
+"CWE-457",
+"CWE-521",
+"CWE-526",
+"CWE-787"
+]
+},
+"tracks": [
+{
+"id": "orientation",
+"name": "Mission Briefing",
+"count": 11
+},
+{
+"id": "launchpad",
+"name": "Launch Pad \u2014 Entry Skills",
+"count": 2
+},
+{
+"id": "rf",
+"name": "RF Foundations",
+"count": 5
+},
+{
+"id": "pnt",
+"name": "PNT & GNSS Integrity",
+"count": 7
+},
+{
+"id": "controls",
+"name": "Security Controls (NIST 800-53)",
+"count": 3
+},
+{
+"id": "detection",
+"name": "Detection Engineering",
+"count": 1
+},
+{
+"id": "ot",
+"name": "Ground Station OT/ICS",
+"count": 1
+},
+{
+"id": "crypto",
+"name": "Applied Crypto & Keys",
+"count": 1
+},
+{
+"id": "adsb",
+"name": "ADS-B Aviation Security",
+"count": 11
+},
+{
+"id": "maritime",
+"name": "Maritime Bus & Protocol Security",
+"count": 4
+},
+{
+"id": "aaaa",
+"name": "Astrodynamics & Orbital Mechanics",
+"count": 13
+},
+{
+"id": "adcs",
+"name": "ADCS \u2014 Attitude & Control",
+"count": 4
+},
+{
+"id": "comms",
+"name": "Communications & RF",
+"count": 8
+},
+{
+"id": "security",
+"name": "Satellite Security",
+"count": 9
+},
+{
+"id": "rud",
+"name": "Rapid Unplanned Disassembly",
+"count": 6
+},
+{
+"id": "has3",
+"name": "HAS3 Advanced \u2014 2022",
+"count": 4
+},
+{
+"id": "has4",
+"name": "HAS4 & Moonlighter",
+"count": 3
+}
+]
+}

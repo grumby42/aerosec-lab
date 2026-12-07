@@ -1,0 +1,43 @@
+// Extracts framework-coverage signals from the app file (companion to defensibility-extract.js).
+// Emits, per framework, the elements the lab actually tags, for diffing against canonical dimension lists.
+const fs=require('fs');
+const path=process.argv[2]||'aerosec-lab.html';
+const h=fs.readFileSync(path,'utf8');
+const js=(h.match(/<script[^>]*>([\s\S]*?)<\/script>/)||[])[1];
+globalThis.SEL={signal:[],cls:'',triage:[],cms:[]};
+globalThis.document={readyState:'complete',getElementById:()=>null,createElement:()=>({style:{},textContent:'',id:''}),addEventListener:()=>{},body:{appendChild:()=>{}},querySelector:()=>null,querySelectorAll:()=>[]};
+globalThis.window={addEventListener:()=>{},innerWidth:1200};globalThis.navigator={userAgent:'node'};globalThis.localStorage={getItem:()=>null,setItem:()=>{}};globalThis.location={href:'',hash:''};globalThis.indexedDB={open:()=>({addEventListener:()=>{}})};globalThis.requestAnimationFrame=()=>0;globalThis.setTimeout=()=>0;globalThis.matchMedia=()=>({matches:false,addEventListener:()=>{}});console.error=()=>{};
+new Function(js+`;globalThis.__X={CATALOG,TRACKS,SPARTA:typeof SPARTA_TAGS!=='undefined'?SPARTA_TAGS:{},COMPLIANCE:typeof COMPLIANCE!=='undefined'?COMPLIANCE:{},BUILD:typeof BUILD_ID!=='undefined'?BUILD_ID:'?'};`)();
+const {CATALOG,TRACKS,SPARTA,COMPLIANCE,BUILD}=globalThis.__X;
+const U=a=>[...new Set(a)].sort();
+const reall=p=>U((h.match(p)||[]));
+
+// SPARTA tactics -> techniques
+const spTac={}; const spTech=new Set(); const spCM=new Set();
+for(const id in SPARTA){const s=SPARTA[id];
+  (s.techniques||[]).forEach(t=>{spTech.add(t.id);const k=t.tactic_id||'?';(spTac[k]=spTac[k]||new Set()).add(t.id);});
+  (s.countermeasures||[]).forEach(c=>spCM.add(c.id));}
+const sparta={tactics:Object.fromEntries(Object.entries(spTac).map(([k,v])=>[k,[...v].sort()])),techniques:[...spTech].sort(),countermeasures:[...spCM].sort()};
+
+// NIST 800-53 control IDs + families (from any text)
+const fams=new Set(['AC','AT','AU','CA','CM','CP','IA','IR','MA','MP','PE','PL','PM','PS','PT','RA','SA','SC','SI','SR']);
+const ctrls=U((h.match(/\b[A-Z]{2}-\d{1,2}(?:\(\d+\))?\b/g)||[]).filter(c=>fams.has(c.split('-')[0])));
+const famHit=U(ctrls.map(c=>c.split('-')[0]));
+
+// posture distribution (CSF heuristic)
+const pos={}; for(const id in COMPLIANCE){const p=COMPLIANCE[id].posture||'(none)';pos[p]=(pos[p]||0)+1;}
+
+const out={
+  build:BUILD, generated:new Date().toISOString(),
+  tracks:TRACKS.map(t=>({id:t.id,name:t.name,count:CATALOG.filter(c=>c.track===t.id).length})),
+  sparta,
+  nist80053:{controls:ctrls, families:famHit},
+  attack:reall(/\bT\d{4}(?:\.\d{3})?\b/g),
+  iec62443:reall(/\bSR \d\.\d{1,2}\b/g).concat(/zones?[- ]and[- ]conduits?/i.test(h)?['zones-and-conduits']:[]),
+  cwe:reall(/\bCWE-\d+\b/g),
+  ccsds:reall(/CCSDS \d{3}\.\d[A-Za-z0-9.\-]*/g),
+  doed:reall(/\b(?:DO|ED)-\d{3}[A-Z]?\b/g),
+  fips:reall(/\bFIPS[- ]?\d{3}[-\d]*\b/g),
+  csfPosture:pos,
+};
+process.stdout.write(JSON.stringify(out,null,0));
