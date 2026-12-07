@@ -1,16 +1,16 @@
 {
-"build": "AS-29.31",
-"generated": "2026-12-07T05:18:26.928651Z",
+"build": "AS-29.32",
+"generated": "2026-12-07T19:07:27.230845Z",
 "frameworks": [
 {
 "key": "sparta",
 "label": "SPARTA (space adversary TTPs)",
 "denom": "9 tactics",
-"pct": 50,
+"pct": 61,
 "score": {
-"covered": 4,
+"covered": 5,
 "partial": 1,
-"gap": 4
+"gap": 3
 },
 "rows": [
 {
@@ -55,8 +55,8 @@
 },
 {
 "dim": "ST0009 Impact",
-"status": "gap",
-"note": ""
+"status": "covered",
+"note": "3 techniques: IMP-0003, IMP-0004, IMP-0005"
 }
 ],
 "cite": "https://sparta.aerospace.org/"
@@ -221,19 +221,19 @@
 },
 {
 "key": "csf",
-"label": "NIST CSF 2.0 (heuristic via posture)",
+"label": "NIST CSF 2.0 (explicit tags + posture)",
 "denom": "6 functions",
-"pct": 67,
+"pct": 83,
 "score": {
-"covered": 3,
+"covered": 4,
 "partial": 2,
-"gap": 1
+"gap": 0
 },
 "rows": [
 {
 "dim": "Govern",
 "status": "partial",
-"note": "risk-based tiering / control selection (controls-003) \u2014 best anchored to CSF GV.RM (Risk Management Strategy); limited"
+"note": "risk-based tiering / control selection (controls-003) \u2014 anchored to CSF GV.RM (Risk Management Strategy); limited"
 },
 {
 "dim": "Identify",
@@ -247,18 +247,18 @@
 },
 {
 "dim": "Detect",
-"status": "partial",
-"note": "detection posture is the thinnest (4 challenges)"
+"status": "covered",
+"note": "det-001 (IoB) + det-002 (telemetry anomaly) explicitly tagged DE.AE/DE.CM (6 challenges)"
 },
 {
 "dim": "Respond",
 "status": "covered",
-"note": "response/forensics postures (18 challenges)"
+"note": "response/forensics postures + tabletop-010 (RS.AN/RS.MI) (19 challenges)"
 },
 {
 "dim": "Recover",
-"status": "gap",
-"note": "contingency controls (CP-2/9/10) are cited but no recover-focused exercise"
+"status": "partial",
+"note": "tabletop-010 Impact & Recovery explicitly tags RC.RP / CP-10 (3 challenge); one exercise so far"
 }
 ],
 "cite": "https://www.nist.gov/cyberframework"
@@ -522,7 +522,7 @@
 {
 "id": "orientation",
 "name": "Mission Briefing",
-"count": 11
+"count": 12
 },
 {
 "id": "launchpad",
@@ -547,7 +547,7 @@
 {
 "id": "detection",
 "name": "Detection Engineering",
-"count": 1
+"count": 2
 },
 {
 "id": "ot",

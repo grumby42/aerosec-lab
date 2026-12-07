@@ -24,8 +24,18 @@ const fams=new Set(['AC','AT','AU','CA','CM','CP','IA','IR','MA','MP','PE','PL',
 const ctrls=U((h.match(/\b[A-Z]{2}-\d{1,2}(?:\(\d+\))?\b/g)||[]).filter(c=>fams.has(c.split('-')[0])));
 const famHit=U(ctrls.map(c=>c.split('-')[0]));
 
-// posture distribution (CSF heuristic)
+// posture distribution (CSF heuristic fallback)
 const pos={}; for(const id in COMPLIANCE){const p=COMPLIANCE[id].posture||'(none)';pos[p]=(pos[p]||0)+1;}
+// explicit CSF 2.0 function tags from COMPLIANCE frameworks (preferred over posture heuristic)
+const csfExp={};
+for(const id in COMPLIANCE){(COMPLIANCE[id].frameworks||[]).forEach(f=>{const t=((f.id||'')+' '+(f.name||'')).toUpperCase();
+  if(/DETECT|DE\.AE|DE\.CM/.test(t))csfExp.Detect=(csfExp.Detect||0)+1;
+  if(/RESPOND|RS\./.test(t))csfExp.Respond=(csfExp.Respond||0)+1;
+  if(/RECOVER|RC\./.test(t))csfExp.Recover=(csfExp.Recover||0)+1;
+  if(/GOVERN|GV\./.test(t))csfExp.Govern=(csfExp.Govern||0)+1;
+  if(/IDENTIFY|ID\.RA|ID\.AM/.test(t))csfExp.Identify=(csfExp.Identify||0)+1;
+  if(/PROTECT|PR\./.test(t))csfExp.Protect=(csfExp.Protect||0)+1;
+});}
 
 const out={
   build:BUILD, generated:new Date().toISOString(),
@@ -38,6 +48,6 @@ const out={
   ccsds:reall(/CCSDS \d{3}\.\d[A-Za-z0-9.\-]*/g),
   doed:reall(/\b(?:DO|ED)-\d{3}[A-Z]?\b/g),
   fips:reall(/\bFIPS[- ]?\d{3}[-\d]*\b/g),
-  csfPosture:pos,
+  csfPosture:pos, csfExplicit:csfExp,
 };
 process.stdout.write(JSON.stringify(out,null,0));

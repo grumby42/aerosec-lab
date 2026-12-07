@@ -45,15 +45,15 @@ for t in ATTACK_ENT:
 # ATT&CK ICS — untagged
 ics=[mk(t,'gap','OT track touches this implicitly but is not ATT&CK-for-ICS tagged') for t in ATTACK_ICS]
 
-# CSF 2.0 — posture heuristic
-pos=data['csfPosture']
+# CSF 2.0 — explicit CSF tags where present, posture heuristic as fallback
+pos=data['csfPosture']; exp=data.get('csfExplicit',{})
 csf=[
- mk('Govern','partial','risk-based tiering / control selection (controls-003) — best anchored to CSF GV.RM (Risk Management Strategy); limited'),
+ mk('Govern','partial','risk-based tiering / control selection (controls-003) — anchored to CSF GV.RM (Risk Management Strategy); limited'),
  mk('Identify','covered',f"assessment/analysis postures ({pos.get('assessment',0)+pos.get('analysis',0)} challenges)"),
  mk('Protect','covered',f"engineering/defense postures ({pos.get('engineering',0)+pos.get('defense',0)} challenges)"),
- mk('Detect','partial',f"detection posture is the thinnest ({pos.get('detection',0)} challenges)"),
- mk('Respond','covered',f"response/forensics postures ({pos.get('response',0)+pos.get('forensics',0)} challenges)"),
- mk('Recover','gap','contingency controls (CP-2/9/10) are cited but no recover-focused exercise'),
+ mk('Detect','covered',f"det-001 (IoB) + det-002 (telemetry anomaly) explicitly tagged DE.AE/DE.CM ({exp.get('Detect',0)} challenges)") if exp.get('Detect') else mk('Detect','partial',f"detection posture is thin ({pos.get('detection',0)} challenges)"),
+ mk('Respond','covered',f"response/forensics postures + tabletop-010 (RS.AN/RS.MI) ({pos.get('response',0)+pos.get('forensics',0)} challenges)"),
+ mk('Recover','partial',f"tabletop-010 Impact & Recovery explicitly tags RC.RP / CP-10 ({exp.get('Recover',0)} challenge); one exercise so far") if exp.get('Recover') else mk('Recover','gap','contingency controls cited but no recover-focused exercise'),
 ]
 
 # 800-53 families
@@ -86,7 +86,7 @@ for key,label,denom,rows,cite in [
  ('sparta','SPARTA (space adversary TTPs)','9 tactics',sparta_rows,'https://sparta.aerospace.org/'),
  ('attack_ent','MITRE ATT&CK Enterprise','14 tactics',ent,'https://attack.mitre.org/'),
  ('attack_ics','MITRE ATT&CK for ICS','12 tactics',ics,'https://attack.mitre.org/matrices/ics/'),
- ('csf','NIST CSF 2.0 (heuristic via posture)','6 functions',csf,'https://www.nist.gov/cyberframework'),
+ ('csf','NIST CSF 2.0 (explicit tags + posture)','6 functions',csf,'https://www.nist.gov/cyberframework'),
  ('nist80053','NIST SP 800-53 Rev 5','20 control families',f53,'https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf'),
  ('iec62443','IEC 62443-3-3','7 foundational requirements',iec,'https://webstore.iec.ch/publication/7033'),
 ]:
