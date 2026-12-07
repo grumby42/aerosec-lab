@@ -6,7 +6,7 @@
 <title>AeroSec Lab</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2712%27 fill=%27%230a0e17%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2714%27 fill=%27none%27 stroke=%27%234dabf7%27 stroke-width=%274%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%274%27 fill=%27%234dabf7%27/%3E%3Cline x1=%2732%27 y1=%276%27 x2=%2732%27 y2=%2718%27 stroke=%27%234dabf7%27 stroke-width=%274%27/%3E%3C/svg%3E">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://api.anthropic.com; object-src 'none'; base-uri 'none'; frame-src 'none'">
-<!-- AeroSec Lab | build:AS-29.27 | shipped:2026-12-06T23:09:36utc | head:29 avionics databus extension (adsb-009..011): ARINC 429 word/BNR decode + AFDX VL/redundancy; SME-verified -->
+<!-- AeroSec Lab | build:AS-29.28 | shipped:2026-12-07T00:17:06utc | head:29 PNT depth: pnt-007 RAIM integrity/protection-level + 2026 GNSS currency (EASA SIB); SME-verified -->
 <style>
 /* ═══════════════════════════════════════════════════════════════════════════ */
 /* AeroSec Lab — Stylesheet                                                  */
@@ -4424,6 +4424,7 @@ const CATALOG = [
   {id:'pnt-004', track:'pnt', type:'micro', year:null, name:'Cross-Domain Root Cause',        sub:'Position vs time vs message spoof vs jamming, across domains', diff:3, xp:150, mins:25, engine:'native'},
   {id:'pnt-005', track:'pnt', type:'micro', year:null, name:'AoA Spoof Discrimination',       sub:'Find the single-antenna spoofer by angle-of-arrival cluster', diff:3, xp:150, mins:25, engine:'native'},
   {id:'pnt-006', track:'pnt', type:'capstone', year:2026, name:'Integrated Spoof Verdict',      sub:'Capstone: chain RAIM + AoA + cross-check to a verdict; defeat the coordinated spoof', diff:4, xp:250, mins:40, engine:'native'},
+  {id:'pnt-007', track:'pnt', type:'qualifier', year:null, name:'RAIM Integrity & Protection Level', sub:'Redundancy tiers (detect vs exclude) and HPL vs alert limit — the integrity-availability decision', diff:4, xp:200, mins:30, engine:'native'},
   // ── SECURITY CONTROLS (NIST 800-53) ──────────────────────────────────────────
   {id:'controls-001', track:'controls', type:'micro', year:null, name:'Map the Control',        sub:'Match a SPARTA attack to its mitigating NIST 800-53 control', diff:2, xp:100, mins:20, engine:'native'},
   {id:'controls-002', track:'controls', type:'micro', year:null, name:'Tailor for Space',       sub:'Apply / tailor / not-applicable — 800-53 for on-orbit assets', diff:3, xp:150, mins:25, engine:'native'},
@@ -6019,6 +6020,7 @@ const POSTURE_CATEGORIES = {
 // ── Per-Challenge Regulatory + Posture + Reference Data ──────────────────────
 // Keyed by challenge ID. Merged into META at runtime.
 const COMPLIANCE = {};
+COMPLIANCE['pnt-007'] = { posture: 'engineering', frameworks: [{ id: 'NIST-IR-8323r1', name: 'NIST IR 8323r1 — Foundational PNT Profile', note: 'Resilient-PNT practice: detect/respond and independent cross-checks when integrity is unavailable. (Rev 1 is the published baseline; Rev 2 is in initial public draft as of 2026.)' }, { id: 'RTCA-DO-208-316', name: 'RTCA DO-208 / TSO-C129 / DO-316 — GPS ABAS (RAIM) MOPS', note: 'Define GPS RAIM/FDE behaviour and the horizontal alert limits by flight phase. (RTCA DO-229 is the separate SBAS/WAAS MOPS — protection levels for augmented LNAV/VNAV/LPV, not pure-GPS RAIM.)' }, { id: 'ICAO-Annex-10', name: 'ICAO Annex 10 — Aeronautical Telecommunications (GNSS SARPs)', note: 'Integrity, alert limits and time-to-alert for GNSS-based navigation.' }, { id: 'EASA-GNSS-2026', name: 'EASA GNSS jamming/spoofing guidance (2026 update)', note: 'Operational guidance issued amid the 2026 interference surge.' }], references: [{ type: 'standard', title: 'NIST IR 8323r1 — Foundational PNT Profile', url: 'https://nvlpubs.nist.gov/nistpubs/ir/2023/NIST.IR.8323r1.pdf', year: 2023 }, { type: 'guidance', title: 'EASA updates aircraft GNSS jamming and spoofing guidance (2026)', url: 'https://www.easa.europa.eu/en/domains/air-operations/gnss-outage-and-alterations', year: 2026 }] };
 COMPLIANCE['adsb-009'] = { posture:'defense', frameworks:[{ id:'ARINC-429', name:'ARINC 429 Part 1 — Mark 33 Digital Information Transfer System (DITS)', note:'Defines the 32-bit word: label, SDI, data, SSM, odd parity.' },{ id:'DO-326A', name:'RTCA DO-326A / EUROCAE ED-202A — Airworthiness Security Process', note:'The governing airworthiness cybersecurity process for avionics buses.' }], references:[{ type:'standard', title:'ARINC 429 Part 1 — Mark 33 Digital Information Transfer System (DITS): Functional Description, Electrical Interfaces, Label Assignments and Word Formats', url:'https://saemobilus.sae.org/standards/arinc429p1-19-429p1-19-digital-information-transfer-system-dits-part-1-functional-description-electrical-interfaces-label-assignments-word-formats', year:null },{ type:'standard', title:'RTCA DO-326A — Airworthiness Security Process Specification', url:'https://www.rtca.org/', year:2014 }] };
 COMPLIANCE['adsb-010'] = { posture:'defense', frameworks:[{ id:'ARINC-429', name:'ARINC 429 — Mark 33 DITS (BNR data encoding)', note:'BNR two\'s-complement numeric parameters scaled by a fixed LSB.' },{ id:'DO-326A', name:'RTCA DO-326A / EUROCAE ED-202A', note:'Airworthiness security process context for the data a bus carries.' }], references:[{ type:'standard', title:'ARINC 429 Part 1 — Mark 33 Digital Information Transfer System (DITS): Functional Description, Electrical Interfaces, Label Assignments and Word Formats', url:'https://saemobilus.sae.org/standards/arinc429p1-19-429p1-19-digital-information-transfer-system-dits-part-1-functional-description-electrical-interfaces-label-assignments-word-formats', year:null }] };
 COMPLIANCE['adsb-011'] = { posture:'defense', frameworks:[{ id:'ARINC-664P7', name:'ARINC 664 Part 7 — Aircraft Data Network: Avionics Full-Duplex Switched Ethernet (AFDX)', note:'Virtual links, dual redundant networks, sequence-number redundancy management. AFDX is an Airbus trademark.' },{ id:'DO-326A', name:'RTCA DO-326A / EUROCAE ED-202A — Airworthiness Security Process', note:'Governing airworthiness cybersecurity framework.' },{ id:'DO-356A', name:'RTCA DO-356A / ED-203A — Airworthiness Security Methods and Considerations', note:'Methods companion to DO-326A.' }], references:[{ type:'standard', title:'ARINC 664 Part 7 — Aircraft Data Network, Part 7, Avionics Full-Duplex Switched Ethernet Network', url:'https://saemobilus.sae.org/standards/arinc664p7-1-664p7-1-aircraft-data-network-part-7-avionics-full-duplex-switched-ethernet-network', year:null },{ type:'standard', title:'RTCA DO-326A / DO-356A — Airworthiness Security', url:'https://www.rtca.org/', year:2014 }] };
@@ -6072,6 +6074,15 @@ COMPLIANCE['mar-004'] = { posture:'defense', frameworks:[{ id:'IACS-UR-E27', nam
 //     verified for this specific challenge. SHOWN TO USERS. Required for any entry
 //     that includes partial or unverified citations.
 const HANDS_ON_EXTENSION = {};
+
+HANDS_ON_EXTENSION['pnt-007'] = {
+  online: [
+    { name: 'RTKLIB — open-source GNSS with RAIM/FDE', url: 'https://www.rtklib.com/', cost: 'free', verified: '2026-12-06', notes: 'Process recorded RINEX observations and watch RAIM/FDE exclude a faulted satellite and report protection levels — the integrity doctrine of this drill, on real data.' },
+    { name: 'NIST IR 8323r1 — Foundational PNT Profile', url: 'https://nvlpubs.nist.gov/nistpubs/ir/2023/NIST.IR.8323r1.pdf', cost: 'free', verified: '2026-12-06', notes: 'The resilience doctrine for when integrity is unavailable: independent cross-checks and holdover.' },
+    { name: 'GPSJAM — daily GNSS interference map', url: 'https://gpsjam.org/', cost: 'free', verified: '2026-12-06', notes: 'See where availability is collapsing right now — the operational picture behind the 2026 surge.' },
+  ],
+  verification_notes: 'Analysis only: process recorded GNSS observations; compute integrity figures. No signal generation.'
+};
 
 HANDS_ON_EXTENSION['adsb-009'] = {
   online: [
@@ -14621,7 +14632,7 @@ CHALLENGES['tabletop-009'] = TABLETOP.makeEngine('cross-domain');
 
 META['tabletop-009'] = {
   brief: `<strong>Class B procedurally-generated capstone tabletop — not a real incident.</strong><br><br>This is the cross-domain capstone: one correlated window, four segments (ground · space · maritime · aviation). You sit at a fusion desk where each segment's operators see only their own slice. Your job is to decide whether four small tickets are really <em>one</em> event walking across four trust boundaries — a shared GNSS dependency plus an Earth-side command-plane change.<br><br><strong>Four sections:</strong><br>① Triage the board (signal vs. noise, across all four segments)<br>② Classify the event (one correlated incident vs. coincidental faults)<br>③ Authorize response actions (per trust boundary)<br>④ Pick the countermeasures that address the shared dependency and the command plane<br><br>Each launch varies the vessel, aircraft, approach area, affected beam and the specific configuration change.`,
-  debrief: `The capstone trains the one skill single-domain drills cannot: <strong>correlation across trust boundaries</strong>. Four boundaries appear in one window — (1) GNSS → ground timing, (2) AIS as an unauthenticated maritime position report, (3) ADS-B as an unauthenticated aviation position report, and (4) the ground→spacecraft command path where a command can be <em>valid</em> (authenticated) yet <em>unauthorized</em> (no ticket, no operator). The unifying thread is that GNSS is a <em>shared, untrusted input</em> many segments silently depend on, and the ground command plane is the single place where Earth-side access becomes orbital effect. A maritime analyst, an aviation analyst and a satellite operator each looking at their own slice would file three unrelated tickets; the fusion analyst sees one event.<br><br><strong>The defenses line up by boundary:</strong> independent, non-GNSS cross-checks and holdover timing for the PNT boundaries (the resilient-PNT practice of <em>NIST IR 8323r1</em>, which applies the full NIST CSF — Identify/Protect/Detect/Respond/Recover — to PNT disruption and manipulation); and, for the command plane, the <em>two-person rule</em> (SPARTA CM0054 / NIST 800-53 AC-3(2)) rather than more authentication — the command authenticated correctly, so the gap is authorization — backed by telemetry monitoring (CM0034) and segmentation (CM0038). RF-side and space-side countermeasures (TRANSEC, Secure Boot, ECC) do not help here — no RF injection occurred, the command authenticated correctly, and the SEU is a red herring. This capstone builds directly on the PNT, ADS-B, AIS and ground-segment drills elsewhere in the lab; it does not introduce new attack content, only the discipline of reading them together.`,
+  debrief: `The capstone trains the one skill single-domain drills cannot: <strong>correlation across trust boundaries</strong>. Four boundaries appear in one window — (1) GNSS → ground timing, (2) AIS as an unauthenticated maritime position report, (3) ADS-B as an unauthenticated aviation position report, and (4) the ground→spacecraft command path where a command can be <em>valid</em> (authenticated) yet <em>unauthorized</em> (no ticket, no operator). The unifying thread is that GNSS is a <em>shared, untrusted input</em> many segments silently depend on, and the ground command plane is the single place where Earth-side access becomes orbital effect. A maritime analyst, an aviation analyst and a satellite operator each looking at their own slice would file three unrelated tickets; the fusion analyst sees one event.<br><br><strong>The defenses line up by boundary:</strong> independent, non-GNSS cross-checks and holdover timing for the PNT boundaries (the resilient-PNT practice of <em>NIST IR 8323r1</em>, which applies the full NIST CSF — Identify/Protect/Detect/Respond/Recover — to PNT disruption and manipulation); and, for the command plane, the <em>two-person rule</em> (SPARTA CM0054 / NIST 800-53 AC-3(2)) rather than more authentication — the command authenticated correctly, so the gap is authorization — backed by telemetry monitoring (CM0034) and segmentation (CM0038). RF-side and space-side countermeasures (TRANSEC, Secure Boot, ECC) do not help here — no RF injection occurred, the command authenticated correctly, and the SEU is a red herring. This capstone builds directly on the PNT, ADS-B, AIS and ground-segment drills elsewhere in the lab; it does not introduce new attack content, only the discipline of reading them together. This is not hypothetical: through 2026, GNSS interference across the Black Sea, Eastern Mediterranean and Baltic jammed and, in documented cases, spoofed both ships and aircraft on the same shared signal, and EASA revised its GNSS guidance (SIB 2022-02 Rev 4, July 2026) in response — one untrusted input, many segments.`,
   objectives: ['Correlate telemetry across four segments and decide "one event vs. four coincidences"', 'Name each of the four trust boundaries (GNSS→timing, AIS, ADS-B, GS→spacecraft command)', 'Apply "valid ≠ authorized" to a ground command-plane change', 'Match each boundary to its control: independent PNT cross-check (IR 8323r1) for the shared dependency; two-person rule / monitoring / segmentation (CM0054/CM0034/CM0038) for the command plane'],
   pass: 'Score ≥65% combined AND classify the event as one correlated cross-domain incident.',
   fail: 'Common errors: (a) classifying as four independent faults — missing that two platforms + the teleport diverge in the same window; (b) blaming space weather or the SEU (red herrings); (c) treating it as an RF uplink attack (no RF was used); (d) closing a single-segment ticket (telling one vessel its GPS is broken) instead of opening one correlated incident.',
@@ -21944,8 +21955,8 @@ META['has4-003'].hints = [
 
 
 
-const BUILD_ID = 'AS-29.27';
-const BUILD_UTC = '2026-12-06T23:09:36Z';
+const BUILD_ID = 'AS-29.28';
+const BUILD_UTC = '2026-12-07T00:17:06Z';
 // ═══════════════════════════════════════════════════════════════════════════════
 // RF FOUNDATIONS TRACK (Phase 3) — original, fully in-browser signal-reading drills
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -22513,7 +22524,7 @@ ANSWER: total accumulated clock offset after ${dur} s, in milliseconds (1 decima
 // ── PNT: META ───────────────────────────────────────────────────────────────────
 META['pnt-001'] = {
   brief: `GNSS jamming and spoofing are opposites: denial vs deception. Learn to tell them apart from a receiver's signature — a skill identical on a satellite, an aircraft, and a ship.<br><br><strong>Answer format:</strong> JAMMING, SPOOFING, or NOMINAL.`,
-  debrief: `This is the load-bearing PNT skill and it is inherently cross-domain. Jamming is easy to notice (you lose the fix); spoofing is dangerous precisely because you keep a plausible fix that lies — which is why an independent cross-check (IMU, radar, known position, or a second timing source) is the only reliable detector. The 2024–2025 surge in GNSS interference over conflict regions hit aviation, maritime and space users alike with these same signatures.`,
+  debrief: `This is the load-bearing PNT skill and it is inherently cross-domain. Jamming is easy to notice (you lose the fix); spoofing is dangerous precisely because you keep a plausible fix that lies — which is why an independent cross-check (IMU, radar, known position, or a second timing source) is the only reliable detector. The 2024–2026 surge in GNSS interference over conflict regions hit aviation, maritime and space users alike with these same signatures. Keep the two apart: the Black Sea is predominantly <em>jamming</em> (denial — you lose the fix), while large-scale <em>spoofing</em> (a false, plausible fix) is most heavily reported over the Eastern Mediterranean, the Middle East and the Baltic. By 2026 it was routine enough that EASA revised its GNSS guidance (SIB 2022-02, Rev 4, July 2026), and documented cases have both jammed and spoofed ships and aircraft on the same shared signal.`,
   objectives: ['Distinguish denial (jamming) from deception (spoofing)', 'Read a GNSS receiver integrity signature (C/N0, SV count, fix, clock, cross-check)', 'Recognize that the same signatures and defenses apply across space, aviation and maritime'],
   pass: 'Classify the signature correctly.',
   fail: 'Calling a lost fix "spoofing" (that is jamming), or trusting a plausible fix that disagrees with the cross-check (that is spoofing). The cross-check row is decisive.',
@@ -23410,6 +23421,14 @@ SPARTA_TAGS['pnt-006'] = {
   ],
   note: 'Integrated PNT-integrity capstone: defense-in-depth detection (RAIM + physical-layer AoA + independent reference). Chains pnt-001..005.',
 };
+SPARTA_TAGS['pnt-007'] = {
+  techniques:[
+    { id:'EX-0014.04', name:'Spoofing: Position, Navigation, and Timing', tactic:'Execution', tactic_id:'ST0004', url:'https://sparta.aerospace.org/technique/EX-0014/04/', status:'verified', note:'RAIM integrity monitoring is the receiver-side resilience: it bounds and, with enough redundancy, excludes a spoofed range (EX-0014.04).' },
+    { id:'EX-0016', name:'Jamming', tactic:'Execution', tactic_id:'ST0004', url:'https://sparta.aerospace.org/technique/EX-0016/', status:'verified', note:'Jamming inflates the protection level and collapses RAIM availability phase-by-phase (EX-0016).' },
+  ],
+  note:'Integrity availability (redundancy tiers + protection level vs alert limit) is the operational layer above residual exclusion — pairs with independent non-GNSS cross-checks for the all-satellites-spoofed case.',
+};
+
 
 COMPLIANCE['pnt-006'] = { posture: 'engineering', frameworks: [
   { id: 'NIST-IR-8323r1', name: 'NIST IR 8323r1 — Foundational PNT Profile', note: 'Detect / respond / resilience for GNSS disruption, layered.' },
@@ -23674,6 +23693,56 @@ META['adsb-011'] = {
   tools:['python3','Wireshark + a third-party AFDX plugin (stock Wireshark shows AFDX as plain Ethernet)'],
   aegis:'VL ID = low 16 bits of the dest MAC. Redundancy: first valid-CRC copy delivered, duplicate SN discarded; frame lost only if no valid copy on A or B. Model both networks.',
   writeups:[{author:'ARINC 664 Part 7 (AFDX)',insight:'Wireshark dissects AFDX from a pcap — read-only analysis; Linux tc can shape an approximation but not a timing-accurate emulation.'}]
+};
+
+
+// ── PNT DEPTH: RAIM integrity availability & protection level (pnt-007) ───────
+// Deeper than pnt-002 (which spoofed SV): the receiver-side INTEGRITY doctrine —
+// redundancy tiers (detect vs exclude) and Protection Level vs Alert Limit — the
+// decision aviation leans on under the 2026 GNSS-interference surge. Decode/analysis only.
+const _RAIM_HAL = { 'en route (domestic)':3704, 'terminal':1852, 'non-precision approach (LNAV)':556 };
+CHALLENGES['pnt-007'] = {
+  name:'RAIM Integrity — Availability & Protection Level',
+  generate(seed){
+    const rng=mkRng(seed);
+    const mode=rng.choice(['redundancy','redundancy','protection','protection','protection']);
+    if(mode==='redundancy'){
+      const n=rng.int(4,8);
+      const tier = n<5?'NONE' : n===5?'DETECTION' : 'EXCLUSION';
+      const faultPresent=rng.next()<0.5;
+      const s={mode,n,faultPresent,tier,answer:tier};
+      s.problem=this.render(s); return s;
+    }
+    const phase=rng.choice(Object.keys(_RAIM_HAL));
+    const hal=_RAIM_HAL[phase];
+    const hpl=Math.round(rng.range(hal*0.3, hal*1.6));
+    const s={mode,phase,hal,hpl,margin:hal-hpl,answer:hal-hpl};
+    s.problem=this.render(s); return s;
+  },
+  render(s){
+    if(s.mode==='redundancy'){
+      return `<span style="color:var(--cy);font-weight:bold">RAIM INTEGRITY — CAPABILITY TIER</span>\n\nA GPS position fix needs 4 satellites. Receiver Autonomous Integrity Monitoring (RAIM) uses the EXTRA (redundant) satellites to check the fix for consistency:\n<span style="color:var(--tx3)">  • &lt; 5 satellites   → NONE        (no integrity check is possible)\n  • = 5 satellites   → DETECTION   (a fault can be detected, but not identified)\n  • ≥ 6 satellites   → EXCLUSION   (fault detection AND exclusion — "FDE")</span>\n\n<span style="color:var(--gn)">  Satellites used in the current solution: ${s.n}</span>\n<span style="color:var(--tx3)">  (a fault is ${s.faultPresent?'suspected':'not suspected'} this epoch — note the tier depends on redundancy, not on whether a fault is present)</span>\n\n<strong style="color:var(--am)">What RAIM capability tier applies? (NONE / DETECTION / EXCLUSION)</strong>`;
+    }
+    const rows=Object.entries(_RAIM_HAL).map(([k,v])=>`    ${k.padEnd(32)} HAL = ${v} m`).join('\n');
+    return `<span style="color:var(--cy);font-weight:bold">RAIM INTEGRITY — PROTECTION LEVEL vs ALERT LIMIT</span>\n\nRAIM does not just flag a bad satellite — it bounds the position error it can <em>guarantee</em>. That bound is the Horizontal Protection Level (HPL). Integrity is available for a flight phase only when HPL stays within that phase's Horizontal Alert Limit (HAL):\n<span style="color:var(--tx3)">${rows}</span>\nIf HPL exceeds the HAL, RAIM is NOT available for that phase and the receiver must <em>annunciate</em> (display a warning to the crew) — the pilot loses that approach/phase. This is the decision at the centre of the 2026 surge in GNSS jamming and spoofing.\n<span style="color:var(--tx3)">(En route here is domestic = 2 NM; oceanic/remote en route is a looser 4 NM, not used in this drill.)</span>\n\n<span style="color:var(--gn)">  Flight phase: ${s.phase}\n  Computed HPL = ${s.hpl} m</span>\n\n<strong style="color:var(--am)">What is the integrity margin = HAL − HPL, to the nearest metre (signed)? A negative margin means integrity is unavailable for this phase.</strong>`;
+  },
+  verify(seed,sub){ const p=this.generate(seed);
+    if(p.mode==='redundancy'){ return String(sub).trim().toUpperCase().replace(/[^A-Z]/g,'')===p.answer; }
+    const v=parseFloat(String(sub).trim()); if(!isFinite(v)) return false; return Math.abs(v-p.answer)<=1; },
+  hints:['Capability depends only on satellites beyond the 4 needed for a fix: 5 → detect, 6+ → detect & exclude (FDE).','Protection Level (HPL) is the error bound RAIM guarantees; the Alert Limit (HAL) is the most error the flight phase tolerates.','margin = HAL − HPL. Negative ⇒ HPL exceeds the limit ⇒ RAIM unavailable for that phase.'],
+  writeups:[{author:'RTCA DO-229 / RAIM integrity',insight:'Under jamming/spoofing, protection levels inflate and availability collapses from the tightest phase inward — approaches drop out before en route does. "Is integrity available?" is the operational question, not just "which satellite is bad?"'}]
+};
+
+META['pnt-007'] = {
+  brief:`RAIM has two jobs beyond spotting a bad satellite: knowing what it <em>can</em> do with the satellites in view (detect vs exclude), and bounding the error it can guarantee (the Protection Level) against what the flight phase allows (the Alert Limit). This is the integrity doctrine the 2026 GNSS-interference surge put front and centre.<br><br><strong>Answer format:</strong> a capability tier (NONE/DETECTION/EXCLUSION), or the signed margin HAL−HPL in metres.`,
+  debrief:`pnt-002 asked <em>which</em> satellite was spoofed; this asks whether RAIM can even make that call, and whether the resulting fix is trustworthy enough to fly. Two ideas: (1) redundancy — a fix needs 4 satellites, so 5 give fault <em>detection</em> and 6+ give detection <em>and exclusion</em> (FDE); fewer than 5 means no autonomous integrity at all. (2) Protection Level vs Alert Limit — RAIM computes a Horizontal Protection Level (HPL) bounding the position error it can guarantee, and integrity is "available" for a phase only while HPL ≤ the phase's Horizontal Alert Limit (HAL: ~3704 m en route, ~1852 m terminal, ~556 m for LNAV non-precision approach). Jamming and spoofing inflate the protection level, so availability collapses from the tightest phase inward — the approach is lost before the en-route phase is. EASA's 2026 update to its GNSS jamming/spoofing guidance, and the routine spoofing over the Black Sea and other conflict regions, are exactly this problem at scale. The durable defence is independent, non-GNSS cross-checks and holdover (NIST IR 8323r1) — the thread tying this to the PNT, ADS-B, maritime and cross-domain tracks.`,
+  objectives:['Apply the RAIM redundancy tiers (detect at 5 SV, exclude at 6+ SV)','Compare a Horizontal Protection Level against a phase Horizontal Alert Limit','Read a negative integrity margin as loss of RAIM availability for that phase','Connect protection-level inflation under jamming/spoofing to phase-by-phase availability loss'],
+  pass:'Correct capability tier, or margin within 1 m.', fail:'Confusing detection (5 SV) with exclusion (6+ SV), or getting the HAL−HPL sign backwards.',
+  hints:['5 SV → DETECTION, 6+ SV → EXCLUSION, <5 → NONE.','margin = HAL − HPL; negative ⇒ unavailable.'],
+  concepts:['RAIM','FDE','integrity','Horizontal Protection Level','Horizontal Alert Limit','availability','resilient PNT'],
+  tools:['python3','RTKLIB (RAIM/FDE)','gnsstk'],
+  aegis:'Redundancy: 4 fix, 5 detect, 6+ exclude. Availability: HPL ≤ HAL (en route 3704 m / terminal 1852 m / LNAV 556 m). Under interference, PL inflates and the tightest phase drops first.',
+  writeups:[{author:'EASA GNSS guidance (2026 update) · RTCA DO-229',insight:'The operational effect of the 2026 jamming/spoofing surge is availability loss by phase, not just a single bad fix — which is why integrity monitoring, not just spoof detection, is the live skill.'}]
 };
 
 const App = {
