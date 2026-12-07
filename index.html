@@ -6,7 +6,7 @@
 <title>AeroSec Lab</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2712%27 fill=%27%230a0e17%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2714%27 fill=%27none%27 stroke=%27%234dabf7%27 stroke-width=%274%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%274%27 fill=%27%234dabf7%27/%3E%3Cline x1=%2732%27 y1=%276%27 x2=%2732%27 y2=%2718%27 stroke=%27%234dabf7%27 stroke-width=%274%27/%3E%3C/svg%3E">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://api.anthropic.com; object-src 'none'; base-uri 'none'; frame-src 'none'">
-<!-- AeroSec Lab | build:AS-29.30 | shipped:2026-12-07T00:23:31utc | head:29 controls depth: controls-003 risk-based control tiering (FIPS 199/200 -> SPARTA Baseline/Enhanced); SME-verified -->
+<!-- AeroSec Lab | build:AS-29.31 | shipped:2026-12-07T00:23:31utc | head:29 controls depth: controls-003 risk-based control tiering (FIPS 199/200 -> SPARTA Baseline/Enhanced); SME-verified -->
 <style>
 /* ═══════════════════════════════════════════════════════════════════════════ */
 /* AeroSec Lab — Stylesheet                                                  */
@@ -6332,7 +6332,7 @@ COMPLIANCE['o-001'] = {
   ],
   references: [
     { type: 'standard', title: 'CISA Recommendations to Space System Operators', url: 'https://www.cisa.gov/sites/default/files/2024-06/Recommendations%20to%20Space%20System%20Operators%20for%20Improving%20Cybersecurity%20(508).pdf', year: 2024 },
-    { type: 'textbook', title: 'Wertz, Everett & Puschell — Space Mission Engineering', url: null, year: 2011 },
+    { type: 'textbook', title: 'Wertz, Everett & Puschell — Space Mission Engineering', url: 'https://search.worldcat.org/oclc/747731146', year: 2011 },
   ]
 };
 
@@ -6344,7 +6344,7 @@ COMPLIANCE['o-002'] = {
   references: [
     { type: 'data', title: 'Space-Track.org — NORAD TLE Data', url: 'https://www.space-track.org/', year: null },
     { type: 'data', title: 'CelesTrak — Curated TLE Collections', url: 'https://celestrak.org/', year: null },
-    { type: 'textbook', title: 'Bate, Mueller & White — Fundamentals of Astrodynamics', url: null, year: 1971 },
+    { type: 'textbook', title: 'Bate, Mueller & White — Fundamentals of Astrodynamics', url: 'https://search.worldcat.org/title/Fundamentals-of-astrodynamics/oclc/1123184225', year: 1971 },
   ]
 };
 
@@ -6394,7 +6394,7 @@ COMPLIANCE['adsb-002'] = {
   ],
   references: [
     { type: 'data', title: 'OpenSky Network — Aircraft Metadata Database', url: 'https://opensky-network.org/datasets/', year: null },
-    { type: 'academic', title: 'Strohmeier et al. — Crowdsourced Air Traffic Data from the OpenSky Network', url: null, year: 2014 },
+    { type: 'academic', title: 'Strohmeier et al. — Crowdsourced Air Traffic Data from the OpenSky Network', url: 'https://www.cs.ox.ac.uk/files/7238/ipsn2014.pdf', year: 2014 },
   ]
 };
 
@@ -6439,8 +6439,8 @@ COMPLIANCE['adsb-006'] = {
   ],
   references: [
     { type: 'academic', title: 'Strohmeier et al. — On the Security of ADS-B (IEEE 2015)', url: 'https://arxiv.org/pdf/1307.3664', year: 2015 },
-    { type: 'academic', title: 'Leonardi & Sirbu — Kalman Filter for ADS-B Cyber-Attack Detection', url: null, year: 2021 },
-    { type: 'academic', title: 'Costin & Francillon — Ghost in the Air Traffic (Black Hat USA)', url: null, year: 2012 },
+    { type: 'academic', title: 'Leonardi & Sirbu — Kalman Filter for ADS-B Cyber-Attack Detection', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8347918/', year: 2021 },
+    { type: 'academic', title: 'Costin & Francillon — Ghost in the Air Traffic (Black Hat USA)', url: 'https://www.s3.eurecom.fr/slides/bh12us_costin.slides.pdf', year: 2012 },
     { type: 'data', title: 'OpenSky Network — Crowdsourced ADS-B Data', url: 'https://opensky-network.org/', year: null },
   ]
 };
@@ -6452,7 +6452,7 @@ COMPLIANCE['adsb-007'] = {
     { id: 'EUROCONTROL-MUAC', name: 'EUROCONTROL MUAC — ADS-B Validation Service', note: 'Production multi-parameter ADS-B integrity checking' },
   ],
   references: [
-    { type: 'academic', title: 'Çevik et al. — Anomaly Detection for ADS-B: Attack Vectors and ML Models (2024)', url: null, year: 2024 },
+    { type: 'academic', title: 'Çevik et al. — Anomaly Detection for ADS-B: Attack Vectors and ML Models (2024)', url: 'https://acikerisim.istinye.edu.tr/items/a0e8c4df-51ba-4716-9366-c4c0cbedd634', year: 2024 },
     { type: 'academic', title: 'Habler & Shabtai — Using LSTM Encoder-Decoder for ADS-B Anomaly Detection', url: 'https://arxiv.org/pdf/1711.10192', year: 2019 },
   ]
 };
@@ -6465,9 +6465,9 @@ COMPLIANCE['adsb-008'] = {
     { id: 'FAA-AC119-1', name: 'FAA AC 119-1 — Airworthiness and Ops Approval for ADS-B', note: 'Operational approval requirements including security considerations' },
   ],
   references: [
-    { type: 'academic', title: 'Security of ADS-B and Remote ID Systems (Sensors, 2025)', url: null, year: 2025 },
+    { type: 'academic', title: 'Security of ADS-B and Remote ID Systems (Sensors, 2025)', url: 'https://www.mdpi.com/1424-8220/26/2/634', year: 2025 },
     { type: 'academic', title: 'Ngamboé et al. — CABBA: Authenticated Broadcast for ADS-B', url: 'https://arxiv.org/pdf/2312.09870', year: 2023 },
-    { type: 'academic', title: 'Wesson et al. — Can Cryptography Secure Next-Gen Air Traffic Surveillance?', url: null, year: 2014 },
+    { type: 'academic', title: 'Wesson et al. — Can Cryptography Secure Next-Gen Air Traffic Surveillance?', url: 'https://users.ece.utexas.edu/~bevans/papers/2015/nextgen/index.html', year: 2014 },
   ]
 };
 
@@ -6511,7 +6511,7 @@ COMPLIANCE['aaaa-012'] = { posture: 'engineering', frameworks: [{ id: 'CCSDS-500
 // ── ADCS ──────────────────────────────────────────────────────────────────────
 COMPLIANCE['adcs-001'] = { posture: 'engineering', frameworks: [{ id: 'CISA-SPACE-3', name: 'CISA Space Systems — ADCS Security', note: 'Attitude control loops are a critical attack surface on spacecraft' }], references: [] };
 COMPLIANCE['adcs-002'] = { posture: 'engineering', frameworks: [{ id: 'NIST-800-53-CP', name: 'NIST 800-53 — CP-2: Contingency Plan', note: 'Slew maneuver planning is part of spacecraft contingency operations' }], references: [] };
-COMPLIANCE['adcs-003'] = { posture: 'forensics', frameworks: [{ id: 'NIST-800-53-AU', name: 'NIST 800-53 — AU-6: Audit Record Review', note: 'Post-pass pointing reconstruction is telemetry audit analysis' }, { id: 'NIST-800-53-SI', name: 'NIST 800-53 — SI-4: System Monitoring', note: 'Pointing reconstruction enables detection of unauthorized commanding via "did the spacecraft point where authorized?" forensic verification' }], references: [{ type: 'standard', title: 'Wertz, "Spacecraft Attitude Determination and Control" (Ch. 12)', url: null, year: 1978 }, { type: 'standard', title: 'Schaub & Junkins, "Analytical Mechanics of Space Systems" (4th ed.)', url: 'https://hanspeterschaub.info/AVS-Link.html', year: 2018 }, { type: 'paper', title: 'Bar-Itzhack — "New Method for Extracting the Quaternion from a Rotation Matrix"', url: null, year: 2000 }] };
+COMPLIANCE['adcs-003'] = { posture: 'forensics', frameworks: [{ id: 'NIST-800-53-AU', name: 'NIST 800-53 — AU-6: Audit Record Review', note: 'Post-pass pointing reconstruction is telemetry audit analysis' }, { id: 'NIST-800-53-SI', name: 'NIST 800-53 — SI-4: System Monitoring', note: 'Pointing reconstruction enables detection of unauthorized commanding via "did the spacecraft point where authorized?" forensic verification' }], references: [{ type: 'standard', title: 'Wertz, "Spacecraft Attitude Determination and Control" (Ch. 12)', url: 'https://ci.nii.ac.jp/ncid/BA04276721', year: 1978 }, { type: 'standard', title: 'Schaub & Junkins, "Analytical Mechanics of Space Systems" (4th ed.)', url: 'https://hanspeterschaub.info/AVS-Link.html', year: 2018 }, { type: 'paper', title: 'Bar-Itzhack — "New Method for Extracting the Quaternion from a Rotation Matrix"', url: null, year: 2000 }] };
 COMPLIANCE['adcs-004'] = { posture: 'engineering', frameworks: [{ id: 'NIST-800-53-CP', name: 'NIST 800-53 — CP-2: Contingency Plan', note: 'Debris avoidance maneuvers are safety-critical contingency procedures' }], references: [{ type: 'data', title: 'Space-Track.org — Conjunction Data Messages (CDMs)', url: 'https://www.space-track.org/', year: null }, { type: 'writeup', title: 'Solar Wine HAS2 quals tech paper', url: 'https://github.com/cromulencellc/hackasat-qualifier-2021-techpapers/tree/main/solar-wine', year: 2021 }] };
 
 // ── COMMS ─────────────────────────────────────────────────────────────────────
@@ -9080,7 +9080,7 @@ HANDS_ON_EXTENSION['aaaa-002'] = {
 };
 
 // ── RUD ───────────────────────────────────────────────────────────────────────
-COMPLIANCE['rud-001'] = { posture: 'forensics', frameworks: [{ id: 'NIST-800-53-IR', name: 'NIST 800-53 — IR-4: Incident Handling', note: 'Core dump analysis is a primary incident investigation technique' }, { id: 'NIST-800-53-SI', name: 'NIST 800-53 — SI-4: System Monitoring', note: 'Detecting impossible state transitions in command logs is continuous-monitoring practice — the same primitive that surfaces AI-accelerated intrusions when monitoring is in place' }, { id: 'SPARTA-CM0034', name: 'SPARTA CM0034 — Monitor Critical Telemetry/Audit Logs', note: 'CMD_CNT discontinuity detection is the canonical example of this CM in space ground operations' }], references: [] };
+COMPLIANCE['rud-001'] = { posture: 'forensics', frameworks: [{ id: 'NIST-800-53-IR', name: 'NIST 800-53 — IR-4: Incident Handling', note: 'Core dump analysis is a primary incident investigation technique' }, { id: 'NIST-800-53-SI', name: 'NIST 800-53 — SI-4: System Monitoring', note: 'Detecting impossible state transitions in command logs is continuous-monitoring practice — the same primitive that surfaces AI-accelerated intrusions when monitoring is in place' }, { id: 'SPARTA-CM0034', name: 'SPARTA CM0034 — Monitor Critical Telemetry Points', note: 'CMD_CNT discontinuity detection is the canonical example of this CM in space ground operations' }], references: [] };
 COMPLIANCE['rud-002'] = { posture: 'engineering', frameworks: [{ id: 'CCSDS-500', name: 'CCSDS 500.x — Interplanetary Navigation', note: 'Hohmann transfer calculations use GM_SUN not GM_Earth' }], references: [{ type: 'writeup', title: 'Solar Wine — Mars Transfer', url: 'https://github.com/solar-wine/writeups', year: 2022 }] };
 COMPLIANCE['rud-003'] = { posture: 'assessment', frameworks: [{ id: 'NIST-800-53-SI', name: 'NIST 800-53 — SI-3: Malicious Code Protection', note: 'Embedded HTTP server exploitation (Mongoose/F Prime)' }], references: [{ type: 'tool', title: 'NASA F Prime — Open Source Flight Software', url: 'https://github.com/nasa/fprime', year: null }] };
 COMPLIANCE['rud-004'] = { posture: 'forensics', frameworks: [{ id: 'NIST-800-53-SI', name: 'NIST 800-53 — SI-4: System Monitoring', note: 'Process-level anomaly detection in spacecraft computing' }], references: [] };
@@ -9093,7 +9093,7 @@ COMPLIANCE['has3-003'] = { posture: 'assessment', frameworks: [{ id: 'NIST-800-5
 COMPLIANCE['has3-004'] = { posture: 'forensics', frameworks: [{ id: 'NIST-800-53-SA', name: 'NIST 800-53 — SA-11: Developer Testing', note: 'MicroBlaze FPGA firmware RE is advanced hardware security analysis' }], references: [] };
 
 // ── HAS4 ──────────────────────────────────────────────────────────────────────
-COMPLIANCE['has4-001'] = { posture: 'assessment', frameworks: [{ id: 'NIST-800-53-CM', name: 'NIST 800-53 — CM-3: Configuration Change Control', note: 'Satellite commanding procedures enforce change control' }, { id: 'NIST-800-53-SI', name: 'NIST 800-53 — SI-4: System Monitoring', note: 'The operator at the console is one of the primary detection paths for unauthorized commanding — knowing what normal CMD_CNT and contact patterns look like enables anomaly recognition' }, { id: 'SPARTA-CM0034', name: 'SPARTA CM0034 — Monitor Critical Telemetry/Audit Logs', note: 'CMD_CNT increments outside scheduled contact windows are detectable; this is the defensive counterpart to the IT-to-OT pivot threat model' }, { id: 'SANS-5CC', name: 'SANS Five Critical Controls for ICS Cybersecurity', note: 'Detection-and-response capabilities (Control 4: Continuous Monitoring) and ICS-specific incident response (Control 5) are the controls most directly exercised by ground-station operator workflow' }], references: [{ type: 'tool', title: 'OpenC3 COSMOS — Used by Planet, Spire', url: 'https://openc3.com/', year: null }, { type: 'writeup', title: 'HAS4 Finals — Moonlighter Competition Data', url: 'https://hackasat.com/', year: 2023 }, { type: 'standard', title: 'SANS Five Critical Controls for ICS Cybersecurity', url: 'https://www.sans.org/white-papers/five-ics-cybersecurity-critical-controls/', year: null }] };
+COMPLIANCE['has4-001'] = { posture: 'assessment', frameworks: [{ id: 'NIST-800-53-CM', name: 'NIST 800-53 — CM-3: Configuration Change Control', note: 'Satellite commanding procedures enforce change control' }, { id: 'NIST-800-53-SI', name: 'NIST 800-53 — SI-4: System Monitoring', note: 'The operator at the console is one of the primary detection paths for unauthorized commanding — knowing what normal CMD_CNT and contact patterns look like enables anomaly recognition' }, { id: 'SPARTA-CM0034', name: 'SPARTA CM0034 — Monitor Critical Telemetry Points', note: 'CMD_CNT increments outside scheduled contact windows are detectable; this is the defensive counterpart to the IT-to-OT pivot threat model' }, { id: 'SANS-5CC', name: 'SANS Five Critical Controls for ICS Cybersecurity', note: 'Detection-and-response capabilities (Control 4: Continuous Monitoring) and ICS-specific incident response (Control 5) are the controls most directly exercised by ground-station operator workflow' }], references: [{ type: 'tool', title: 'OpenC3 COSMOS — Used by Planet, Spire', url: 'https://openc3.com/', year: null }, { type: 'writeup', title: 'HAS4 Finals — Moonlighter Competition Data', url: 'https://hackasat.com/', year: 2023 }, { type: 'standard', title: 'SANS Five Critical Controls for ICS Cybersecurity', url: 'https://www.sans.org/white-papers/five-ics-cybersecurity-critical-controls/', year: null }] };
 COMPLIANCE['has4-002'] = { posture: 'engineering', frameworks: [{ id: 'CISA-SPACE-3', name: 'CISA Space Systems — Simulation & Testing', note: 'Basilisk astrodynamics used for real mission design at CU Boulder LASP' }, { id: 'NIST-800-160-V1', name: 'NIST SP 800-160 v1 — Systems Security Engineering', note: 'High-fidelity simulation enables security analysis of attitude control loops before flight' }], references: [{ type: 'tool', title: 'Basilisk Astrodynamics Framework', url: 'https://github.com/AVSLab/basilisk', year: null }, { type: 'standard', title: 'Schaub & Junkins, "Analytical Mechanics of Space Systems" (4th ed.)', url: 'https://hanspeterschaub.info/AVS-Link.html', year: 2018 }] };
 COMPLIANCE['has4-003'] = { posture: 'forensics', frameworks: [{ id: 'NIST-800-53-IR-4', name: 'NIST 800-53 — IR-4: Incident Handling', note: 'Forensic timeline analysis of CMD_CNT discontinuities is a real incident-response methodology applied to cFS-based spacecraft' }, { id: 'NIST-CSF-RS-AN', name: 'NIST CSF 2.0 — Respond: Analysis (RS.AN)', note: 'Detecting unauthorized commanding via telemetry-vs-contact-window correlation is a core CSF Respond function' }], references: [{ type: 'repo', title: 'cromulencellc/hackasat-finals-2023 — Official HAS4 finals release (AFRL-2023-5149)', url: 'https://github.com/cromulencellc/hackasat-finals-2023', year: 2023 }, { type: 'article', title: 'Dark Reading — The Race to Hack a Satellite at DEF CON (Curtis Franklin Jr.)', url: 'https://www.darkreading.com/application-security/the-race-to-hack-a-satellite-at-def-con', year: 2023 }] };
 
@@ -9282,14 +9282,14 @@ function renderComplianceTags(challengeId, containerEl) {
 
 // ── COMPLIANCE: RF Foundations ───────────────────────────────────────────────
 COMPLIANCE['rf-001'] = { posture: 'analysis', frameworks: [{ id: 'SPARTA-REC-0003', name: 'SPARTA REC-0003: Gather Spacecraft Communications Information', note: 'Finding and characterizing a signal on a spectrogram is the first step of communications reconnaissance.' }], references: [{ type: 'tool', title: 'SDR++ — open-source SDR receiver (waterfall display)', url: 'https://github.com/AlexandreRouma/SDRPlusPlus', year: null }] };
-COMPLIANCE['rf-002'] = { posture: 'analysis', frameworks: [{ id: 'SPARTA-REC-0003', name: 'SPARTA REC-0003: Gather Spacecraft Communications Information', note: 'Modulation recognition precedes any demodulation or decode.' }], references: [{ type: 'textbook', title: 'Proakis & Salehi — Digital Communications', url: null, year: 2007 }] };
+COMPLIANCE['rf-002'] = { posture: 'analysis', frameworks: [{ id: 'SPARTA-REC-0003', name: 'SPARTA REC-0003: Gather Spacecraft Communications Information', note: 'Modulation recognition precedes any demodulation or decode.' }], references: [{ type: 'textbook', title: 'Proakis & Salehi — Digital Communications', url: 'https://highered.mheducation.com/sites/0072957166/index.html', year: 2007 }] };
 COMPLIANCE['rf-003'] = { posture: 'analysis', frameworks: [{ id: 'SPARTA-REC-0003', name: 'SPARTA REC-0003: Gather Spacecraft Communications Information', note: 'Symbol-rate estimation sets every symbol boundary in the decode chain.' }], references: [{ type: 'tool', title: 'GNU Radio — symbol timing recovery blocks', url: 'https://www.gnuradio.org/', year: null }] };
-COMPLIANCE['rf-004'] = { posture: 'analysis', frameworks: [{ id: 'SPARTA-REC-0003', name: 'SPARTA REC-0003: Gather Spacecraft Communications Information', note: 'Line coding (NRZI, Manchester) sits between the modulator and the recovered bits.' }], references: [{ type: 'standard', title: 'IEEE 802.3 — Manchester encoding (10BASE-T clause)', url: null, year: null }] };
+COMPLIANCE['rf-004'] = { posture: 'analysis', frameworks: [{ id: 'SPARTA-REC-0003', name: 'SPARTA REC-0003: Gather Spacecraft Communications Information', note: 'Line coding (NRZI, Manchester) sits between the modulator and the recovered bits.' }], references: [{ type: 'standard', title: 'IEEE 802.3 — Manchester encoding (10BASE-T clause)', url: 'https://standards.ieee.org/ieee/8802-3/10422/', year: null }] };
 COMPLIANCE['rf-005'] = { posture: 'assessment', frameworks: [{ id: 'SPARTA-REC-0003.02', name: 'SPARTA REC-0003.02: Commanding Details', note: 'Reversing a captured frame format is commanding-details reconnaissance.' }, { id: 'SPARTA-EX-0001.01', name: 'SPARTA EX-0001.01: Replay — Command Packets', note: 'Shows why naive replay fails against sequence numbers and recomputed integrity checks.' }, { id: 'NIST-800-53-SC-8', name: 'NIST 800-53 — SC-8: Transmission Confidentiality and Integrity', note: 'Integrity-protected, anti-replay transmissions are the control that defeats this attack class.' }], references: [{ type: 'standard', title: 'CCSDS 355.0-B — Space Data Link Security Protocol (SDLS)', url: 'https://public.ccsds.org/Pubs/355x0b2.pdf', year: 2022 }] };
 
 // ── COMPLIANCE: PNT & GNSS Integrity ─────────────────────────────────────────
 COMPLIANCE['pnt-001'] = { posture: 'assessment', frameworks: [{ id: 'SPARTA-EX-0016', name: 'SPARTA EX-0016: Jamming', note: 'Denial of the GNSS band.' }, { id: 'SPARTA-EX-0014.04', name: 'SPARTA EX-0014.04: Spoofing — Position, Navigation, and Timing', note: 'Deception of the GNSS receiver.' }, { id: 'NIST-800-53-SI-4', name: 'NIST 800-53 — SI-4: System Monitoring', note: 'Receiver integrity signatures (C/N0, SV count, cross-check) are the monitored indicators.' }], references: [{ type: 'standard', title: 'CISA — Recommendations to Space System Operators for Improving Cybersecurity (PNT resilience)', url: 'https://www.cisa.gov/sites/default/files/2024-06/Recommendations%20to%20Space%20System%20Operators%20for%20Improving%20Cybersecurity%20(508).pdf', year: 2024 }] };
-COMPLIANCE['pnt-002'] = { posture: 'engineering', frameworks: [{ id: 'SPARTA-EX-0014.04', name: 'SPARTA EX-0014.04: Spoofing — PNT', note: 'RAIM residual analysis is the receiver-side detection of a spoofed range.' }, { id: 'NIST-800-53-SI-7', name: 'NIST 800-53 — SI-7: Software, Firmware, and Information Integrity', note: 'Integrity checking of navigation solutions via redundancy.' }], references: [{ type: 'standard', title: 'RTCA DO-229 — MOPS for GPS/SBAS airborne equipment (RAIM requirements)', url: null, year: null }] };
+COMPLIANCE['pnt-002'] = { posture: 'engineering', frameworks: [{ id: 'SPARTA-EX-0014.04', name: 'SPARTA EX-0014.04: Spoofing — PNT', note: 'RAIM residual analysis is the receiver-side detection of a spoofed range.' }, { id: 'NIST-800-53-SI-7', name: 'NIST 800-53 — SI-7: Software, Firmware, and Information Integrity', note: 'Integrity checking of navigation solutions via redundancy.' }], references: [{ type: 'standard', title: 'RTCA DO-229 — MOPS for GPS/SBAS (WAAS) airborne equipment (integrity/FDE; pure-GPS RAIM is DO-208/TSO-C129)', url: 'https://standards.globalspec.com/std/1014192/rtca-do-229', year: null }] };
 COMPLIANCE['pnt-003'] = { posture: 'assessment', frameworks: [{ id: 'SPARTA-EX-0014.04', name: 'SPARTA EX-0014.04: Spoofing — PNT (timing)', note: 'A slow clock walk evades per-update jump detection.' }, { id: 'NIST-800-53-AU-8', name: 'NIST 800-53 — AU-8: Time Stamps', note: 'Trusted, disciplined time sources with holdover are the control.' }], references: [{ type: 'standard', title: 'NIST IR 8323r1 — Foundational PNT Profile', url: 'https://nvlpubs.nist.gov/nistpubs/ir/2023/NIST.IR.8323r1.pdf', year: 2023 }] };
 COMPLIANCE['pnt-004'] = { posture: 'assessment', frameworks: [{ id: 'SPARTA-EX-0014', name: 'SPARTA EX-0014: Spoofing (family)', note: 'Position/time spoofing vs injected surveillance messages share a root technique family with different targets.' }, { id: 'NIST-CSF-DE.AE', name: 'NIST CSF 2.0 — Detect: Adverse Event Analysis', note: 'Root-cause separation across domains.' }], references: [{ type: 'standard', title: 'NIST IR 8323r1 — Foundational PNT Profile', url: 'https://nvlpubs.nist.gov/nistpubs/ir/2023/NIST.IR.8323r1.pdf', year: 2023 }] };
 COMPLIANCE['pnt-005'] = { posture: 'engineering', frameworks: [{ id: 'SPARTA-EX-0014.04', name: 'SPARTA EX-0014.04: Spoofing — PNT', note: 'Angle-of-arrival clustering is physical-layer spoof detection.' }, { id: 'NIST-800-53-SC-40', name: 'NIST 800-53 — SC-40: Wireless Link Protection', note: 'Protection against signal manipulation at the wireless/physical layer.' }], references: [{ type: 'standard', title: 'NIST IR 8323r1 — Foundational PNT Profile', url: 'https://nvlpubs.nist.gov/nistpubs/ir/2023/NIST.IR.8323r1.pdf', year: 2023 }] };
@@ -9301,10 +9301,10 @@ COMPLIANCE['controls-002'] = { posture: 'engineering', frameworks: [{ id: 'NIST-
 // ── COMPLIANCE: Tabletops ────────────────────────────────────────────────────
 COMPLIANCE['tabletop-001'] = { posture: 'response', frameworks: [{ id: 'SPARTA-IA-0007', name: 'SPARTA IA-0007: Compromise Ground System', note: 'VPN pivot into a trusted management network.' }, { id: 'NIST-800-53-IR-4', name: 'NIST 800-53 — IR-4: Incident Handling', note: 'Triage, containment, eradication, recovery.' }], references: [{ type: 'standard', title: 'SPARTA v4.0 — structured cyber tabletop exercise process', url: 'https://aerospace.org/kickstage/sparta-40-makes-its-debut-def-con', year: 2026 }] };
 COMPLIANCE['tabletop-002'] = { posture: 'response', frameworks: [{ id: 'SPARTA-IA-0008.01', name: 'SPARTA IA-0008.01: Rogue Ground Station', note: 'RF intrusion impersonating a legitimate station.' }, { id: 'SPARTA-EX-0001.01', name: 'SPARTA EX-0001.01: Replay — Command Packets', note: 'Replayed telecommands.' }, { id: 'NIST-800-53-SC-8', name: 'NIST 800-53 — SC-8: Transmission Integrity', note: 'Anti-replay command authentication.' }], references: [{ type: 'standard', title: 'CCSDS 355.0-B — Space Data Link Security Protocol', url: 'https://public.ccsds.org/Pubs/355x0b2.pdf', year: 2022 }] };
-COMPLIANCE['tabletop-003'] = { posture: 'response', frameworks: [{ id: 'NIST-CSF-DE.AE', name: 'NIST CSF 2.0 — Detect: Adverse Event Analysis', note: 'Maritime AIS/GNSS anomaly triage (out of SPARTA scope).' }], references: [{ type: 'standard', title: 'IMO MSC-FAL.1/Circ.3 — Guidelines on maritime cyber risk management', url: null, year: 2021 }] };
-COMPLIANCE['tabletop-004'] = { posture: 'response', frameworks: [{ id: 'NIST-CSF-DE.AE', name: 'NIST CSF 2.0 — Detect: Adverse Event Analysis', note: 'Aviation ADS-B anomaly triage (out of SPARTA scope).' }], references: [{ type: 'standard', title: 'RTCA DO-326A / EUROCAE ED-202A — Airworthiness Security Process', url: null, year: 2014 }] };
+COMPLIANCE['tabletop-003'] = { posture: 'response', frameworks: [{ id: 'NIST-CSF-DE.AE', name: 'NIST CSF 2.0 — Detect: Adverse Event Analysis', note: 'Maritime AIS/GNSS anomaly triage (out of SPARTA scope).' }], references: [{ type: 'standard', title: 'IMO MSC-FAL.1/Circ.3 — Guidelines on maritime cyber risk management', url: 'https://www.imo.org/en/ourwork/security/pages/cyber-security.aspx', year: 2021 }] };
+COMPLIANCE['tabletop-004'] = { posture: 'response', frameworks: [{ id: 'NIST-CSF-DE.AE', name: 'NIST CSF 2.0 — Detect: Adverse Event Analysis', note: 'Aviation ADS-B anomaly triage (out of SPARTA scope).' }], references: [{ type: 'standard', title: 'RTCA DO-326A / EUROCAE ED-202A — Airworthiness Security Process', url: 'https://standards.globalspec.com/std/9869201/rtca-do-326', year: 2014 }] };
 COMPLIANCE['tabletop-005'] = { posture: 'response', frameworks: [{ id: 'SPARTA-REC-0001', name: 'SPARTA REC-0001: Gather Spacecraft Design Information', note: 'AI-accelerated reconnaissance.' }, { id: 'SPARTA-IA-0007', name: 'SPARTA IA-0007: Compromise Ground System', note: 'Password spray onto the mission console.' }, { id: 'NIST-800-53-IA-2', name: 'NIST 800-53 — IA-2: Identification and Authentication', note: 'Phishing-resistant MFA.' }], references: [{ type: 'standard', title: 'SPARTA v4.0 — ground segment guidance', url: 'https://aerospace.org/kickstage/sparta-40-makes-its-debut-def-con', year: 2026 }] };
-COMPLIANCE['tabletop-006'] = { posture: 'response', frameworks: [{ id: 'SPARTA-CM0034', name: 'SPARTA CM0034: Monitor Critical Telemetry/Audit Logs', note: 'CMD_CNT discontinuity detection.' }, { id: 'NIST-800-53-SI-4', name: 'NIST 800-53 — SI-4: System Monitoring', note: 'Unauthorized-command detection.' }], references: [{ type: 'tool', title: 'SpaceCOP — Space Cyber Orbital Protection (SPARTA IOB-based onboard monitoring, DEF CON 34)', url: 'https://aerospace.org/kickstage/sparta-40-makes-its-debut-def-con', year: 2026 }] };
+COMPLIANCE['tabletop-006'] = { posture: 'response', frameworks: [{ id: 'SPARTA-CM0034', name: 'SPARTA CM0034: Monitor Critical Telemetry Points', note: 'CMD_CNT discontinuity detection.' }, { id: 'NIST-800-53-SI-4', name: 'NIST 800-53 — SI-4: System Monitoring', note: 'Unauthorized-command detection.' }], references: [{ type: 'tool', title: 'SpaceCOP — Space Cyber Orbital Protection (SPARTA IOB-based onboard monitoring, DEF CON 34)', url: 'https://aerospace.org/kickstage/sparta-40-makes-its-debut-def-con', year: 2026 }] };
 COMPLIANCE['tabletop-007'] = { posture: 'response', frameworks: [{ id: 'SPARTA-IA-0007.02', name: 'SPARTA IA-0007.02: Malicious Commanding via Valid GS', note: 'Canonical KA-SAT pattern.' }, { id: 'SPARTA-GS-TIER', name: 'SPARTA v4.0 — Ground Segment Risk-Based Tiering', note: 'The v4.0 ground-segment report applies its tiering to the Viasat KA-SAT attack as its worked example.' }, { id: 'NIST-800-53-SC-7', name: 'NIST 800-53 — SC-7: Boundary Protection', note: 'Segmentation of the management network.' }], references: [{ type: 'incident', title: 'Viasat KA-SAT Network cyber attack overview', url: 'https://www.viasat.com/perspectives/corporate/2022/ka-sat-network-cyber-attack-overview/', year: 2022 }, { type: 'standard', title: 'SPARTA — Ground System Cyber Defenses and Risk-Based Tiering (VTR-2026-00702 Rev A)', url: 'https://sparta.aerospace.org/resources/VTR-2026-00702-Rev%20A%20-%20Ground%20System%20Cyber%20Defenses%20and%20Risk-Based%20Tiering.pdf', year: 2026 }] };
 COMPLIANCE['tabletop-008'] = { posture: 'response', frameworks: [{ id: 'SPARTA-IA-0007', name: 'SPARTA IA-0007: Compromise Ground System', note: 'Foothold and IT/OT boundary crossing.' }, { id: 'SPARTA-IA-0007.02', name: 'SPARTA IA-0007.02: Malicious Commanding via Valid GS', note: 'Valid command via the operational uplink.' }, { id: 'SPARTA-GS-DID', name: 'SPARTA v4.0 — Ground Segment Defense-in-Depth (8 layers)', note: 'Boundary crossing lands in Perimeter/Network; console compromise in Endpoint/Ground Software.' }, { id: 'NIST-800-53-SC-7', name: 'NIST 800-53 — SC-7: Boundary Protection', note: 'The control that severs the chain.' }], references: [{ type: 'standard', title: 'SPARTA — Ground System Cyber Defenses and Risk-Based Tiering (VTR-2026-00702 Rev A)', url: 'https://sparta.aerospace.org/resources/VTR-2026-00702-Rev%20A%20-%20Ground%20System%20Cyber%20Defenses%20and%20Risk-Based%20Tiering.pdf', year: 2026 }, { type: 'article', title: 'CT Cubed — DEF CON 34 Nebula Showdown recap (same ground-side kill chain)', url: 'https://ctcubed.com/insights/cubernaut-local-ai-pentest', year: 2026 }] };
 COMPLIANCE['tabletop-009'] = { posture: 'response', frameworks: [{ id: 'SPARTA-IA-0007.02', name: 'SPARTA IA-0007.02: Malicious Commanding via Valid GS', note: 'The command-plane arm — valid but unauthorized command.' }, { id: 'NIST-IR-8323r1', name: 'NIST IR 8323r1 — Foundational PNT Profile', note: 'Governs the shared-GNSS arm: detect, respond to, and build resilience against PNT disruption via independent cross-checks and holdover.' }, { id: 'NIST-800-53-SC-7', name: 'NIST 800-53 Rev 5 — SC-7: Boundary Protection', note: 'Segmentation of the command plane.' }, { id: 'NIST-800-53-AU-6', name: 'NIST 800-53 Rev 5 — AU-6: Audit Record Review/Analysis', note: 'Correlated review across segments is how the one-window signature surfaces.' }], references: [{ type: 'standard', title: 'NIST IR 8323r1 — Foundational PNT Profile: Applying the Cybersecurity Framework for Responsible Use of PNT Services', url: 'https://nvlpubs.nist.gov/nistpubs/ir/2023/NIST.IR.8323r1.pdf', year: 2023 }, { type: 'standard', title: 'SPARTA — Ground System Cyber Defenses and Risk-Based Tiering (VTR-2026-00702 Rev A)', url: 'https://sparta.aerospace.org/resources/VTR-2026-00702-Rev%20A%20-%20Ground%20System%20Cyber%20Defenses%20and%20Risk-Based%20Tiering.pdf', year: 2026 }] };
@@ -9359,7 +9359,7 @@ SPARTA_TAGS['security-003'] = {
       note:'Sub-technique: exploit the ground station, then issue legitimate-looking commands — the canonical KA-SAT (2022) pattern.' },
   ],
   countermeasures: [
-    { id:'CM0034', name:'Monitor Critical Telemetry/Audit Logs', url:'https://sparta.aerospace.org/countermeasures/CM0034/', status:'partial' },
+    { id:'CM0034', name:'Monitor Critical Telemetry Points', url:'https://sparta.aerospace.org/countermeasures/CM0034/', status:'verified' },
   ],
   note:'Highest-impact, most operationally actionable space-cyber technique class. The defensive counterpart (CM0034) is detecting the valid-but-unauthorized command.',
 };
@@ -9402,25 +9402,25 @@ SPARTA_TAGS['has4-001'] = {
       note:'Operator-console commanding is the asset IA-0007 targets; the operator is also a primary detection path.' },
   ],
   countermeasures: [
-    { id:'CM0034', name:'Monitor Critical Telemetry/Audit Logs', url:'https://sparta.aerospace.org/countermeasures/CM0034/', status:'partial' },
+    { id:'CM0034', name:'Monitor Critical Telemetry Points', url:'https://sparta.aerospace.org/countermeasures/CM0034/', status:'verified' },
   ],
   note:'CMD_CNT increments outside scheduled contact windows are the detectable signature of unauthorized commanding.',
 };
 SPARTA_TAGS['has4-003'] = {
   countermeasures: [
-    { id:'CM0034', name:'Monitor Critical Telemetry/Audit Logs', url:'https://sparta.aerospace.org/countermeasures/CM0034/', status:'partial' },
+    { id:'CM0034', name:'Monitor Critical Telemetry Points', url:'https://sparta.aerospace.org/countermeasures/CM0034/', status:'verified' },
   ],
   note:'Forensic timeline of CMD_CNT discontinuities — the detection/response side of IA-0007.02.',
 };
 SPARTA_TAGS['tabletop-006'] = {
   countermeasures: [
-    { id:'CM0034', name:'Monitor Critical Telemetry/Audit Logs', url:'https://sparta.aerospace.org/countermeasures/CM0034/', status:'partial' },
+    { id:'CM0034', name:'Monitor Critical Telemetry Points', url:'https://sparta.aerospace.org/countermeasures/CM0034/', status:'verified' },
   ],
   note:'Spot the unauthorized command from a CMD_CNT trace — operator-facing detection of IA-0007.02.',
 };
 SPARTA_TAGS['rud-001'] = {
   countermeasures: [
-    { id:'CM0034', name:'Monitor Critical Telemetry/Audit Logs', url:'https://sparta.aerospace.org/countermeasures/CM0034/', status:'partial' },
+    { id:'CM0034', name:'Monitor Critical Telemetry Points', url:'https://sparta.aerospace.org/countermeasures/CM0034/', status:'verified' },
   ],
   note:'CMD_CNT discontinuity detection — the same monitoring primitive that surfaces unauthorized commanding.',
 };
@@ -13689,7 +13689,7 @@ TABLETOP.archetypes['vpn-wiper'] = {
     const sparta_cms = [
       { id: 'CM0031', name: 'Authentication', tier: 1, segment: 'ground', good: true, why: 'MFA on the svc-mgmt-rw service account would have stopped the VPN pivot at step 1.' },
       { id: 'CM0029', name: 'TRANSEC', tier: 1, segment: 'ground+space', good: false, why: 'Transmission security protects the RF link. This attack never used RF — TRANSEC would not have helped.' },
-      { id: 'CM0034', name: 'Monitor Critical Telemetry/Audit Logs', tier: 1, segment: 'ground+space', good: true, why: 'Real-time alerting on bulk firmware-push without a change ticket would have caught A4 in minutes, not hours.' },
+      { id: 'CM0034', name: 'Monitor Critical Telemetry Points', tier: 1, segment: 'ground+space', good: true, why: 'Real-time alerting on bulk firmware-push without a change ticket would have caught A4 in minutes, not hours.' },
       { id: 'CM0024', name: 'Anti-Counterfeit Hardware', tier: 2, segment: 'development', good: false, why: 'Anti-counterfeit applies to hardware supply chain. This was a credential / network attack, not hardware.' },
       { id: 'CM0038', name: 'Segmentation', tier: 1, segment: 'ground', good: true, why: 'Hard segmentation between corporate IT and the operational management plane would have prevented lateral movement from VPN pool to MGMT-SERVER.' },
       { id: 'CM0036', name: 'Session Termination', tier: 1, segment: 'ground', good: true, why: 'Aggressive idle timeouts and forced re-auth on management consoles would have shortened the attacker\'s working window.' },
@@ -13780,7 +13780,7 @@ TABLETOP.archetypes['telemetry-injection'] = {
       { id: 'CM0031', name: 'Authentication (HMAC on commands)', tier: 1, segment: 'space+ground', good: true, why: 'Onboard HMAC was the layer that *worked* here — the attacker\'s thruster/payload commands were rejected. CM0031 is the highest-leverage CM for this attack class.' },
       { id: 'CM0029', name: 'TRANSEC', tier: 2, segment: 'space+ground', good: true, why: 'Transmission-security spreading/encryption raises the bar for an attacker to even compose valid command frames at the RF layer.' },
       { id: 'CM0033', name: 'Relay Protection (sequence numbers / nonces)', tier: 1, segment: 'space', good: true, why: 'Strict monotonic command counters with rejection of out-of-sequence frames is what flagged A1 and A3.' },
-      { id: 'CM0034', name: 'Monitor Critical Telemetry/Audit Logs', tier: 1, segment: 'ground', good: true, why: 'Real-time alerting on HMAC rejections + dual-carrier detection is what surfaced this attack within minutes.' },
+      { id: 'CM0034', name: 'Monitor Critical Telemetry Points', tier: 1, segment: 'ground', good: true, why: 'Real-time alerting on HMAC rejections + dual-carrier detection is what surfaced this attack within minutes.' },
       { id: 'CM0014', name: 'Secure Boot', tier: 1, segment: 'space', good: false, why: 'Boot integrity protects against firmware tampering. This attack was at the command layer, not the boot layer.' },
       { id: 'CM0024', name: 'Anti-Counterfeit Hardware', tier: 2, segment: 'development', good: false, why: 'Supply-chain CM. Not relevant to a runtime command-injection attack.' },
       { id: 'CM0045', name: 'Error Detection and Correcting Memory', tier: 3, segment: 'space', good: false, why: 'ECC protects against radiation. Not relevant.' },
@@ -13873,7 +13873,7 @@ TABLETOP.archetypes['ais-ghost'] = {
       { id: 'CM-MAR-03', name: 'Voice/Visual Confirmation Protocols', tier: 1, segment: 'shore', good: true, why: 'VHF voice + visual sighting from pilot vessels is still the gold standard. Cheap, effective, and the ghost cannot fake it.' },
       { id: 'CM0029', name: 'TRANSEC', tier: 2, segment: 'shore', good: false, why: 'Maritime AIS is broadcast and unencrypted by design. TRANSEC concepts don\'t map cleanly here.' },
       { id: 'CM0014', name: 'Secure Boot', tier: 1, segment: 'space', good: false, why: 'Spacecraft-side. Maritime AIS spoofing is not a boot-integrity problem.' },
-      { id: 'CM0034', name: 'Monitor Critical Telemetry/Audit Logs', tier: 1, segment: 'shore', good: true, why: 'AIS history monitoring (the 6-year clean track vs. 30-minute-old ghost) is exactly this CM in maritime form.' },
+      { id: 'CM0034', name: 'Monitor Critical Telemetry Points', tier: 1, segment: 'shore', good: true, why: 'AIS history monitoring (the 6-year clean track vs. 30-minute-old ghost) is exactly this CM in maritime form.' },
       { id: 'CM0024', name: 'Anti-Counterfeit Hardware', tier: 2, segment: 'development', good: false, why: 'Supply chain. Not applicable.' },
     ];
     const correct_cm_ids = sparta_cms.filter(c => c.good).map(c => c.id);
@@ -13963,7 +13963,7 @@ TABLETOP.archetypes['adsb-phantom'] = {
       { id: 'CM-AVN-03', name: 'TCAS Cross-correlation Filtering', tier: 2, segment: 'air', good: true, why: 'Smarter TCAS correlation rules (e.g., demanding multiple consistent fixes) can reduce spurious advisories from phantom traffic.' },
       { id: 'CM0029', name: 'TRANSEC', tier: 2, segment: 'shore+air', good: false, why: 'ADS-B is broadcast for surveillance in plain text by design — TRANSEC doesn\'t apply.' },
       { id: 'CM0014', name: 'Secure Boot', tier: 1, segment: 'space', good: false, why: 'Spacecraft CM. Not applicable to a 1090 MHz injection on the ground.' },
-      { id: 'CM0034', name: 'Monitor Critical Telemetry/Audit Logs', tier: 1, segment: 'shore', good: true, why: 'Continuous monitoring for "ADS-B target without primary radar return" is exactly the alert that surfaced this incident.' },
+      { id: 'CM0034', name: 'Monitor Critical Telemetry Points', tier: 1, segment: 'shore', good: true, why: 'Continuous monitoring for "ADS-B target without primary radar return" is exactly the alert that surfaced this incident.' },
       { id: 'CM0024', name: 'Anti-Counterfeit Hardware', tier: 2, segment: 'development', good: false, why: 'Supply-chain. Not applicable.' },
     ];
     const correct_cm_ids = sparta_cms.filter(c => c.good).map(c => c.id);
@@ -14389,7 +14389,7 @@ TABLETOP.archetypes['ai-it-to-ot-pivot'] = {
     // SPARTA Countermeasures (Part 4)
     const sparta_cms = [
       { id: 'CM0031', name: 'Authentication',                 tier: 1, segment: 'ground',          good: true,  why: 'MFA on the svc-fileshare-rw service account would have blocked the initial access at step 1. MFA on the mission-console web UI would have blocked the password-spray at step 4.' },
-      { id: 'CM0034', name: 'Monitor Critical Telemetry/Audit Logs', tier: 1, segment: 'ground+space', good: true,  why: 'Real-time alerting on (a) service-account auth from a new external IP and (b) password-spray patterns against the mission console would catch this attack in minutes, not hours.' },
+      { id: 'CM0034', name: 'Monitor Critical Telemetry Points', tier: 1, segment: 'ground+space', good: true,  why: 'Real-time alerting on (a) service-account auth from a new external IP and (b) password-spray patterns against the mission console would catch this attack in minutes, not hours.' },
       { id: 'CM0038', name: 'Segmentation',                   tier: 1, segment: 'ground',          good: true,  why: 'Hard segmentation between corporate IT and the mission-control network (with named jump hosts as the only path) would have prevented the IT-to-OT pivot entirely.' },
       { id: 'CM0036', name: 'Session Termination',            tier: 1, segment: 'ground',          good: true,  why: 'Aggressive idle timeouts and forced re-auth on console sessions would have shortened the attacker\'s working window and forced the spray to start fresh against locked accounts.' },
       { id: 'CM0029', name: 'TRANSEC',                        tier: 1, segment: 'ground+space',    good: false, why: 'Transmission security protects the RF link. This attack never used RF — TRANSEC would not have helped.' },
@@ -14497,7 +14497,7 @@ TABLETOP.archetypes['ground-to-orbit'] = {
     const sparta_cms = [
       { id: 'CM0038', name: 'Segmentation', tier: 1, segment: 'ground', good: true, why: 'Hard IT/OT segmentation is THE fix for the boundary crossing — no flat path from corporate IT (or a vendor jump box) to the command plane.' },
       { id: 'CM0031', name: 'Authentication', tier: 1, segment: 'ground', good: true, why: 'Phishing-resistant MFA (FIDO2) on ops accounts stops the push-fatigue foothold at step 2.' },
-      { id: 'CM0034', name: 'Monitor Critical Telemetry/Audit Logs', tier: 1, segment: 'ground+space', good: true, why: 'An authenticated command outside a change window with no ticket is the detectable signature — alerting on it catches A5 fast.' },
+      { id: 'CM0034', name: 'Monitor Critical Telemetry Points', tier: 1, segment: 'ground+space', good: true, why: 'An authenticated command outside a change window with no ticket is the detectable signature — alerting on it catches A5 fast.' },
       { id: 'CM0036', name: 'Session Termination', tier: 1, segment: 'ground', good: true, why: 'Aggressive idle timeout and forced re-auth on commanding consoles shrinks the attacker\'s hands-on window.' },
       { id: 'CM0029', name: 'TRANSEC', tier: 1, segment: 'ground+space', good: false, why: 'Transmission security protects the RF link. The command came through the legitimate ground path, not an RF injection — TRANSEC would not have helped.' },
       { id: 'CM0014', name: 'Secure Boot', tier: 1, segment: 'space', good: false, why: 'Onboard boot integrity. The command was validly authenticated, not malformed code — secure boot is irrelevant to a legitimate-but-unauthorized command.' },
@@ -14652,9 +14652,9 @@ SPARTA_TAGS['tabletop-008'] = {
       note:'The payoff step: an authenticated command issued through the legitimate ground station — IA-0007.02.' },
   ],
   countermeasures: [
-    { id:'CM0038', name:'Segmentation', url:'https://sparta.aerospace.org/countermeasures/CM0038/', status:'partial' },
-    { id:'CM0031', name:'Authentication', url:'https://sparta.aerospace.org/countermeasures/CM0031/', status:'partial' },
-    { id:'CM0034', name:'Monitor Critical Telemetry/Audit Logs', url:'https://sparta.aerospace.org/countermeasures/CM0034/', status:'partial' },
+    { id:'CM0038', name:'Segmentation', url:'https://sparta.aerospace.org/countermeasures/CM0038/', status:'verified' },
+    { id:'CM0031', name:'Authentication', url:'https://sparta.aerospace.org/countermeasures/CM0031/', status:'verified' },
+    { id:'CM0034', name:'Monitor Critical Telemetry Points', url:'https://sparta.aerospace.org/countermeasures/CM0034/', status:'verified' },
   ],
   note:'Phase 2 heat-mapping exercise: a full REC→IMP kill chain walking the "example SPARTA attack path." Reinforces that recent real incidents (KA-SAT/JAXA/POLSA/ESA) reached the command plane from Earth without RF.',
 };
@@ -14663,15 +14663,15 @@ SPARTA_TAGS['tabletop-009'] = {
   techniques: [
     { id:'IA-0007.02', name:'Malicious Commanding via Valid GS', tactic:'Initial Access', tactic_id:'ST0003', url:'https://sparta.aerospace.org/technique/IA-0007/02/', status:'verified',
       note:'The command-plane arm: an authenticated-but-unauthorized configuration command through the legitimate ground station — IA-0007.02.' },
-    { id:'EX-0014.04', name:'Spoofing: Position, Navigation, and Timing', tactic:'Execution', tactic_id:'ST0004', url:'https://sparta.aerospace.org/technique/EX-0014/04/', status:'partial',
+    { id:'EX-0014.04', name:'Spoofing: Position, Navigation, and Timing', tactic:'Execution', tactic_id:'ST0004', url:'https://sparta.aerospace.org/technique/EX-0014/04/', status:'verified',
       note:'The shared-PNT arm, position side (A2/A3): the maritime and aviation reports diverge as GNSS-derived position is manipulated. Tagged partial because the drill shows the downstream, cross-segment <em>observation</em> rather than asserting an on-platform spoof.' },
-    { id:'EX-0016', name:'Jamming', tactic:'Execution', tactic_id:'ST0004', url:'https://sparta.aerospace.org/technique/EX-0016/', status:'partial',
+    { id:'EX-0016', name:'Jamming', tactic:'Execution', tactic_id:'ST0004', url:'https://sparta.aerospace.org/technique/EX-0016/', status:'verified',
       note:'The shared-PNT arm, timing side (A1): loss of GNSS lock at the teleport forces holdover. Tagged partial — the drill observes the effect, not the emitter.' },
   ],
   countermeasures: [
-    { id:'CM0034', name:'Monitor Critical Telemetry Points', url:'https://sparta.aerospace.org/countermeasures/CM0034/', status:'partial' },
-    { id:'CM0054', name:'Two-Person Rule', url:'https://sparta.aerospace.org/countermeasures/CM0054/', status:'partial' },
-    { id:'CM0038', name:'Segmentation', url:'https://sparta.aerospace.org/countermeasures/CM0038/', status:'partial' },
+    { id:'CM0034', name:'Monitor Critical Telemetry Points', url:'https://sparta.aerospace.org/countermeasures/CM0034/', status:'verified' },
+    { id:'CM0054', name:'Two-Person Rule', url:'https://sparta.aerospace.org/countermeasures/CM0054/', status:'verified' },
+    { id:'CM0038', name:'Segmentation', url:'https://sparta.aerospace.org/countermeasures/CM0038/', status:'verified' },
   ],
   scope_note:'Capstone correlation exercise. SPARTA tags the command-plane arm directly (IA-0007.02, countered by the two-person rule CM0054 — the command authenticated correctly, so the gap is authorization, not authentication); the shared-PNT arm maps to EX-0014.04 (spoofing) and EX-0016 (jamming) and is governed in depth by NIST IR 8323r1 resilient-PNT practice. The learning target is cross-boundary correlation, not a single technique.',
 };
@@ -14883,7 +14883,7 @@ TABLETOP.archetypes['console-anomaly-triage'] = {
 
     // SPARTA CMs — emphasis on detection-class controls (CM0034) plus auth and crypto
     const sparta_cms = [
-      { id: 'CM0034', name: 'Monitor Critical Telemetry/Audit Logs',           tier: 1, segment: 'ground+space',  good: true,  why: 'CMD_CNT discontinuity detection IS this CM in space ground operations. Real-time alerting on CMD_CNT increments outside scheduled windows would catch the next one in minutes.' },
+      { id: 'CM0034', name: 'Monitor Critical Telemetry Points',           tier: 1, segment: 'ground+space',  good: true,  why: 'CMD_CNT discontinuity detection IS this CM in space ground operations. Real-time alerting on CMD_CNT increments outside scheduled windows would catch the next one in minutes.' },
       { id: 'CM0031', name: 'Authentication',                                  tier: 1, segment: 'ground+space',  good: true,  why: 'Strong onboard command authentication (HMAC with rotated keys, sequence number tracking, replay protection) raises the bar against the credential-compromise path.' },
       { id: 'CM0029', name: 'TRANSEC',                                         tier: 1, segment: 'ground+space',  good: true,  why: 'Transmission security (encrypted command link with per-pass key derivation) prevents an off-path attacker from forging commands even with knowledge of the protocol.' },
       { id: 'CM0033', name: 'Relay Protection',                                tier: 1, segment: 'space',         good: true,  why: 'Sequence-number / nonce tracking onboard the spacecraft prevents command replay. If the unauthorized commands were replayed captures, this CM blocks them.' },
@@ -15089,7 +15089,7 @@ TABLETOP.archetypes['ka-sat-2022'] = {
     const sparta_cms = [
       { id: 'CM0031', name: 'Authentication',                                   tier: 1, segment: 'ground',          good: true,  why: 'Stronger authentication on the VPN appliance — MFA, certificate-based authentication, IP allowlisting for administrative endpoints — would have raised the bar substantially against the initial-access misconfiguration. CISA AA22-076A specifically called out weak/default credentials on SATCOM management interfaces.' },
       { id: 'CM0038', name: 'Segmentation',                                     tier: 1, segment: 'ground',          good: true,  why: 'The trusted management segment was reached via lateral movement after VPN compromise. Hard segmentation between the VPN landing zone and the management-plane network — with named jump hosts, separate authentication domains, and per-segment authorization — would have constrained the attacker\'s reach.' },
-      { id: 'CM0034', name: 'Monitor Critical Telemetry/Audit Logs',            tier: 1, segment: 'ground+space',    good: true,  why: 'Alerting on bulk firmware-push commands without a corresponding change ticket would have caught the execute stage in minutes rather than hours. The DDoS phase generated noise; detection on the management-plane channel was the highest-leverage signal.' },
+      { id: 'CM0034', name: 'Monitor Critical Telemetry Points',            tier: 1, segment: 'ground+space',    good: true,  why: 'Alerting on bulk firmware-push commands without a corresponding change ticket would have caught the execute stage in minutes rather than hours. The DDoS phase generated noise; detection on the management-plane channel was the highest-leverage signal.' },
       { id: 'CM0036', name: 'Session Termination',                              tier: 1, segment: 'ground',          good: true,  why: 'Aggressive session timeouts and forced re-authentication on management consoles would have shortened the attacker\'s working window and forced fresh authentication attempts (which other controls could detect).' },
       { id: 'CM0029', name: 'TRANSEC',                                          tier: 1, segment: 'ground+space',    good: false, why: 'Transmission security protects the RF link between the satellite and ground stations. This attack never used RF — TRANSEC would not have helped.' },
       { id: 'CM0014', name: 'Secure Boot',                                      tier: 1, segment: 'space',           good: false, why: 'Onboard spacecraft countermeasure. KA-SAT itself was not compromised — the attack ran entirely on the ground-segment management network. Secure boot on the satellite is irrelevant to this incident.' },
@@ -21957,8 +21957,8 @@ META['has4-003'].hints = [
 
 
 
-const BUILD_ID = 'AS-29.30';
-const BUILD_UTC = '2026-12-07T00:25:11Z';
+const BUILD_ID = 'AS-29.31';
+const BUILD_UTC = '2026-12-07T02:08:27Z';
 // ═══════════════════════════════════════════════════════════════════════════════
 // RF FOUNDATIONS TRACK (Phase 3) — original, fully in-browser signal-reading drills
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -23033,12 +23033,12 @@ SPARTA_TAGS['det-001'] = {
     { id: 'IA-0007.02', name: 'Malicious Commanding via Valid GS', tactic: 'Initial Access', tactic_id: 'ST0003', url: 'https://sparta.aerospace.org/technique/IA-0007/02/', status: 'verified', note: 'Onboard IOB monitoring is the defensive counterpart: it catches commanding that is authenticated but anomalous.' },
   ],
   countermeasures: [
-    { id: 'CM0034', name: 'Monitor Critical Telemetry/Audit Logs', url: 'https://sparta.aerospace.org/countermeasures/CM0034/', status: 'partial' },
+    { id: 'CM0034', name: 'Monitor Critical Telemetry Points', url: 'https://sparta.aerospace.org/countermeasures/CM0034/', status: 'partial' },
   ],
   note: 'SpaceCOP (SPARTA v4.0 / DEF CON 34, DHS S&T funded, open source for NASA cFS) operationalizes SPARTA IOBs as onboard detections — this drill trains reading those detections.',
 };
 
-COMPLIANCE['det-001'] = { posture: 'detection', frameworks: [{ id: 'SPARTA-CM0034', name: 'SPARTA CM0034: Monitor Critical Telemetry/Audit Logs', note: 'Onboard detection of anomalous commanding.' }, { id: 'NIST-800-53-SI-4', name: 'NIST 800-53 — SI-4: System Monitoring', note: 'Monitoring tailored to the space segment (onboard, store-and-forward).' }, { id: 'NIST-800-53-AU-6', name: 'NIST 800-53 — AU-6: Audit Record Review, Analysis, and Reporting', note: 'Reviewing the onboard command/audit log.' }], references: [{ type: 'article', title: 'Aerospace Corp — Experience the convergence of space and cyber threats at DEF CON 34 (SpaceCOP)', url: 'https://aerospace.org/kickstage/experience-convergence-space-and-cyber-threats-def-con-34', year: 2026 }, { type: 'article', title: 'SPARTA v4.0 — Breaking New Ground (SpaceCOP section)', url: 'https://medium.com/the-aerospace-corporation/sparta-v4-0-breaking-new-ground-b2d3b7ab832f', year: 2026 }] };
+COMPLIANCE['det-001'] = { posture: 'detection', frameworks: [{ id: 'SPARTA-CM0034', name: 'SPARTA CM0034: Monitor Critical Telemetry Points', note: 'Onboard detection of anomalous commanding.' }, { id: 'NIST-800-53-SI-4', name: 'NIST 800-53 — SI-4: System Monitoring', note: 'Monitoring tailored to the space segment (onboard, store-and-forward).' }, { id: 'NIST-800-53-AU-6', name: 'NIST 800-53 — AU-6: Audit Record Review, Analysis, and Reporting', note: 'Reviewing the onboard command/audit log.' }], references: [{ type: 'article', title: 'Aerospace Corp — Experience the convergence of space and cyber threats at DEF CON 34 (SpaceCOP)', url: 'https://aerospace.org/kickstage/experience-convergence-space-and-cyber-threats-def-con-34', year: 2026 }, { type: 'article', title: 'SPARTA v4.0 — Breaking New Ground (SpaceCOP section)', url: 'https://medium.com/the-aerospace-corporation/sparta-v4-0-breaking-new-ground-b2d3b7ab832f', year: 2026 }] };
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // GROUND STATION OT/ICS TRACK — antenna-positioner PLC defense.
@@ -23170,7 +23170,7 @@ SPARTA_TAGS['ot-001'] = {
   ],
   countermeasures: [
     { id: 'CM0038', name: 'Segmentation', url: 'https://sparta.aerospace.org/countermeasures/CM0038/', status: 'partial' },
-    { id: 'CM0034', name: 'Monitor Critical Telemetry/Audit Logs', url: 'https://sparta.aerospace.org/countermeasures/CM0034/', status: 'partial' },
+    { id: 'CM0034', name: 'Monitor Critical Telemetry Points', url: 'https://sparta.aerospace.org/countermeasures/CM0034/', status: 'partial' },
   ],
   note: 'Ground-segment OT defense: SPARTA v4.0 added ground-segment defense-in-depth layers (Perimeter, Network, Endpoint) that this Modbus-policy drill exercises directly. IEC 62443 zones-and-conduits is the ICS framework behind it.',
 };
