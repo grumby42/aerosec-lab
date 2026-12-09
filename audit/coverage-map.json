@@ -1,16 +1,16 @@
 {
-"build": "AS-29.32",
-"generated": "2026-12-07T19:07:27.230845Z",
+"build": "AS-29.33",
+"generated": "2026-12-09T03:23:38.104706Z",
 "frameworks": [
 {
 "key": "sparta",
 "label": "SPARTA (space adversary TTPs)",
 "denom": "9 tactics",
-"pct": 61,
+"pct": 56,
 "score": {
 "covered": 5,
-"partial": 1,
-"gap": 3
+"partial": 0,
+"gap": 4
 },
 "rows": [
 {
@@ -45,8 +45,8 @@
 },
 {
 "dim": "ST0007 Lateral Movement",
-"status": "partial",
-"note": "present narratively in the cross-domain capstone & OT track (IT\u2192OT\u2192ground\u2192space pivot) but not tagged/taught as its own exercise"
+"status": "gap",
+"note": "SPARTA Lateral Movement is spacecraft-internal (hosted-payload compromise, bus-segment traversal, crosslink hopping per LM-0001); the lab does not exercise on-orbit bus hopping. The ground-side IT\u2192OT pivot it does teach is ATT&CK Lateral Movement, scored there \u2014 not a SPARTA LM fit. Honest gap."
 },
 {
 "dim": "ST0008 Exfiltration",
@@ -65,82 +65,82 @@
 "key": "attack_ent",
 "label": "MITRE ATT&CK Enterprise",
 "denom": "14 tactics",
-"pct": 7,
+"pct": 57,
 "score": {
-"covered": 1,
+"covered": 8,
 "partial": 0,
-"gap": 13
+"gap": 6
 },
 "rows": [
 {
 "dim": "Reconnaissance",
-"status": "gap",
-"note": "ground-segment IT side largely untagged to ATT&CK"
+"status": "covered",
+"note": "T1589.001, T1594"
 },
 {
 "dim": "Resource Development",
-"status": "gap",
-"note": "ground-segment IT side largely untagged to ATT&CK"
+"status": "covered",
+"note": "T1588.006"
 },
 {
 "dim": "Initial Access",
-"status": "gap",
-"note": "ground-segment IT side largely untagged to ATT&CK"
+"status": "covered",
+"note": "T1078, T1133, T1190"
 },
 {
 "dim": "Execution",
-"status": "gap",
-"note": "ground-segment IT side largely untagged to ATT&CK"
+"status": "covered",
+"note": "T1072"
 },
 {
 "dim": "Persistence",
 "status": "gap",
-"note": "ground-segment IT side largely untagged to ATT&CK"
+"note": "not exercised \u2014 challenges stop at access/impact"
 },
 {
 "dim": "Privilege Escalation",
 "status": "gap",
-"note": "ground-segment IT side largely untagged to ATT&CK"
+"note": "not exercised as its own objective"
 },
 {
 "dim": "Defense Evasion",
 "status": "gap",
-"note": "ground-segment IT side largely untagged to ATT&CK"
+"note": "not exercised as its own objective (do not claim it from T1078/T1133 multi-tactic listings)"
 },
 {
 "dim": "Credential Access",
 "status": "covered",
-"note": "T1552.001 (Unsecured Credentials in Files)"
+"note": "T1110.003, T1552.001"
 },
 {
 "dim": "Discovery",
-"status": "gap",
-"note": "ground-segment IT side largely untagged to ATT&CK"
+"status": "covered",
+"note": "T1083"
 },
 {
 "dim": "Lateral Movement",
-"status": "gap",
-"note": "ground-segment IT side largely untagged to ATT&CK"
+"status": "covered",
+"note": "T1021"
 },
 {
 "dim": "Collection",
 "status": "gap",
-"note": "ground-segment IT side largely untagged to ATT&CK"
+"note": "link/telemetry collection is taught but modeled under SPARTA REC-0003, not ATT&CK Enterprise Collection"
 },
 {
 "dim": "Command and Control",
 "status": "gap",
-"note": "ground-segment IT side largely untagged to ATT&CK"
+"note": "no C2-channel exercise"
 },
 {
 "dim": "Exfiltration",
 "status": "gap",
-"note": "ground-segment IT side largely untagged to ATT&CK"
+"note": "credential/data theft is taught (security-005/006) as the access objective, not as a distinct ATT&CK exfil channel"
 },
 {
 "dim": "Impact",
-"status": "gap",
-"note": "ground-segment IT side largely untagged to ATT&CK"
+"status": "covered",
+"note": "T1485"
 }
 ],
 "cite": "https://attack.mitre.org/"
@@ -149,72 +149,72 @@
 "key": "attack_ics",
 "label": "MITRE ATT&CK for ICS",
 "denom": "12 tactics",
-"pct": 0,
+"pct": 17,
 "score": {
-"covered": 0,
+"covered": 2,
 "partial": 0,
-"gap": 12
+"gap": 10
 },
 "rows": [
 {
 "dim": "Initial Access",
 "status": "gap",
-"note": "OT track touches this implicitly but is not ATT&CK-for-ICS tagged"
+"note": "one terrestrial-OT exercise (ot-001) covers Impair Process Control + Impact; other ICS tactics need a dedicated ground-OT challenge"
 },
 {
 "dim": "Execution",
 "status": "gap",
-"note": "OT track touches this implicitly but is not ATT&CK-for-ICS tagged"
+"note": "one terrestrial-OT exercise (ot-001) covers Impair Process Control + Impact; other ICS tactics need a dedicated ground-OT challenge"
 },
 {
 "dim": "Persistence",
 "status": "gap",
-"note": "OT track touches this implicitly but is not ATT&CK-for-ICS tagged"
+"note": "one terrestrial-OT exercise (ot-001) covers Impair Process Control + Impact; other ICS tactics need a dedicated ground-OT challenge"
 },
 {
 "dim": "Privilege Escalation",
 "status": "gap",
-"note": "OT track touches this implicitly but is not ATT&CK-for-ICS tagged"
+"note": "one terrestrial-OT exercise (ot-001) covers Impair Process Control + Impact; other ICS tactics need a dedicated ground-OT challenge"
 },
 {
 "dim": "Evasion",
 "status": "gap",
-"note": "OT track touches this implicitly but is not ATT&CK-for-ICS tagged"
+"note": "one terrestrial-OT exercise (ot-001) covers Impair Process Control + Impact; other ICS tactics need a dedicated ground-OT challenge"
 },
 {
 "dim": "Discovery",
 "status": "gap",
-"note": "OT track touches this implicitly but is not ATT&CK-for-ICS tagged"
+"note": "one terrestrial-OT exercise (ot-001) covers Impair Process Control + Impact; other ICS tactics need a dedicated ground-OT challenge"
 },
 {
 "dim": "Lateral Movement",
 "status": "gap",
-"note": "OT track touches this implicitly but is not ATT&CK-for-ICS tagged"
+"note": "one terrestrial-OT exercise (ot-001) covers Impair Process Control + Impact; other ICS tactics need a dedicated ground-OT challenge"
 },
 {
 "dim": "Collection",
 "status": "gap",
-"note": "OT track touches this implicitly but is not ATT&CK-for-ICS tagged"
+"note": "one terrestrial-OT exercise (ot-001) covers Impair Process Control + Impact; other ICS tactics need a dedicated ground-OT challenge"
 },
 {
 "dim": "Command and Control",
 "status": "gap",
-"note": "OT track touches this implicitly but is not ATT&CK-for-ICS tagged"
+"note": "one terrestrial-OT exercise (ot-001) covers Impair Process Control + Impact; other ICS tactics need a dedicated ground-OT challenge"
 },
 {
 "dim": "Inhibit Response Function",
 "status": "gap",
-"note": "OT track touches this implicitly but is not ATT&CK-for-ICS tagged"
+"note": "candidate for a future safety-instrumented-system / interlock-defeat drill"
 },
 {
 "dim": "Impair Process Control",
-"status": "gap",
-"note": "OT track touches this implicitly but is not ATT&CK-for-ICS tagged"
+"status": "covered",
+"note": "T1692.001"
 },
 {
 "dim": "Impact",
-"status": "gap",
-"note": "OT track touches this implicitly but is not ATT&CK-for-ICS tagged"
+"status": "covered",
+"note": "T0879"
 }
 ],
 "cite": "https://attack.mitre.org/matrices/ics/"

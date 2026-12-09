@@ -30,20 +30,32 @@ def mk(dim,status,note=''): return {'dim':dim,'status':status,'note':note}
 sp_cov=set(data['sparta']['tactics'].keys())
 sparta_rows=[]
 for tid,name in SPARTA:
-    if tid=='ST0007': sparta_rows.append(mk(f'{tid} {name}','partial','present narratively in the cross-domain capstone & OT track (IT→OT→ground→space pivot) but not tagged/taught as its own exercise'))
+    if tid=='ST0007': sparta_rows.append(mk(f'{tid} {name}','gap','SPARTA Lateral Movement is spacecraft-internal (hosted-payload compromise, bus-segment traversal, crosslink hopping per LM-0001); the lab does not exercise on-orbit bus hopping. The ground-side IT→OT pivot it does teach is ATT&CK Lateral Movement, scored there — not a SPARTA LM fit. Honest gap.'))
     elif tid in sp_cov:
         techs=data['sparta']['tactics'][tid]; sparta_rows.append(mk(f'{tid} {name}','covered',f'{len(techs)} techniques: '+', '.join(techs)))
     else:
         note='low value for a defensive lab (adversary infrastructure)' if tid=='ST0002' else ''
         sparta_rows.append(mk(f'{tid} {name}','gap',note))
 
-# ATT&CK Enterprise — only Credential Access tagged (T1552.001)
+# ATT&CK Enterprise — data-driven from .attack tags (SME-verified against attack.mitre.org v18)
+ENT_GAP={'Collection':'link/telemetry collection is taught but modeled under SPARTA REC-0003, not ATT&CK Enterprise Collection',
+ 'Command and Control':'no C2-channel exercise',
+ 'Exfiltration':'credential/data theft is taught (security-005/006) as the access objective, not as a distinct ATT&CK exfil channel',
+ 'Persistence':'not exercised — challenges stop at access/impact',
+ 'Privilege Escalation':'not exercised as its own objective',
+ 'Defense Evasion':'not exercised as its own objective (do not claim it from T1078/T1133 multi-tactic listings)'}
+ent_cov=data.get('attackEnt',{}).get('tactics',{})
 ent=[]
 for t in ATTACK_ENT:
-    if t=='Credential Access': ent.append(mk(t,'covered','T1552.001 (Unsecured Credentials in Files)'))
-    else: ent.append(mk(t,'gap','ground-segment IT side largely untagged to ATT&CK'))
-# ATT&CK ICS — untagged
-ics=[mk(t,'gap','OT track touches this implicitly but is not ATT&CK-for-ICS tagged') for t in ATTACK_ICS]
+    if t in ent_cov: ent.append(mk(t,'covered',', '.join(ent_cov[t])))
+    else: ent.append(mk(t,'gap',ENT_GAP.get(t,'')))
+# ATT&CK for ICS — data-driven from .attack tags (terrestrial ground-station OT only)
+ics_cov=data.get('attackIcs',{}).get('tactics',{})
+ics=[]
+for t in ATTACK_ICS:
+    if t in ics_cov: ics.append(mk(t,'covered',', '.join(ics_cov[t])))
+    elif t=='Inhibit Response Function': ics.append(mk(t,'gap','candidate for a future safety-instrumented-system / interlock-defeat drill'))
+    else: ics.append(mk(t,'gap','one terrestrial-OT exercise (ot-001) covers Impair Process Control + Impact; other ICS tactics need a dedicated ground-OT challenge'))
 
 # CSF 2.0 — explicit CSF tags where present, posture heuristic as fallback
 pos=data['csfPosture']; exp=data.get('csfExplicit',{})

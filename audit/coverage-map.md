@@ -1,62 +1,62 @@
 # AeroSec Lab — Framework Coverage Map
 
-**Build:** AS-29.32 · generated 2026-12-07. Derived from the file's own tags vs each framework's canonical structure (`tools/coverage-extract.js` -> `tools/coverage-map-build.py`); SME-verified.
+**Build:** AS-29.33 · generated 2026-12-09. Derived from the file's own tags vs each framework's canonical structure (`tools/coverage-extract.js` -> `tools/coverage-map-build.py`); SME-verified.
 
 ## Scored frameworks
 
 | Framework | Scored at | Coverage | C / P / G |
 |---|---|---|---|
-| SPARTA (space adversary TTPs) | 9 tactics | **61%** | 5 / 1 / 3 |
-| MITRE ATT&CK Enterprise | 14 tactics | **7%** | 1 / 0 / 13 |
-| MITRE ATT&CK for ICS | 12 tactics | **0%** | 0 / 0 / 12 |
-| NIST CSF 2.0 (heuristic via posture) | 6 functions | **83%** | 4 / 2 / 0 |
+| SPARTA (space adversary TTPs) | 9 tactics | **56%** | 5 / 0 / 4 |
+| MITRE ATT&CK Enterprise | 14 tactics | **57%** | 8 / 0 / 6 |
+| MITRE ATT&CK for ICS | 12 tactics | **17%** | 2 / 0 / 10 |
+| NIST CSF 2.0 (explicit tags + posture) | 6 functions | **83%** | 4 / 2 / 0 |
 | NIST SP 800-53 Rev 5 | 20 control families | **68%** | 13 / 1 / 6 |
 | IEC 62443-3-3 | 7 foundational requirements | **29%** | 2 / 0 / 5 |
 
 ## Per-framework dimensions
 
-### SPARTA (space adversary TTPs) — 61%
+### SPARTA (space adversary TTPs) — 56%
 - ✅ **ST0001 Reconnaissance** — 10 techniques: REC-0001, REC-0001.02, REC-0001.03, REC-0001.06, REC-0002, REC-0002.02, REC-0003, REC-0003.02, REC-0003.04, REC-0008.03
 - ❌ **ST0002 Resource Development** — low value for a defensive lab (adversary infrastructure)
 - ✅ **ST0003 Initial Access** — 3 techniques: IA-0007, IA-0007.02, IA-0008.01
 - ✅ **ST0004 Execution** — 9 techniques: EX-0001.01, EX-0003, EX-0009.01, EX-0009.02, EX-0011, EX-0012.09, EX-0014.04, EX-0015, EX-0016
 - ❌ **ST0005 Persistence**
 - ❌ **ST0006 Defense Evasion**
-- 🟡 **ST0007 Lateral Movement** — present narratively in the cross-domain capstone & OT track (IT→OT→ground→space pivot) but not tagged/taught as its own exercise
+- ❌ **ST0007 Lateral Movement** — SPARTA Lateral Movement is spacecraft-internal (hosted-payload compromise, bus-segment traversal, crosslink hopping per LM-0001); the lab does not exercise on-orbit bus hopping. The ground-side IT→OT pivot it does teach is ATT&CK Lateral Movement, scored there — not a SPARTA LM fit. Honest gap.
 - ✅ **ST0008 Exfiltration** — 1 techniques: EXF-0010
 - ✅ **ST0009 Impact** — 3 techniques: IMP-0003, IMP-0004, IMP-0005
 
-### MITRE ATT&CK Enterprise — 7%
-- ❌ **Reconnaissance** — ground-segment IT side largely untagged to ATT&CK
-- ❌ **Resource Development** — ground-segment IT side largely untagged to ATT&CK
-- ❌ **Initial Access** — ground-segment IT side largely untagged to ATT&CK
-- ❌ **Execution** — ground-segment IT side largely untagged to ATT&CK
-- ❌ **Persistence** — ground-segment IT side largely untagged to ATT&CK
-- ❌ **Privilege Escalation** — ground-segment IT side largely untagged to ATT&CK
-- ❌ **Defense Evasion** — ground-segment IT side largely untagged to ATT&CK
-- ✅ **Credential Access** — T1552.001 (Unsecured Credentials in Files)
-- ❌ **Discovery** — ground-segment IT side largely untagged to ATT&CK
-- ❌ **Lateral Movement** — ground-segment IT side largely untagged to ATT&CK
-- ❌ **Collection** — ground-segment IT side largely untagged to ATT&CK
-- ❌ **Command and Control** — ground-segment IT side largely untagged to ATT&CK
-- ❌ **Exfiltration** — ground-segment IT side largely untagged to ATT&CK
-- ❌ **Impact** — ground-segment IT side largely untagged to ATT&CK
+### MITRE ATT&CK Enterprise — 57%
+- ✅ **Reconnaissance** — T1589.001, T1594
+- ✅ **Resource Development** — T1588.006
+- ✅ **Initial Access** — T1078, T1133, T1190
+- ✅ **Execution** — T1072
+- ❌ **Persistence** — not exercised — challenges stop at access/impact
+- ❌ **Privilege Escalation** — not exercised as its own objective
+- ❌ **Defense Evasion** — not exercised as its own objective (do not claim it from T1078/T1133 multi-tactic listings)
+- ✅ **Credential Access** — T1110.003, T1552.001
+- ✅ **Discovery** — T1083
+- ✅ **Lateral Movement** — T1021
+- ❌ **Collection** — link/telemetry collection is taught but modeled under SPARTA REC-0003, not ATT&CK Enterprise Collection
+- ❌ **Command and Control** — no C2-channel exercise
+- ❌ **Exfiltration** — credential/data theft is taught (security-005/006) as the access objective, not as a distinct ATT&CK exfil channel
+- ✅ **Impact** — T1485
 
-### MITRE ATT&CK for ICS — 0%
-- ❌ **Initial Access** — OT track touches this implicitly but is not ATT&CK-for-ICS tagged
-- ❌ **Execution** — OT track touches this implicitly but is not ATT&CK-for-ICS tagged
-- ❌ **Persistence** — OT track touches this implicitly but is not ATT&CK-for-ICS tagged
-- ❌ **Privilege Escalation** — OT track touches this implicitly but is not ATT&CK-for-ICS tagged
-- ❌ **Evasion** — OT track touches this implicitly but is not ATT&CK-for-ICS tagged
-- ❌ **Discovery** — OT track touches this implicitly but is not ATT&CK-for-ICS tagged
-- ❌ **Lateral Movement** — OT track touches this implicitly but is not ATT&CK-for-ICS tagged
-- ❌ **Collection** — OT track touches this implicitly but is not ATT&CK-for-ICS tagged
-- ❌ **Command and Control** — OT track touches this implicitly but is not ATT&CK-for-ICS tagged
-- ❌ **Inhibit Response Function** — OT track touches this implicitly but is not ATT&CK-for-ICS tagged
-- ❌ **Impair Process Control** — OT track touches this implicitly but is not ATT&CK-for-ICS tagged
-- ❌ **Impact** — OT track touches this implicitly but is not ATT&CK-for-ICS tagged
+### MITRE ATT&CK for ICS — 17%
+- ❌ **Initial Access** — one terrestrial-OT exercise (ot-001) covers Impair Process Control + Impact; other ICS tactics need a dedicated ground-OT challenge
+- ❌ **Execution** — one terrestrial-OT exercise (ot-001) covers Impair Process Control + Impact; other ICS tactics need a dedicated ground-OT challenge
+- ❌ **Persistence** — one terrestrial-OT exercise (ot-001) covers Impair Process Control + Impact; other ICS tactics need a dedicated ground-OT challenge
+- ❌ **Privilege Escalation** — one terrestrial-OT exercise (ot-001) covers Impair Process Control + Impact; other ICS tactics need a dedicated ground-OT challenge
+- ❌ **Evasion** — one terrestrial-OT exercise (ot-001) covers Impair Process Control + Impact; other ICS tactics need a dedicated ground-OT challenge
+- ❌ **Discovery** — one terrestrial-OT exercise (ot-001) covers Impair Process Control + Impact; other ICS tactics need a dedicated ground-OT challenge
+- ❌ **Lateral Movement** — one terrestrial-OT exercise (ot-001) covers Impair Process Control + Impact; other ICS tactics need a dedicated ground-OT challenge
+- ❌ **Collection** — one terrestrial-OT exercise (ot-001) covers Impair Process Control + Impact; other ICS tactics need a dedicated ground-OT challenge
+- ❌ **Command and Control** — one terrestrial-OT exercise (ot-001) covers Impair Process Control + Impact; other ICS tactics need a dedicated ground-OT challenge
+- ❌ **Inhibit Response Function** — candidate for a future safety-instrumented-system / interlock-defeat drill
+- ✅ **Impair Process Control** — T1692.001
+- ✅ **Impact** — T0879
 
-### NIST CSF 2.0 (heuristic via posture) — 83%
+### NIST CSF 2.0 (explicit tags + posture) — 83%
 - 🟡 **Govern** — risk-based tiering / control selection (controls-003) — anchored to CSF GV.RM (Risk Management Strategy); limited
 - ✅ **Identify** — assessment/analysis postures (33 challenges)
 - ✅ **Protect** — engineering/defense postures (31 challenges)
@@ -104,8 +104,10 @@
 
 ## Method & caveats
 - Coverage % weights covered 1.0, partial 0.5; gap = canonical dimension with no tag.
-- NIST CSF uses explicit CSF-function tags (DE./RS./RC./GV.) where present, falling back to the `posture` heuristic.
+- MITRE ATT&CK (Enterprise + ICS) is scored from self-declaring `.attack` tags in the app, each SME-verified against live attack.mitre.org (v18). Only genuine fits are tagged — no aspirational mappings.
+- ATT&CK for ICS is tagged only for the lab’s one terrestrial ground-station OT asset (ot-001, a Modbus antenna PLC); spacecraft-bus effects are SPARTA territory and excluded from ICS.
+- SPARTA Lateral Movement is an honest **gap**, not a partial: SPARTA LM is spacecraft-internal (hosted payload / bus-segment / crosslink) and the lab does not exercise on-orbit bus hopping. The ground-side IT→OT pivot it does teach is scored under ATT&CK Lateral Movement (Enterprise T1021).
+- NIST CSF uses explicit CSF-function tags (DE./RS./RC./GV./ID./PR.) where present, falling back to the `posture` heuristic.
 - 800-53 at family level; CA partial (CA-7/CA-8 technical); MP a reasonable browser-lab exclusion.
-- A *partial* may reflect untagged narrative (SPARTA Lateral Movement in the capstone) or a single exercise (CSF Recover) - noted per row.
-- Canonical structures SME-verified against SPARTA/MITRE/NIST/ISA primary sources.
-- Regenerate: `node tools/coverage-extract.js aerosec-lab.html > /tmp/c.json && python3 tools/coverage-map-build.py /tmp/c.json audit/coverage-map.json`
+- Canonical structures SME-verified against SPARTA / MITRE / NIST / ISA primary sources.
+- Regenerate: `node tools/coverage-extract.js aerosec-lab.html > /tmp/c.json && python3 tools/coverage-map-build.py /tmp/c.json audit/coverage-map.json && python3 tools/coverage-map-md.py audit/coverage-map.json audit/coverage-map.md`

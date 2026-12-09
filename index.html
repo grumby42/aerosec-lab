@@ -6,7 +6,7 @@
 <title>AeroSec Lab</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2712%27 fill=%27%230a0e17%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2714%27 fill=%27none%27 stroke=%27%234dabf7%27 stroke-width=%274%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%274%27 fill=%27%234dabf7%27/%3E%3Cline x1=%2732%27 y1=%276%27 x2=%2732%27 y2=%2718%27 stroke=%27%234dabf7%27 stroke-width=%274%27/%3E%3C/svg%3E">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://api.anthropic.com; object-src 'none'; base-uri 'none'; frame-src 'none'">
-<!-- AeroSec Lab | build:AS-29.32 | shipped:2026-12-07T00:23:31utc | head:29 controls depth: controls-003 risk-based control tiering (FIPS 199/200 -> SPARTA Baseline/Enhanced); SME-verified -->
+<!-- AeroSec Lab | build:AS-29.33 | shipped:2026-12-09T03:23:05utc | head:29 MITRE ATT&CK mapping (Enterprise 8/14 + ICS 2/12), SME-verified against live attack.mitre.org v18 (T0855->T1692.001); SPARTA Lateral Movement corrected to honest gap (spacecraft-internal, lab does not exercise) -->
 <style>
 /* ═══════════════════════════════════════════════════════════════════════════ */
 /* AeroSec Lab — Stylesheet                                                  */
@@ -9696,6 +9696,28 @@ function renderSpartaTag(challengeId, containerEl) {
 
   if (tag.note) {
     html += `<div style="font-family:sans-serif;font-size:10px;color:var(--tx3);margin-top:8px;line-height:1.55;font-style:italic">${tag.note}</div>`;
+  }
+
+  if (tag.attack && ((tag.attack.enterprise||[]).length || (tag.attack.ics||[]).length)) {
+    const A = '#22d3ee';
+    const atkRows = (arr, label) => {
+      if (!arr || !arr.length) return '';
+      let s = `<div style="font-family:var(--mono);font-size:9px;letter-spacing:2px;color:${A};margin:14px 0 6px">MITRE ATT&amp;CK · ${label}</div>`;
+      arr.forEach(t => {
+        s += `<div style="margin-bottom:8px;padding:8px 10px;background:rgba(34,211,238,0.04);border:1px solid rgba(34,211,238,0.14);border-radius:var(--r)">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+            <span style="font-size:8px;padding:1px 5px;border-radius:2px;background:rgba(34,211,238,0.12);color:${A};border:1px solid rgba(34,211,238,0.3);font-family:var(--mono)">${t.tactic}</span>
+            <a href="${t.url}" target="_blank" rel="noopener" style="font-family:var(--mono);font-size:11px;color:${A};font-weight:700;text-decoration:none">${t.id}</a>
+            <span style="font-family:sans-serif;font-size:11px;color:var(--tx)">${t.name}</span>
+            ${statusBadge(t.status)}
+          </div>
+          ${t.note ? `<div style="font-family:sans-serif;font-size:10px;color:var(--tx2);margin-top:4px;line-height:1.5">${t.note}</div>` : ''}
+        </div>`;
+      });
+      return s;
+    };
+    html += atkRows(tag.attack.enterprise, 'Enterprise');
+    html += atkRows(tag.attack.ics, 'ICS');
   }
 
   html += `<div style="font-family:var(--mono);font-size:8px;color:var(--tx3);margin-top:10px;letter-spacing:0.5px">
@@ -21996,7 +22018,7 @@ META['has4-003'].hints = [
 
 
 
-const BUILD_ID = 'AS-29.32';
+const BUILD_ID = 'AS-29.33';
 const BUILD_UTC = '2026-12-07T19:04:42Z';
 // ═══════════════════════════════════════════════════════════════════════════════
 // RF FOUNDATIONS TRACK (Phase 3) — original, fully in-browser signal-reading drills
@@ -23223,6 +23245,59 @@ COMPLIANCE['ot-001'] = { posture: 'engineering', frameworks: [
   { type: 'standard', title: 'NIST SP 800-82 Rev 3 — Guide to Operational Technology (OT) Security', url: 'https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf', year: 2023 },
   { type: 'standard', title: 'SANS — The Five ICS Cybersecurity Critical Controls', url: 'https://www.sans.org/white-papers/five-ics-cybersecurity-critical-controls/', year: null },
 ] };
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// MITRE ATT&CK mapping (Enterprise + ICS) — added AS-29.33.
+// Independently SME-verified against live attack.mitre.org (ATT&CK v18) on 2026-12-08.
+// Only genuine, defensible fits are tagged — no aspirational mappings. ICS is tagged
+// ONLY for the one terrestrial ground-station OT asset (ot-001, a Modbus antenna PLC);
+// spacecraft-bus effects are SPARTA territory and are deliberately EXCLUDED from ATT&CK
+// ICS (which is scoped to terrestrial industrial process control). The ground-side IT->OT
+// pivot the lab teaches is ATT&CK Lateral Movement (Enterprise T1021), NOT SPARTA Lateral
+// Movement — SPARTA LM is spacecraft-internal (hosted payload / bus-segment / crosslink)
+// and the lab does not exercise on-orbit bus hopping, so SPARTA LM stays an honest gap.
+// v18 note: T0855 "Unauthorized Command Message" was consolidated into T1692.001
+// "Command Message" in ATT&CK v18; the old /techniques/T0855 URL redirects there.
+const _atk = (matrix,id,name,tactic,tactic_id,status,note) => ({ matrix, id, name, tactic, tactic_id, url:'https://attack.mitre.org/techniques/'+id.replace(/\./,'/')+'/', status, note });
+const ATTACK_MAP = {
+  'ot-001': { ics:[
+    _atk('ics','T1692.001','Command Message (parent: Unauthorized Message)','Impair Process Control','TA0106','verified','Legacy T0855 Unauthorized Command Message; consolidated under T1692 in ATT&CK v18. The out-of-policy Modbus write to the positioner is exactly the unauthorized command the defender is hunting.'),
+    _atk('ics','T0879','Damage to Property','Impact','TA0105','verified','The safe-envelope violation (slewing the dish below its horizon mask) is the physical-damage impact the bad command would cause — one of the four rules this drill scores.'),
+  ] },
+  'tabletop-005': { enterprise:[
+    _atk('enterprise','T1589.001','Gather Victim Identity Information: Credentials','Reconnaissance','TA0043','verified','AI-accelerated recon of the mission operator to derive credential material.'),
+    _atk('enterprise','T1110.003','Brute Force: Password Spraying','Credential Access','TA0006','verified','Password-spray onto the mission console.'),
+    _atk('enterprise','T1078','Valid Accounts','Initial Access','TA0001','verified','The sprayed credential then used as a valid account to gain entry.'),
+    _atk('enterprise','T1021','Remote Services','Lateral Movement','TA0008','verified','The IT-to-OT pivot onto the mission console via a remote service. This is ATT&CK Lateral Movement, not SPARTA LM.'),
+  ] },
+  'tabletop-007': { enterprise:[
+    _atk('enterprise','T1133','External Remote Services','Initial Access','TA0001','verified','KA-SAT 2022: a misconfigured VPN appliance gave remote access to the trusted management network (per the Viasat/CISA account).'),
+    _atk('enterprise','T1072','Software Deployment Tools','Execution','TA0002','verified','Abuse of the legitimate management/push mechanism to distribute the AcidRain payload to ~40k SurfBeam2 modems — the facet that made KA-SAT distinct.'),
+    _atk('enterprise','T1485','Data Destruction','Impact','TA0040','verified','The AcidRain wiper bricking the SurfBeam2 modems.'),
+  ] },
+  'tabletop-001': { enterprise:[
+    _atk('enterprise','T1133','External Remote Services','Initial Access','TA0001','verified','External foothold into a trusted ground/management network — the KA-SAT / JAXA / POLSA entry pattern this SOC drill models.'),
+    _atk('enterprise','T1072','Software Deployment Tools','Execution','TA0002','verified','Distribution of the destructive payload through the management plane.'),
+    _atk('enterprise','T1485','Data Destruction','Impact','TA0040','verified','Wiper distribution to downstream devices.'),
+  ] },
+  'tabletop-008': { enterprise:[
+    _atk('enterprise','T1078','Valid Accounts','Initial Access','TA0001','verified','IT foothold and valid commanding on the ground side using legitimate credentials. The on-orbit uplink command itself is SPARTA territory, deliberately out of ATT&CK scope.'),
+    _atk('enterprise','T1021','Remote Services','Lateral Movement','TA0008','verified','Crossing the IT/OT boundary toward the commanding segment.'),
+  ] },
+  'security-006': { enterprise:[
+    _atk('enterprise','T1190','Exploit Public-Facing Application','Initial Access','TA0001','verified','Path traversal against internet-facing YAMCS mission-control software.'),
+    _atk('enterprise','T1083','File and Directory Discovery','Discovery','TA0007','verified','Traversing the filesystem to locate the credential file.'),
+    _atk('enterprise','T1552.001','Unsecured Credentials: Credentials In Files','Credential Access','TA0006','verified','Reading credentials out of a file on the server.'),
+  ] },
+  'security-007': { enterprise:[
+    _atk('enterprise','T1594','Search Victim-Owned Websites','Reconnaissance','TA0043','verified','Mining the team/bio page (a victim-owned site) for credential clues.'),
+    _atk('enterprise','T1589.001','Gather Victim Identity Information: Credentials','Reconnaissance','TA0043','verified','Deriving username conventions and likely passwords into a usable credential. Pure recon — no exploit.'),
+  ] },
+  'security-009': { enterprise:[
+    _atk('enterprise','T1588.006','Obtain Capabilities: Vulnerabilities','Resource Development','TA0042','verified','Matching aerospace component descriptions to known CVE IDs is acquiring vulnerability knowledge to decide which known-vuln path is worth weaponizing. (T1592 Gather Victim Host Info was rejected — this works from generic component descriptions, not target-specific host facts.)'),
+  ] },
+};
+Object.keys(ATTACK_MAP).forEach(id => { if (SPARTA_TAGS[id]) SPARTA_TAGS[id].attack = ATTACK_MAP[id]; });
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // FLEET KEY HYGIENE (crypto-001) — the "shared secret" lesson, taught defensively.
